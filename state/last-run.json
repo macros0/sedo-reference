@@ -1,14 +1,32 @@
 {
   "status": "ok",
-  "started_at": "2026-11-29T13:31:33.436741+00:00",
-  "observed_at": "2026-11-29T13:43:56.309398+00:00",
+  "started_at": "2026-11-30T15:43:16.112221+00:00",
+  "observed_at": "2026-11-30T15:55:32.413917+00:00",
   "errors": [],
-  "snapshot": "627173adb685502adbe4e13a7817dcca8d1c96deab113182e9b6d0485a088031",
+  "snapshot": "d28ec249e7daa47fba6e87c58cf74024386cabd7928372d5969661ee3324f3a3",
   "previous": "627173adb685502adbe4e13a7817dcca8d1c96deab113182e9b6d0485a088031",
   "files": 108,
   "diff": {
-    "added": [],
-    "removed": [],
+    "added": [
+      [
+        "test",
+        "https://lk-test.fss.ru/specs_sedo/Приложение_6_Возмещения_Том_3_Тип_сообщения_12010_v3.4.0_тест_23.11.26.docx"
+      ],
+      [
+        "test",
+        "https://lk-test.fss.ru/specs_sedo/Приложение_6_Возмещения_Том_5_Тип_сообщения_12210_v3.2.0_тест_23.11.26.docx"
+      ]
+    ],
+    "removed": [
+      [
+        "test",
+        "https://lk-test.fss.ru/specs_sedo/Приложение_6_Возмещения_Том_3_Тип_сообщения_12010_v3.4.0_тест_23.11.26"
+      ],
+      [
+        "test",
+        "https://lk-test.fss.ru/specs_sedo/Приложение_6_Возмещения_Том_5_Тип_сообщения_12210_v3.2.0_тест_23.11.26"
+      ]
+    ],
     "changed": []
   },
   "collector_replay": [
