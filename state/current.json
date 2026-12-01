@@ -1,5 +1,5 @@
 {
-  "snapshot": "d28ec249e7daa47fba6e87c58cf74024386cabd7928372d5969661ee3324f3a3",
+  "snapshot": "9bdbb448978e8609691b80ae829ffbbdb54e3cf1ecd30504475bda83a85ee9c1",
   "transitions": [
     {
       "snapshot": "4f24ac4a27f8ac603669d4966e6c44f9eb2f7ca9af1a6c4bf4bff451487852b0",
@@ -20,6 +20,10 @@
     {
       "snapshot": "d28ec249e7daa47fba6e87c58cf74024386cabd7928372d5969661ee3324f3a3",
       "observed_at": "2026-11-30T15:55:32.413917+00:00"
+    },
+    {
+      "snapshot": "9bdbb448978e8609691b80ae829ffbbdb54e3cf1ecd30504475bda83a85ee9c1",
+      "observed_at": "2026-12-01T23:01:17.077262+00:00"
     }
   ]
 }
