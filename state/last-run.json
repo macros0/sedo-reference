@@ -1,16 +1,16 @@
 {
   "status": "ok",
-  "started_at": "2026-12-01T22:49:15.787351+00:00",
-  "observed_at": "2026-12-01T23:01:17.077262+00:00",
+  "started_at": "2026-12-03T03:59:09.977828+00:00",
+  "observed_at": "2026-12-03T04:10:32.612297+00:00",
   "errors": [],
-  "snapshot": "9bdbb448978e8609691b80ae829ffbbdb54e3cf1ecd30504475bda83a85ee9c1",
-  "previous": "d28ec249e7daa47fba6e87c58cf74024386cabd7928372d5969661ee3324f3a3",
+  "snapshot": "0296d127eb7674a7c17203eff92ad9afc17265c41173ccab800e359953444412",
+  "previous": "9bdbb448978e8609691b80ae829ffbbdb54e3cf1ecd30504475bda83a85ee9c1",
   "files": 108,
   "diff": {
     "added": [
       [
         "test",
-        "https://ecp-test-sedo.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl"
+        "https://lk-test.fss.ru/sedo/Спецификация сервис СЭДО v2.4_ЕЦП (23.04.2026).docx"
       ]
     ],
     "removed": [],
