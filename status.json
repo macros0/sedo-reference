@@ -1,33 +1,33 @@
 {
   "format": 1,
-  "generated_at": "2026-12-02T01:00:23.728163+00:00",
+  "generated_at": "2026-12-03T03:33:40.010760+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
     "state": "success",
-    "started_at": "2026-12-01T04:01:24.692896+00:00",
-    "finished_at": "2026-12-01T04:03:02.842690+00:00",
+    "started_at": "2026-12-02T04:01:11.802377+00:00",
+    "finished_at": "2026-12-02T04:02:50.097955+00:00",
     "contours": {
       "prod": {
         "content_id": "9b194ccd99775c37a0f925ce0436a44101040de33820daac069b945e54f38e68",
         "source_count": 9,
-        "observed_at": "2026-12-01T04:02:11.913723+00:00",
+        "observed_at": "2026-12-02T04:01:59.211716+00:00",
         "changed": false,
-        "observed_at_utc": "2026-12-01T04:02:11.913723Z"
+        "observed_at_utc": "2026-12-02T04:01:59.211716Z"
       },
       "test": {
         "content_id": "42e44b408e7edf8f9540e3758d727bd4944a1ddd5dfa1fbdd14d75f00f0cddc3",
         "source_count": 9,
-        "observed_at": "2026-12-01T04:03:02.778760+00:00",
+        "observed_at": "2026-12-02T04:02:50.034692+00:00",
         "changed": false,
-        "observed_at_utc": "2026-12-01T04:03:02.778760Z"
+        "observed_at_utc": "2026-12-02T04:02:50.034692Z"
       }
     },
-    "run_id": "23",
+    "run_id": "24",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
-    "last_success_at": "2026-12-01T04:03:02.842690+00:00",
-    "started_at_utc": "2026-12-01T04:01:24.692896Z",
-    "finished_at_utc": "2026-12-01T04:03:02.842690Z",
-    "last_success_at_utc": "2026-12-01T04:03:02.842690Z"
+    "last_success_at": "2026-12-02T04:02:50.097955+00:00",
+    "started_at_utc": "2026-12-02T04:01:11.802377Z",
+    "finished_at_utc": "2026-12-02T04:02:50.097955Z",
+    "last_success_at_utc": "2026-12-02T04:02:50.097955Z"
   },
   "github": {
     "check": {
@@ -77,6 +77,6 @@
       "finished_at_utc": "2026-12-02T00:59:57.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-02T01:00:23.728163Z",
+  "generated_at_utc": "2026-12-03T03:33:40.010760Z",
   "errors": []
 }
