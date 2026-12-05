@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>СФР. МЧД (Тестовый контур)</title>
+        <link rel="stylesheet" href="resources/css/style.css" />
+        <link rel="stylesheet" href="resources/fonts/font-awesome/css/font-awesome.min.css" />
+</head>
+
+<body link="#436B9D" alink="#284c7a" vlink="#436B9D" style="margin: 0px">
+        <div id="centered">
+                <div id="logoimg">
+                        <img src="resources/images/fsslogo.png" height="125px" width="145px" />
+                </div>
+                <div id="header-table">
+                        <div id="header">
+                                ФОНД ПЕНСИОННОГО И СОЦИАЛЬНОГО СТРАХОВАНИЯ <br />
+                                РОССИЙСКОЙ ФЕДЕРАЦИИ <br /><br />
+                                <div id="header2" style="color: black; font-size: 16px">
+                                        <div style="font-weight: bold; color: red;">Важная информация!</div>
+                                        <p>В целях обеспечения требований к информационной безопасности информационных
+                                                систем государственных органов на сервисе СЭДО СФР будет выполнен
+                                                переход на криптографический протокол TLS (Transport Layer Security) с
+                                                шифрованием по алгоритмам ГОСТ.<span style="font-weight: bold;"> В связи
+                                                        с переходом на
+                                                        криптографический
+                                                        протокол TLS с шифрованием канала
+                                                        по алгоритмам ГОСТ планируется отключение шифрования xml
+                                                        сообщений для
+                                                        СЭДО СФР.</span>
+                                        </p>
+                                        <p>
+                                                Для пользователей АРМ Доверенность необходимо отключить дополнительное
+                                                шифрование xml сообщений, для этого необходимо перейти в
+                                                <span style="font-style: italic;"> «Администрирование» - «Настройка сертификата для СЭДО», снять галочку с
+                                                чекбокса «Шифровать»</span> и настроить подключение через СФР Маршрутизатор на
+                                                адрес: <br> <a href="https://ecp-test-sedo.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl">https://ecp-test-sedo.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl</a>
+                                                <br>
+                                                <br>
+                                                Просьба осуществить тестирование работы АРМ Доверенность с
+                                                использованием указанного адреса <span style="color: red;">до 21.01.2027 г.</span>
+                                        </p>
+                                </div>
+
+
+                                <div id="hdtb-msb-vis">
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/">Кабинеты</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/eln.html">ЭЛН</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/ers.html">ЭРС</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/sedo.html">СЭДО</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/4fss.html">4-ФСС</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/oved.html">Подтверждение
+                                                        ОВЭД</a></div>
+                                        <div class="hdtb-mitem hdtb-msel hdtb-imb">Электронные доверенности (МЧД)</div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/prab.html">Проактивное
+                                                        назначение пособий</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/sv.html">Cпециальные
+                                                        социальные выплаты</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/cert.html">Сертификаты</a>
+                                        </div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/FAQ.html">Часто задаваемые
+                                                        вопросы</a></div>
+                                        <div class="hdtb-mitem hdtb-imb" style="padding-left: 15px"><a class="q qs"
+                                                        href="/tls.html">TLS(ГОСТ)</a>
+                                        </div>
+                                </div>
+
+
+                        </div>
+                </div>
+        </div>
+
+        <div style="text-align: center">
+                <div id="table-center">
+                        <div id="cabinets-next" style="width: 50%">
+                                <div id="cabinets-upper-next">
+                                        АРМ Доверенность для создания МЧД (электронной доверенности)
+                                </div>
+                                <hr noshade color="#e0e0e0" size="0" style="margin: 0px" />
+                                <div id="cabinets-lower">
+                                        <div id="cabinets-inner-next">
+
+
+
+                                                <div>
+                                                        <i class="fa fa-download" id="icon"></i>Скачать АРМ Доверенность
+                                                        v.1.6.10.5 (01.12.2026)
+                                                        (<a
+                                                                href="/mchd/fss_mchd_setup_1_6_10_5_x32 (01.12.2026).exe">32bit</a>
+                                                        / <a
+                                                                href="/mchd/fss_mchd_setup_1_6_10_5_x64 (01.12.2026).exe">64bit</a>)
+                                                </div>
+                                                <div>
+                                                        <i class="fa fa-download" id="icon"></i>Скачать СФР Маршрутизатор
+                                                        v.1.3.1 (01.12.2026)
+                                                        (<a
+                                                                href="/mchd/sfr_router_setup_1_3_1_x32 (01.12.2026).exe">32bit</a>
+                                                        / <a
+                                                                href="/mchd/sfr_router_setup_1_3_1_x64 (01.12.2026).exe">64bit</a>)
+                                                </div>
+
+                                                <div>
+                                                        <a
+                                                                href="/mchd/Руководство пользователя АРМ Доверенность v_2.20 (30.11.2026).docx"><i
+                                                                        class="fa fa-file-word-o"
+                                                                        id="icon"></i>Руководство пользователя АРМ
+                                                                Доверенность (30.11.2026)</a>
+                                                </div>
+
+                                                <div>
+                                                        <a href="/mchd/Создание доверенности с нуля.docx"><i
+                                                                        class="fa fa-file-word-o" id="icon">
+                                                                </i>Краткая инструкция создания доверенности с нуля</a>
+                                                </div>
+                                                <div>
+                                                        <a href="/mchd/Отзыв и выгрузка доверенности.docx"><i
+                                                                        class="fa fa-file-word-o" id="icon">
+                                                                </i>Краткая инструкция отзыва и выгрузки
+                                                                доверенности</a>
+                                                </div>
+                                                <div>
+                                                        <a
+                                                                href="/mchd/Создание доверенности МЧД с передоверием (4 уровня).docx"><i
+                                                                        class="fa fa-file-word-o" id="icon"></i>Пример
+                                                                создания доверенностей МЧД с передоверием (4 уровня)</a>
+                                                </div>
+
+                                                <div id="cabinets-upper-next">
+                                                        Часто встречающиеся ошибки и их решение
+                                                </div>
+                                                <div>
+                                                        <a
+                                                                href="/mchd/МЧД Решение встречающихся ошибок (01.12.2026).docx"><i
+                                                                        class="fa fa-file-word-o" id="icon"></i>Решение
+                                                                встречающихся ошибок (01.12.2026)</a>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </div>
+        <div style="text-align: center">
+                <div id="services-header">
+                        ДЛЯ ДОРАБОТКИ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ ВЕНДОРОВ
+                </div>
+
+                <div id="table-center">
+                        <div id="cabinets-next" style="width: 50%">
+                                <div id="cabinets-upper-next">XSD схемы и спецификация</div>
+                                <hr noshade color="#e0e0e0" size="0" style="margin: 0px" />
+                                <div id="cabinets-lower">
+                                        <div id="cabinets-inner-next">
+                                                <div>
+                                                        <a href="/mchd/mchd-xsd-23-05-2023.zip"><i
+                                                                        class="fa fa-download" id="icon"></i>XSD схемы
+                                                                МЧД
+                                                                (23.05.2023)</a>
+                                                </div>
+                                                <div>
+                                                        <a
+                                                                href="/mchd/Спецификация функциональных требований к структуре МЧД v2.0 (15.05.23).doc"><i
+                                                                        class="fa fa-file-word-o"
+                                                                        id="icon"></i>Спецификация МЧД v2.0
+                                                                (15.05.2023)</a>
+                                                </div>
+                                                <div>
+                                                        <a
+                                                                href="/mchd/Проект Иерархический_Классификатор_полномочий 31.07.2026.xlsx">
+                                                                <i class="fa fa-file-excel-o"
+                                                                        id="icon"></i>Классификатор полномочий
+                                                                (31.07.2026)</a>
+                                                </div>
+                                                <div>
+                                                        <a href="/eln/eln-115.zip"><i class="fa fa-download"
+                                                                        id="icon"></i>XSD схема 115 сообщения</a>
+                                                </div>
+
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+
+                <div id="table-center">
+                        <div id="cabinets-next" style="width: 50%">
+                                <div id="cabinets-upper-next">Сервисы</div>
+                                <hr noshade color="#e0e0e0" size="0" style="margin: 0px" />
+                                <div id="cabinets-lower">
+                                        <div id="cabinets-inner-next">
+                                                <p style="margin-left: 2em;">Актуальный адрес с поддержкой ГОСТ-TLS</p>
+                                                <div>
+                                                        <i class="fa fa-file-code-o" id="icon"></i>Сервис без
+                                                        шифрования:
+                                                        <a href="https://ecp-test-sedo.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl"
+                                                                target="_blank">https://ecp-test-sedo.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl</a>
+                                                </div>
+                                                <p style="color: red; margin-left: 2em;"> Адреса будут отключены с 21.01.2027!</p>
+                                                <div>
+                                                        <i class="fa fa-file-code-o" id="icon"></i>Сервис с шифрованием:
+                                                        <a href="https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl"
+                                                                target="_blank">https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl</a>
+                                                </div>
+                                                <div>
+                                                        <i class="fa fa-file-code-o" id="icon"></i>Сервис без
+                                                        шифрования:
+                                                        <a href="https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl"
+                                                                target="_blank">https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl</a>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </div>
+        </div>
+</body>
+
+</html>
