@@ -18,7 +18,7 @@ from document_metadata import numbered_volume
 from fields import build
 from edition_groups import display_updates, group_editions, source_updates
 from state_lock import catalog_lock_root, file_lock
-from sync import catalog_resource, encode, resource_url, sync, write
+from sync import catalog_resource, download_key, encode, resource_url, sync, write
 
 
 def validate_publications(previous, current):
@@ -99,14 +99,15 @@ def validate_published_trees(previous, current, *, state, candidate_state):
 
 
 def inventory_resources(snapshot, env):
-    urls, volumes = set(), defaultdict(set)
+    """Index downloads while keeping published URL spellings for diagnostics."""
+    urls, volumes = {}, defaultdict(set)
     for row in snapshot['entries']:
         url = row['url']
         if (row['environment'] != env or row.get('source_type') == 'wsdl' or
                 row['kind'] == 'wsdl_status' or not url.startswith(('http://', 'https://'))):
             continue
-        resource = resource_url(url)
-        urls.add(resource)
+        resource = download_key(row)
+        urls.setdefault(resource, resource_url(url))
         if (row['kind'] == 'docx' and row.get('sha256') and not row.get('error') and
                 urlsplit(url).path.startswith('/specs_sedo/') and catalog_resource(url, env)):
             volume = numbered_volume(document_filename(row))
@@ -120,16 +121,18 @@ def inventory_changes(previous, current):
     for env in ('prod', 'test'):
         old, old_volumes = inventory_resources(previous, env)
         new, new_volumes = inventory_resources(current, env)
-        removed, added = old - new, new - old
+        removed, added = old.keys() - new.keys(), new.keys() - old.keys()
+        replaced = set()
         replacements = []
         for volume, old_urls in sorted(old_volumes.items()):
             new_urls = new_volumes.get(volume, set())
             if len(old_urls) == len(new_urls) == 1 and old_urls <= removed and new_urls <= added:
-                replacements.append(dict(previous_url=next(iter(old_urls)), current_url=next(iter(new_urls))))
-        unexplained = sorted(removed - {pair['previous_url'] for pair in replacements})
+                previous_key, current_key = next(iter(old_urls)), next(iter(new_urls))
+                replaced.add(previous_key)
+                replacements.append(dict(previous_url=old[previous_key], current_url=new[current_key]))
         changes[env] = dict(previous_count=len(old), current_count=len(new),
-                            added=sorted(added), removed=sorted(removed),
-                            unexplained_removed=unexplained, replacements=replacements)
+                            added=sorted(new[key] for key in added), removed=sorted(old[key] for key in removed),
+                            unexplained_removed=sorted(old[key] for key in removed - replaced), replacements=replacements)
     return changes
 
 

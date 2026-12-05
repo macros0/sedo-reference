@@ -1,6 +1,6 @@
 """Validate DOCX examples against the application schema of the same SEDO revision."""
 import base64
-import binascii
+import codecs
 import hashlib
 import re
 import zipfile
@@ -379,6 +379,25 @@ def _xml_bytes(text):
     return text.encode('utf-8')
 
 
+def _starts_with_xml(data):
+    # This probe only classifies failed parses. Read enough of the original
+    # encoding to distinguish XML markup from an opaque binary message.
+    for encoding, markers in (
+        ('utf-32', (codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)),
+        ('utf-16', (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)),
+        ('utf-32-le', ('<?xml'.encode('utf-32-le'),)),
+        ('utf-32-be', ('<?xml'.encode('utf-32-be'),)),
+        ('utf-16-le', ('<?xml'.encode('utf-16-le'),)),
+        ('utf-16-be', ('<?xml'.encode('utf-16-be'),)),
+    ):
+        if data.startswith(markers):
+            break
+    else:
+        encoding = 'utf-8-sig'
+    text = data.decode(encoding, errors='backslashreplace').lstrip(' \t\r\n')
+    return text.startswith(('<?', '<!')) or OPEN_TAG.match(text) is not None
+
+
 def _payload(node, number):
     namespace = etree.QName(node).namespace
     if namespace not in SOAP or etree.QName(node).localname != "Envelope":
@@ -402,11 +421,17 @@ def _payload(node, number):
         return _parse(etree.tostring(elements[0], with_tail=False))
     if elements:
         raise ValueError("В SOAP message несколько дочерних элементов.")
+    unrecognized = "Внутренний SOAP message не распознан как XML в Base64."
     try:
         data = base64.b64decode("".join(message.xpath("string(.)").split()), validate=True)
+    except ValueError as exc:
+        raise ValueError(unrecognized) from exc
+    try:
         return _parse(data)
-    except (ValueError, binascii.Error, etree.XMLSyntaxError) as exc:
-        raise ValueError("Внутренний SOAP message не распознан как XML в Base64.") from exc
+    except (etree.XMLSyntaxError, ValueError) as exc:
+        if isinstance(exc, etree.XMLSyntaxError) and _starts_with_xml(data):
+            raise
+        raise ValueError(unrecognized) from exc
 
 
 def _finding(revision, location, spec, xsd, impact, action):

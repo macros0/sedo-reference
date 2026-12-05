@@ -413,6 +413,7 @@ class WsdlSourcesTests(unittest.TestCase):
 
  def test_wsdl_locator_uses_requested_and_final_urls_and_rejects_a_bare_ambiguous_name(self):
   from catalog import derive
+  from schema_review import compare_revision
   from sync import RedirectedBytes
   base = BASE.rsplit('/', 1)[0] + '/'
   schema = f'<xs:schema xmlns:xs="{XS}" targetNamespace="urn:main">'
@@ -421,6 +422,14 @@ class WsdlSourcesTests(unittest.TestCase):
            + ''.join(schema+part+'</xs:schema>' for part in parts) + '</w:types></w:definitions>').encode()
   root = (schema + '<xs:element name="r" type="xs:int"/></xs:schema>').encode()
   other = root.replace(b'xs:int', b'xs:string')
+  def check_review(revision, fixture):
+   objects = fixture.state / 'objects'
+   with zipfile.ZipFile(objects / revision['archive_sha256']) as bundle:
+    tree = Schema(bundle, revision['schema_path'], revision['root'])
+    tree.field(tree.root)
+   review = compare_revision(revision, tree.fields, objects)
+   self.assertEqual(review['tables'], 1)
+   self.assertEqual(review['findings'], [])
   with self.subTest('distinct URLs with the same basename'):
    resources = {
        SEED: wsdl('<xs:include schemaLocation="published/root.xsd"/>',
@@ -430,11 +439,13 @@ class WsdlSourcesTests(unittest.TestCase):
    support, objects = self.collect(resources)
    for location in ('published/root.xsd', base+'published/root.xsd', base+'released/root.xsd'):
     with self.subTest(location=location):
-     result = derive(self.collect_individual_wsdl(support, objects, location=location).current())
+     fixture = self.collect_individual_wsdl(support, objects, location=location)
+     result = derive(fixture.current())
      revision, = result['revisions']
      self.assertEqual(revision['status'], 'matched')
      self.assertEqual(revision['dependencies'], [('root.xsd', sha(root))])
      self.assertEqual(revision['schema_docx_location'], location)
+     check_review(revision, fixture)
    result = derive(self.collect_individual_wsdl(support, objects).current())
    self.assertEqual(result['revisions'], [])
    document, = [doc for doc in result['document_sources'] if 'Тип_сообщения' in doc['document_url']]
@@ -452,9 +463,12 @@ class WsdlSourcesTests(unittest.TestCase):
                                              '<xs:element name="r" type="xs:string"/>'),
                                     BASE+'?xsd=root.xsd': root})
    for location in ('?xsd=root.xsd', BASE+'?xsd=root.xsd'):
-    result = derive(self.collect_individual_wsdl(support, objects, location=location).current())
-    revision, = result['revisions']
-    self.assertEqual(revision['dependencies'], [('root.xsd', sha(root))])
+    with self.subTest(location=location):
+     fixture = self.collect_individual_wsdl(support, objects, location=location)
+     result = derive(fixture.current())
+     revision, = result['revisions']
+     self.assertEqual(revision['dependencies'], [('root.xsd', sha(root))])
+     check_review(revision, fixture)
 
  def test_wsdl_provenance_distinguishes_transitive_declaration_from_docx_and_entry(self):
   import json

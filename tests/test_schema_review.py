@@ -131,3 +131,16 @@ class SchemaLocationTests(unittest.TestCase):
         self.assertEqual(findings[0]["kind"], "Путь к XSD")
         self.assertEqual(compare_schema_location(body, "Новая поставка/v3.0/request.xsd"), (1, []))
         self.assertEqual(compare_schema_location(ET.Element(W + "body"), "request.xsd"), (0, []))
+
+    def test_confirmed_wsdl_location_only_applies_to_the_matching_row(self):
+        body = ET.Element(W + "body")
+        table = ET.SubElement(body, W + "tbl")
+        for location in ("published/request.xsd", "published/Request.xsd"):
+            row = ET.SubElement(table, W + "tr")
+            for value in ("Расположение файла xml-схемы", location):
+                cell = ET.SubElement(row, W + "tc")
+                ET.SubElement(cell, W + "t").text = value
+        count, findings = compare_schema_location(body, "schemas/002/request.xsd",
+                                                  confirmed_wsdl_location="published/request.xsd")
+        self.assertEqual(count, 2)
+        self.assertEqual([finding["spec"] for finding in findings], ["published/Request.xsd"])

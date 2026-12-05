@@ -231,6 +231,42 @@ test('exclusion-only XLSX applies with zero pairs after a browser-storage denial
  expect(await readSaved(page)).toMatchObject({pairs:[],dismissed:[rejectedStatus]});
 });
 
+test('applying and undoing a manual pair preserves comparison filters',async({page})=>{
+ await page.goto(url);
+ await page.locator('.mapping-add').click();
+ await choosePaths(page,statusPair.beforePath,statusPair.afterPath);
+ await page.locator('.mapping-edit-comment').fill(statusPair.comment);
+ await page.locator('.mapping-editor-save').click();
+ await page.locator('.mapping-editor-cancel').click();
+ const search=page.getByRole('searchbox',{name:'Поиск по изменениям'});
+ const kind=page.getByRole('combobox',{name:'Вид изменения'});
+ const cards=page.locator('.differences .difference');
+ const feedback=page.locator('.mapping-applied-feedback');
+ await search.fill('status');
+ await kind.selectOption('added');
+ await expect(cards).toHaveCount(1);
+ await expect(cards.first().locator('.difference-head code')).toHaveText(statusPair.afterPath);
+
+ await page.locator('.mapping-apply').click();
+ await expect(feedback).toContainText('Применено пар: 1');
+ await expect(search).toHaveValue('status');
+ await expect(kind).toHaveValue('added');
+ await expect(cards).toHaveCount(0);
+ await expect(page.getByText('Показано изменений · 0',{exact:true})).toBeVisible();
+ expect((await readSaved(page)).pairs).toEqual([statusPair]);
+
+ await kind.selectOption('changed');
+ const pairCard=cards.filter({hasText:statusPair.comment});
+ await pairCard.getByRole('button',{name:'Отменить сопоставление'}).click();
+ await expect(feedback).toContainText('Сопоставление отменено');
+ await expect(search).toHaveValue('status');
+ await expect(kind).toHaveValue('changed');
+ await expect(cards).toHaveCount(0);
+ await kind.selectOption('added');
+ await expect(cards).toHaveCount(1);
+ await expect(cards.first().locator('.difference-head code')).toHaveText(statusPair.afterPath);
+});
+
 test('card undo keeps a child out of automatic mappings until it is added manually',async({page})=>{
  await page.goto('/site/');
  await page.evaluate(async ({key,left,right,parent,child,comparison})=>{

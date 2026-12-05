@@ -12,6 +12,44 @@ from unittest.mock import patch
 
 
 class PublicationGuardTests(unittest.TestCase):
+    def test_preflight_distinguishes_stale_push_from_resumable_or_dispatched_build(self):
+        from publication_guard import build_preflight
+
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            env = dict(os.environ, GIT_AUTHOR_NAME='Test', GIT_AUTHOR_EMAIL='test@example.test',
+                       GIT_COMMITTER_NAME='Test', GIT_COMMITTER_EMAIL='test@example.test')
+
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=repo, env=env, text=True).strip()
+
+            git('init', '-q')
+            git('commit', '-qm', 'Event', '--allow-empty')
+            base = git('rev-parse', 'HEAD')
+            git('commit', '-qm', 'New push', '--allow-empty')
+            current = git('rev-parse', 'HEAD')
+            self.assertEqual(build_preflight(base, current, '12', 'push', cwd=repo), 'obsolete')
+            for event, main in (('push', base), ('workflow_dispatch', current)):
+                self.assertEqual(build_preflight(base, main, '12', event, cwd=repo), '')
+            git('checkout', '-q', '--detach', base)
+            (repo / 'state').mkdir()
+            (repo / 'state/current.json').write_text('{}', encoding='utf8')
+            git('add', 'state')
+            git('commit', '-qm', 'Import specifications and validated collector snapshots',
+                '-m', 'SEDO-Pages-Run: 12')
+            saved = git('rev-parse', 'HEAD')
+            self.assertEqual(build_preflight(base, saved, '12', 'push', cwd=repo), saved)
+
+    def test_pages_preflight_gates_every_build_step_and_deploy(self):
+        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/pages.yml').read_text('utf8')
+        build, deploy = workflow.split('  deploy:', 1)
+        self.assertIn('--build-preflight', build)
+        guarded = build.split('--build-preflight', 1)[1].split('\n      - ')[1:]
+        self.assertIn('python -m pip install', guarded[0])
+        for step in guarded:
+            self.assertIn("steps.resume-imports.outputs.obsolete != 'true'", step, step)
+        self.assertIn("if: needs.build.outputs.candidate_sha != ''", deploy)
+
     def test_full_retry_resumes_timestamped_inbox_import_from_the_saved_commit(self):
         import build_site
         from import_inbox import process_inbox
@@ -208,7 +246,7 @@ class PublicationGuardTests(unittest.TestCase):
 
     def test_pages_resumes_validated_import_before_running_collectors(self):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/pages.yml').read_text('utf8')
-        self.assertLess(workflow.index('--resume-build'), workflow.index('python collector_snapshots.py'))
+        self.assertLess(workflow.index('--build-preflight'), workflow.index('python collector_snapshots.py'))
         for step in ('Validate and apply pending Russian collector snapshots', 'Import incoming specifications'):
             body = workflow.split(f'      - name: {step}\n', 1)[1].split('      - name:', 1)[0]
             self.assertIn("steps.resume-imports.outputs.sha == ''", body)

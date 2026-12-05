@@ -89,6 +89,83 @@ class InboxEditionIdentityTests(unittest.TestCase):
             process_inbox(root)
 
 
+class InboxSchemaLocationTests(unittest.TestCase):
+    def setUp(self):
+        from tests.test_fix15_sources import FilenameImportReviewTests
+
+        fixture = FilenameImportReviewTests()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        self.root = fixture.root
+        self.folder = self.root / 'incoming/test/batch'
+        self.document = self.folder / '999.docx'
+        self.catalog = self.root / 'data/catalog.json'
+        self.ledger = self.root / 'state/inbox.json'
+
+    def put_document(self, *locations):
+        from sync import write
+        from tests.test_source_collection_regressions import archive
+
+        rows = [('Корневой элемент', 'response'), ('Пространство имен файла XML-схемы', 'urn:main')]
+        rows.extend(('Расположение файла XML-схемы', path) for path in locations)
+        table = ''.join('<w:tr>' + ''.join(f'<w:tc><w:p><w:r><w:t>{cell}</w:t></w:r></w:p></w:tc>'
+                                        for cell in row) + '</w:tr>' for row in rows)
+        xml = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+               f'<w:body><w:tbl>{table}</w:tbl></w:body></w:document>')
+        write(self.document, archive('word/document.xml', xml.encode()))
+
+    def put_schema(self, name, datatype):
+        from sync import write
+        from tests.test_source_collection_regressions import archive
+
+        schema = ('<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:main">'
+                  f'<xs:element name="response" type="xs:{datatype}"/></xs:schema>')
+        write(self.folder / (name + '.zip'), archive(name + '.xsd', schema.encode()))
+
+    def test_conflicting_locations_reject_both_orders_without_changing_catalog_or_ledger(self):
+        from sync import write
+        from tests.test_source_collection_regressions import individual_document
+
+        write(self.root / 'incoming/test/998.docx', individual_document('previous'))
+        process_inbox(self.root)
+        before = self.catalog.read_bytes(), self.ledger.read_bytes()
+        self.put_schema('a', 'int')
+        self.put_schema('b', 'string')
+        for locations in [('a.xsd', 'b.xsd'), ('b.xsd', 'a.xsd')]:
+            self.put_document(*locations)
+            for check in (True, False):
+                with self.subTest(locations=locations, check=check):
+                    with self.assertRaisesRegex(ValueError, 'несколько разных XSD'):
+                        process_inbox(self.root, check=check)
+                    self.assertEqual((self.catalog.read_bytes(), self.ledger.read_bytes()), before)
+
+    def test_single_location_selects_the_named_schema(self):
+        self.put_schema('a', 'int')
+        self.put_schema('b', 'string')
+        self.put_document('b.xsd')
+        report = process_inbox(self.root)
+        self.assertEqual(report['new_revisions'], 1)
+        [revision] = json.loads(self.catalog.read_bytes())['revisions']
+        self.assertEqual((revision['status'], revision['schema_path']), ('matched', 'b.xsd'))
+
+    def test_equivalent_xsds_allow_import_and_recheck_legacy_ledger_without_duplicate(self):
+        from sync import encode, write
+
+        self.put_schema('a', 'int')
+        self.put_schema('b', 'int')
+        self.put_document('a.xsd', './a.xsd')
+        report = process_inbox(self.root)
+        self.assertEqual(report['new_revisions'], 1)
+        before = self.catalog.read_bytes()
+        old = json.loads(self.ledger.read_bytes())
+        old['files']['incoming/test/batch/999.docx']['graph_match_version'] = 3
+        write(self.ledger, encode(old))
+        report = process_inbox(self.root)
+        self.assertEqual((report['processed'], report['new_revisions']), (1, 0))
+        self.assertEqual(self.catalog.read_bytes(), before)
+        self.assertEqual(process_inbox(self.root)['processed'], 0)
+
+
 class InboxImportTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)

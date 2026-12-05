@@ -103,14 +103,26 @@
    }
   }
   const generated=timestamp(data,'generated_at');
+  const reportStale=now-generated>STALE;
   const states=[sourceCard.state,checkState||'unknown',pub.state||'unknown'];
-  let tone=states.includes('failure')||states.includes('not_published')?'failure':
-   states.includes('stale')||now-generated>STALE?'stale':
+  const independentFinished=independentDeployment&&timestamp(independent,'finished_at');
+  const newerIndependentFailure=independent?.state==='failure'&&Number.isFinite(independentFinished)&&
+   ![pub,lastRun].some(run=>run?.state==='success'&&timestamp(run,'finished_at')>=independentFinished);
+  let tone=newerIndependentFailure||states.includes('failure')||states.includes('not_published')?'failure':
+   states.includes('stale')||reportStale?'stale':
    states.some(s=>['processing','waiting'].includes(s))?'processing':
    states.every(s=>s==='success')&&count!==null?'success':'unknown';
   if(!Number.isFinite(generated))tone='unknown';
   const superseded=pub.state==='superseded'&&sourceCard.state==='success'&&checkState==='success';
-  const summary={success:'Автообновление · успешно · '+(count?'новых редакций: '+count:'новых редакций нет'),failure:'Автообновление · есть ошибка',stale:'Автообновление · данные статуса устарели',processing:'Автообновление · проверка или публикация ожидается',unknown:superseded?'Автообновление · опубликована другая версия справочника':'Автообновление · не все этапы подтверждены'}[tone];
+  const staleText='данные статуса устарели';
+  const failureText=newerIndependentFailure?'ошибка независимой выкладки GitHub Pages':'есть ошибка';
+  const summary='Автообновление · '+{
+   success:'успешно · '+(count?'новых редакций: '+count:'новых редакций нет'),
+   failure:failureText+(reportStale?' · '+staleText:''),
+   stale:staleText,
+   processing:'проверка или публикация ожидается',
+   unknown:superseded?'опубликована другая версия справочника':'не все этапы подтверждены'
+  }[tone];
   return {tone,summary,updated:'Статус получен '+date(generated)+'. Фактический запуск может задержаться относительно расписания.',cards:[
    sourceCard,
    {title:'Новые редакции · '+(labels[checkState]||labels.unknown),state:checkState,lines:[versionsText,...(versions.checked_at?['Проверено '+date(timestamp(versions,'checked_at'))]:[]),'Следующий забор по расписанию: '+nextRun('github',now)],url:check.url,link:'Открыть проверку GitHub'},

@@ -29,6 +29,52 @@ class InventoryReplacementTests(unittest.TestCase):
         return [dict(environment='test', kind='link', url=f'https://lk-test.fss.ru/guide-{i}')
                 for i in range(start, stop)]
 
+    def test_literal_and_percent_encoded_urls_are_the_same_inventory_resource(self):
+        from auto_update import validate_inventory
+
+        def listing(path, query):
+            return [dict(environment=env, kind='link', url=f'https://example.com/{path}?name={query}')
+                    for env in ('prod', 'test')]
+
+        literal = listing('схема.zip', 'я')
+        encoded = listing('%d1%81%d1%85%d0%b5%d0%bc%d0%b0.zip', '%D1%8F')
+        expected = dict(previous_count=1, current_count=1, added=[], removed=[],
+                        unexplained_removed=[], replacements=[])
+        for before in (literal, literal + encoded):
+            with self.subTest(entries=len(before)):
+                diagnostics = {}
+                validate_inventory(dict(entries=before), dict(entries=encoded), diagnostics=diagnostics)
+                self.assertEqual(diagnostics, dict(prod=expected, test=expected))
+
+    def test_different_queries_escaped_separator_and_contours_remain_distinct(self):
+        from auto_update import inventory_changes
+
+        old_query = 'https://example.com/схема.zip?version=1'
+        new_query = 'https://example.com/схема.zip?version=2'
+        escaped = 'https://example.com/каталог%2farchive.zip'
+        separator = 'https://example.com/каталог/archive.zip'
+        switched = 'https://example.com/ссылка'
+
+        def listing(environment, urls):
+            return [dict(environment=environment, kind='link', url=url) for url in urls]
+
+        changes = inventory_changes(dict(entries=listing('prod', [old_query, escaped, switched])),
+                                    dict(entries=listing('prod', [new_query, separator]) + listing('test', [switched])))
+        self.assertEqual(changes['prod']['removed'], sorted([old_query, escaped, switched]))
+        self.assertEqual(changes['prod']['unexplained_removed'], changes['prod']['removed'])
+        self.assertEqual(changes['prod']['added'], sorted([new_query, separator]))
+        self.assertEqual(changes['test']['added'], [switched])
+
+    def test_inventory_compares_the_actual_download_for_an_alias(self):
+        from auto_update import inventory_changes
+
+        original = dict(environment='test', kind='docx', url='https://lk-test.fss.ru/specs_sedo/схема.docx')
+        alias = dict(original, url='https://lk-test.fss.ru/specs_sedo/схема', download_url=original['url'])
+        delta = inventory_changes(dict(entries=[original]), dict(entries=[alias]))['test']
+        self.assertEqual((delta['added'], delta['removed']), ([], []))
+        delta = inventory_changes(dict(entries=[alias]), dict(entries=[]))['test']
+        self.assertEqual(delta['removed'], [alias['url']])
+
     def test_accepts_eight_numbered_tom_replacements_in_the_70_to_67_inventory(self):
         from auto_update import validate_inventory
         volumes = [(3, 1010), (4, 32), (5, 33), (6, 34), (7, 11000),
