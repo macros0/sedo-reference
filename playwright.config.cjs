@@ -3,7 +3,8 @@ const { defineConfig } = require('@playwright/test');
 module.exports = defineConfig({
   testDir: './tests/browser',
   timeout: 30_000,
-  globalTimeout: 300_000,
+  // The full Chromium suite can take more than five minutes on CI runners.
+  globalTimeout: 900_000,
   expect: { timeout: 10_000 },
   workers: 1,
   forbidOnly: !!process.env.CI,
