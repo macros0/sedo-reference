@@ -36,6 +36,20 @@ async function validationScopes(prefix){
 (async()=>{
  const scoped=process.argv.find(arg=>arg.startsWith('--validation-scopes'));
  if(scoped){await validationScopes(scoped.split('=')[1]||'');return}
+ const arbitrary={...pack,files:{'message.xsd':Buffer.from('<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="request" type="xs:string"/></xs:schema>').toString('base64')}};
+ for(const encoding of ['windows-1251','cp1251']){
+  const xml=value=>Buffer.concat([
+   Buffer.from(`<?xml version="1.0" encoding="${encoding}"?><request>`),
+   Buffer.from(value),Buffer.from('</request>'),
+  ]);
+  assert.equal((await validate(xml([0xc0,0xc1,0xc2]),arbitrary)).valid,true,encoding);
+  const invalid=xml([0x98]);
+  assert.throws(()=>core.inspectBytes(invalid),/Некорректные байты/,encoding);
+  const result=await validate(invalid,arbitrary);
+  assert.equal(result.valid,false,encoding);
+  assert.equal(result.runtime,true,encoding);
+  assert.match(result.errors[0].message,/Некорректные байты/);
+ }
  const oldId=require('./fixtures/document-id-format-1.json');
  const legacyIdResult=await validate('<request><record><value>x</value></record></request>',oldId);
  assert.equal(legacyIdResult.runtime,true,JSON.stringify(legacyIdResult));
@@ -225,7 +239,6 @@ async function validationScopes(prefix){
  assert.throws(()=>core.inspectBytes(brokenUtf8),/байты/);
  const multi={...pack,fields:['request','request/a','request/a/x','request/b','request/b/x'],field_namespaces:[[''],[''],[''],[''],['']],files:{'message.xsd':Buffer.from('<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:complexType name="Block"><xs:sequence><xs:element name="x" type="xs:int"/></xs:sequence></xs:complexType><xs:element name="request"><xs:complexType><xs:sequence><xs:element name="a" type="Block"/><xs:element name="b" type="Block"/></xs:sequence></xs:complexType></xs:element></xs:schema>').toString('base64')}};
  r=await validate('<request><a><x\n>BAD</x></a><b><x>2</x></b></request>',multi);assert.ok(r.errors.some(e=>e.ambiguous&&e.locations.some(l=>l.path==='/request/a/x')),'real multiline errors cannot select only a later valid node');
- const arbitrary={...pack,files:{'message.xsd':Buffer.from('<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="request" type="xs:string"/></xs:schema>').toString('base64')}};
  const badAscii=Buffer.concat([Buffer.from('<?xml version="1.0" encoding="US-ASCII"?><request>'),Buffer.from([0xe9]),Buffer.from('</request>')]);assert.equal((await validate(badAscii,arbitrary)).valid,false,'invalid ASCII bytes must not be silently repaired');
  assert.equal((await validate('<request><!-- ordinary <!DOCTYPE marker --><![CDATA[<!ENTITY marker]]></request>',arbitrary)).valid,true,'declaration-like text in comments/CDATA is ordinary content');
  const latin=Buffer.concat([Buffer.from('<?xml version="1.0" encoding="ISO-8859-1"?><request>'),Buffer.from([128]),Buffer.from('</request>')]);assert.ok(core.inspectBytes(latin).includes(''),'ISO-8859-1 C1 byte must not become a Windows1252 character');

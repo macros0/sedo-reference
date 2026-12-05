@@ -18,7 +18,7 @@ from fields import build
 from manual_import import filename_metadata, fingerprint, inspect_upload, stage_import, promote_import, import_structure
 from sync import MAX_BYTES, encode, sha, write
 
-GRAPH_MATCH_VERSION = 3
+GRAPH_MATCH_VERSION = 4
 
 
 def detect_metadata(filename, environment, override=None):
@@ -116,8 +116,8 @@ def collect(root, ledger=None):
                 if archive not in archive_info:
                     archive_info[archive] = inspect_upload(read_checked(archive, inputs[archive]), "zip")
             schemas = [info.get('schemas', []) for info in archive_info.values()] if archive_info else None
-            structure=dict(import_structure(inspect_upload(read_checked(path, inputs[path]),"docx"),meta['number'], schemas)[0])
-            root_name, namespace, namespace_declared = root_metadata(structure.items())
+            structure, _ = import_structure(inspect_upload(read_checked(path, inputs[path]), "docx"), meta['number'], schemas)
+            root_name, namespace, namespace_declared = root_metadata(structure)
             candidates=[]
             matches=[]
             for archive in archives.get(path.parent,[]):
@@ -125,7 +125,7 @@ def collect(root, ledger=None):
                 for schema in info.get("schemas",[]):
                     if root_matches(schema, root_name, namespace, namespace_declared):
                         matches.append((archive,schema))
-            for archive,schema in prefer_schema_location(matches,structure.items()):
+            for archive,schema in prefer_schema_location(matches,structure):
                 closure, graph = resolved_dependencies(archive_info[archive]["schemas"], schema["path"])
                 digest = graph_digest(graph)
                 rid = schema_revision_id(env, meta['number'], inputs[path], sha(encode(closure)), digest,

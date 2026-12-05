@@ -348,6 +348,29 @@ class ExampleAuditTests(unittest.TestCase):
             results.append((finding['location'], finding['spec'], finding['xsd']))
         self.assertEqual(results[0], results[1])
 
+    def test_malformed_base64_soap_xml_has_the_same_diagnostic_as_plain_xml(self):
+        import base64
+
+        envelope = ('<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">'
+                    '<s:Body><send><messageType>{}</messageType><message>{}</message>'
+                    '</send></s:Body></s:Envelope>')
+        malformed = GOOD.replace('</number>', '\n</other>')
+        expected = self.check('Пример запроса', malformed)
+        self.assertEqual((expected[0], len(expected[1]), expected[2]), (1, 1, []))
+        self.assertIn('Строка 2.', expected[1][0]['spec'])
+        for encoding in ('utf-8', 'utf-8-sig', 'utf-16'):
+            with self.subTest(encoding=encoding):
+                encoded = base64.b64encode(malformed.encode(encoding)).decode()
+                self.assertEqual(self.check('Пример запроса', envelope.format(7, encoded)),
+                                 (0, [], ['Номер сообщения внутри SOAP не подтверждён.']))
+                self.assertEqual(self.check('Пример запроса', envelope.format(6, encoded)), expected)
+        valid = base64.b64encode(GOOD.encode()).decode()
+        self.assertEqual(self.check('Пример запроса', envelope.format(6, valid)), (1, [], []))
+        for payload in ('!!invalid-base64!!', base64.b64encode(b'<\x00\x01\x02\xff').decode()):
+            with self.subTest(payload=payload):
+                self.assertEqual(self.check('Пример запроса', envelope.format(6, payload)),
+                                 (0, [], ['Внутренний SOAP message не распознан как XML в Base64.']))
+
     def test_nested_application_message_does_not_hide_soap_validation(self):
         import base64
         self.write_schema(f'''<xs:schema xmlns:xs="{XS}" targetNamespace="urn:example" elementFormDefault="qualified">

@@ -1,5 +1,5 @@
 name: Publish reference
-run-name: ${{ inputs.update_run_id && format('Publish reference for check {0} attempt {1} at {2}', inputs.update_run_id, inputs.update_run_attempt, inputs.head_sha) || 'Publish reference' }}
+run-name: ${{ inputs.update_run_id && format('Publish reference for check {0} attempt {1} at {2}', inputs.update_run_id, inputs.update_run_attempt, inputs.head_sha) || github.event_name == 'push' && 'Publish reference for push' || 'Publish reference' }}
 on:
   push:
     branches: [main]
@@ -48,31 +48,40 @@ jobs:
         id: resume-imports
         run: |
           git fetch --no-tags origin refs/heads/main
-          saved=$(python publication_guard.py --resume-build "$GITHUB_SHA" "$(git rev-parse FETCH_HEAD)" "$GITHUB_RUN_ID")
+          saved=$(python publication_guard.py --build-preflight "$GITHUB_SHA" "$(git rev-parse FETCH_HEAD)" "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME")
+          if [ "$saved" = obsolete ]; then
+            echo 'obsolete=true' >> "$GITHUB_OUTPUT"
+            echo 'Main already advanced. Skipping this push.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [ -n "$saved" ]; then
             git checkout --detach "$saved"
           fi
           echo "sha=$saved" >> "$GITHUB_OUTPUT"
       - name: Install schema extraction dependencies
+        if: steps.resume-imports.outputs.obsolete != 'true'
         run: python -m pip install -r requirements.txt
       - uses: actions/setup-node@v4
+        if: steps.resume-imports.outputs.obsolete != 'true'
         with:
           node-version: "22"
           cache: npm
       - name: Install browser test dependencies
+        if: steps.resume-imports.outputs.obsolete != 'true'
         run: |
           npm ci
           npx playwright install --with-deps chromium
       - name: Validate and apply pending Russian collector snapshots
-        if: ${{ steps.resume-imports.outputs.sha == '' }}
+        if: steps.resume-imports.outputs.obsolete != 'true' && steps.resume-imports.outputs.sha == ''
         env:
           SEDO_SFR_POLITE: '1'
           SEDO_COLLECTOR_SOURCE: ${{ vars.SEDO_COLLECTOR_SOURCE || 'sourcecraft' }}
         run: python collector_snapshots.py
       - name: Import incoming specifications
-        if: ${{ steps.resume-imports.outputs.sha == '' }}
+        if: steps.resume-imports.outputs.obsolete != 'true' && steps.resume-imports.outputs.sha == ''
         run: python import_inbox.py
       - name: Build the validated reference
+        if: steps.resume-imports.outputs.obsolete != 'true'
         run: |
           python update_catalog.py --offline
           python verify.py
@@ -81,14 +90,16 @@ jobs:
           node tests/test_attribute_ref_constraints.cjs --all-editions
           touch site/.nojekyll
       - name: Test generated candidate invariants
+        if: steps.resume-imports.outputs.obsolete != 'true'
         run: |
           python -m unittest discover -s tests -q
           npm run test:node
       - name: Test built reference in Chromium
+        if: steps.resume-imports.outputs.obsolete != 'true'
         run: npm run test:browser
       - name: Save browser test report
         uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.resume-imports.outputs.obsolete != 'true' }}
         with:
           name: browser-test-report-${{ github.run_attempt }}
           path: |
@@ -97,6 +108,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Save validated imports
+        if: steps.resume-imports.outputs.obsolete != 'true'
         id: saved-imports
         env:
           RESUMED_SHA: ${{ steps.resume-imports.outputs.sha }}
@@ -124,6 +136,7 @@ jobs:
           echo "candidate_sha=$selected" >> "$GITHUB_OUTPUT"
           # The token push does not start another workflow. Publish this checked artifact below.
       - name: Record the validated artifact commit
+        if: steps.resume-imports.outputs.obsolete != 'true'
         id: candidate
         env:
           CANDIDATE_SHA: ${{ steps.saved-imports.outputs.candidate_sha }}
@@ -137,7 +150,7 @@ jobs:
               print('catalog_sha256=' + hashlib.sha256(Path('site/catalog-data.js').read_bytes()).hexdigest(), file=output)
           PY
       - name: Write incoming report
-        if: always()
+        if: always() && steps.resume-imports.outputs.obsolete != 'true'
         run: |
           python - <<'PY'
           import os
@@ -148,14 +161,16 @@ jobs:
                   f.write("## Incoming specifications\n\n~~~json\n" + report.read_text("utf8") + "\n~~~\n")
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.resume-imports.outputs.obsolete != 'true'
         with:
           name: incoming-import-report-${{ github.run_attempt }}
           path: inbox-report.json
           if-no-files-found: ignore
           retention-days: 30
       - uses: actions/configure-pages@v5
+        if: steps.resume-imports.outputs.obsolete != 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.resume-imports.outputs.obsolete != 'true'
         id: pages-artifact
         with:
           path: site
@@ -163,6 +178,7 @@ jobs:
           retention-days: 30
   deploy:
     needs: build
+    if: needs.build.outputs.candidate_sha != ''
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -16,6 +16,7 @@ REPO = 'macros0/sedo-reference'
 STATUS_BRANCH = 'automation-status'
 SOURCE = 'alexey-sagitov/sedo-xsd-collector'
 INTERRUPTED_CHECK_STATES = ('failure', 'cancelled')
+PUSH_PUBLICATION_TITLE = 'Publish reference for push'
 
 
 def utcnow():
@@ -51,6 +52,18 @@ def publication_dispatch_matches(page, target):
     return page.get('event') == 'workflow_dispatch' and page.get('display_title') == title
 
 
+def dispatch_target(page, check):
+    """Recover the request identity from the Pages workflow's generated title."""
+    if page.get('event') != 'workflow_dispatch' or not check or run_start(page) < run_start(check):
+        return None
+    title = re.fullmatch(r'Publish reference for check (\d+) attempt (\d+) at ([0-9a-f]{40})',
+                         page.get('display_title') or '')
+    if title:
+        target = dict(zip(('update_run_id', 'update_run_attempt', 'head_sha'), title.groups()))
+        if targets_check(target, check):
+            return target
+
+
 def publication_receipt_matches(page, target):
     receipt = page.get('publication_receipt')
     return (page.get('event') == 'workflow_dispatch' and isinstance(receipt, dict)
@@ -70,6 +83,7 @@ def run_start(run):
 def latest_independent_page(pages, linked_run_id):
     standalone = (page for page in pages if page.get('event') in ('push', 'workflow_dispatch')
                   and page['id'] != linked_run_id
+                  and not page.get('obsolete_push')
                   and not page.get('publication_receipt')
                   and not (page.get('display_title') or '').startswith('Publish reference for check '))
     return max(standalone, key=lambda page: (run_start(page), page['id']), default=None)
@@ -124,15 +138,26 @@ def build_status(source, checks, pages, reports, legacy_catalogs, now=None, conf
     started = run_start(check) if check else ''
     interrupted = check_info['state'] in INTERRUPTED_CHECK_STATES
     publication = dict(state='not_published' if interrupted else 'waiting' if check else 'unknown')
-    if check and report.get('status') == 'ok':
+    if check:
         expected = target.get('head_sha') if targets_check(target, check) else None
-        candidates = sorted((p for p in pages if run_start(p) >= started),
+        candidates = sorted((p for p in pages if run_start(p) >= started and not p.get('obsolete_push')),
                             key=lambda p: (run_start(p), p['id']), reverse=True)
         matched = None
         if 'catalog_sha256' in target:
             matched = next((p for p in candidates if expected and (
                 publication_receipt_matches(p, target) or publication_dispatch_matches(p, target))), None)
-        elif not interrupted and (source_synced or not latest and not heartbeat_error):
+        elif not target:
+            for page in candidates:
+                from_title = dispatch_target(page, check)
+                if from_title:
+                    matched = page
+                    receipt = page.get('publication_receipt') or {}
+                    digest = receipt.get('checked_catalog_sha256') if isinstance(receipt, dict) else None
+                    if page.get('deploy_time_verified') and re.fullmatch('[0-9a-f]{64}', str(digest)):
+                        target = dict(from_title, catalog_sha256=digest)
+                    break
+        if not matched and 'catalog_sha256' not in target and report.get('status') == 'ok' and (
+                not interrupted and (source_synced or not latest and not heartbeat_error)):
             # A standalone push can share the SHA and catalog time of an interrupted check.
             matched = next((p for p in candidates if
                 (expected and p.get('head_sha') == expected) or
@@ -148,6 +173,8 @@ def build_status(source, checks, pages, reports, legacy_catalogs, now=None, conf
                         publication['state'] = 'superseded'
                 elif publication['state'] == 'success':
                     publication['state'] = 'unknown'
+            elif dispatch_target(matched, check) and not target and publication['state'] == 'success':
+                publication['state'] = 'unknown'
     independent = latest_independent_page(pages, publication.get('run_id'))
     previous = latest_success(pages)
     sc['contours'] = {env: with_public_times(contour, 'observed_at') for env, contour in sc['contours'].items()}
@@ -177,7 +204,8 @@ def publication_evidence(run, *, include_first_success=False):
     """Follow a status-only retry to the attempt that ran the deployment."""
     attempt = run.get('run_attempt', 1)
     first_success = attempt == 1 and run.get('conclusion') == 'success'
-    if run.get('status') != 'completed' or (first_success and not include_first_success):
+    requires_deploy = run.get('event') == 'push' and run.get('display_title') == PUSH_PUBLICATION_TITLE
+    if run.get('status') != 'completed' or (first_success and not (include_first_success or requires_deploy)):
         return run
     for number in range(attempt, 0, -1):
         jobs = list(publication_jobs(run['id'], number))
@@ -186,9 +214,13 @@ def publication_evidence(run, *, include_first_success=False):
             original = run if number == attempt else api(f"actions/runs/{run['id']}/attempts/{number}")
             return dict(original, run_attempt=number, status='completed', conclusion='success',
                         updated_at=deploy['completed_at'], deploy_time_verified=True)
+        if deploy and deploy.get('conclusion') == 'skipped' and run.get('event') == 'push':
+            original = run if number == attempt else api(f"actions/runs/{run['id']}/attempts/{number}")
+            if original.get('conclusion') == 'success':
+                return dict(original, run_attempt=number, conclusion='skipped', obsolete_push=True)
         if not jobs or any(job['name'] != 'refresh-status' for job in jobs):
             break
-    if not first_success and run.get('conclusion') == 'success':
+    if (requires_deploy or not first_success) and run.get('conclusion') == 'success':
         return dict(run, conclusion='unknown')
     return run
 
@@ -295,12 +327,13 @@ def run_reports(run):
 
 
 def publication_receipts(pages, target, check, errors):
-    if not targets_check(target, check):
+    if not check or target and not targets_check(target, check):
         return pages
     started = check.get('run_started_at') or check.get('created_at', '')
     result = []
     for page in pages:
         if (page.get('event') == 'workflow_dispatch' and page.get('status') == 'completed'
+                and (target or dispatch_target(page, check))
                 and (page.get('run_started_at') or page.get('created_at', '')) >= started):
             try:
                 name = f"pages-publication-receipt-{page.get('run_attempt', 1)}"
@@ -456,11 +489,14 @@ def collect_status(publication_run_id=None, check_run_id=None, check_run_attempt
             try:
                 first_successes[run['id']] = publication_evidence(run, include_first_success=True)
             except (RuntimeError, KeyError, OSError, subprocess.SubprocessError):
-                # A first successful workflow proves deployment even if the
-                # service cannot supply its exact job completion timestamp.
-                first_successes[run['id']] = run
+                # Legacy workflows could only succeed by deploying. A newer
+                # push may succeed by skipping a superseded build.
+                first_successes[run['id']] = (
+                    dict(run, conclusion='unknown') if run.get('display_title') == PUSH_PUBLICATION_TITLE else run)
         evidence = first_successes[run['id']]
-        return dict(run, updated_at=evidence['updated_at'], deploy_time_verified=evidence.get('deploy_time_verified', False))
+        return dict(run, updated_at=evidence['updated_at'], conclusion=evidence.get('conclusion'),
+                    deploy_time_verified=evidence.get('deploy_time_verified', False),
+                    obsolete_push=evidence.get('obsolete_push', False))
 
     def latest_deployment(runs, best=None):
         successful = sorted((run for run in runs if run_info(run)['state'] == 'success'),
@@ -479,20 +515,21 @@ def collect_status(publication_run_id=None, check_run_id=None, check_run_attempt
     check = checks[0] if checks else None
     check_started = run_start(check) if check else ''
     legacy_allowed = run_info(check)['state'] not in INTERRUPTED_CHECK_STATES
-    def deployment(run):
-        independent = run['id'] == independent_id
+    def deployment(run, *, independent=False):
+        independent = independent or run['id'] == independent_id
         if (known_success and run.get('updated_at', '') < known_success['updated_at']
                 and (run['id'], run.get('run_attempt', 1)) != current_target and not independent):
             return run
         try:
             if ((independent and run.get('run_attempt', 1) == 1 or
-                 'catalog_sha256' in target and (run['id'], 1) == current_target)
+                 (not target or 'catalog_sha256' in target) and (run['id'], 1) == current_target)
                     and run_info(run)['state'] == 'success'):
                 return first_deployment(run)
             return publication_evidence(run)
         except (RuntimeError, KeyError, OSError, subprocess.SubprocessError) as error:
             errors.append('Deployment evidence: ' + str(error)[:350])
-            if run.get('run_attempt', 1) > 1 and run.get('conclusion') == 'success':
+            if run.get('conclusion') == 'success' and (
+                    run.get('run_attempt', 1) > 1 or run.get('display_title') == PUSH_PUBLICATION_TITLE):
                 return dict(run, conclusion='unknown')
             return run
     try:
@@ -507,6 +544,9 @@ def collect_status(publication_run_id=None, check_run_id=None, check_run_attempt
         pages = publication_receipts(pages, target, check, errors)
         eligible_targets = [page for page in pages if publication_receipt_matches(page, target)
                             or publication_dispatch_matches(page, target)]
+    elif not target:
+        pages = publication_receipts(pages, target, check, errors)
+        eligible_targets = [page for page in pages if dispatch_target(page, check)]
     elif legacy_allowed:
         eligible_targets = [page for page in pages if target.get('head_sha')
                             and page.get('head_sha') == target['head_sha']
@@ -514,12 +554,22 @@ def collect_status(publication_run_id=None, check_run_id=None, check_run_attempt
     target_page = max(eligible_targets, key=lambda page: (page.get('run_started_at') or page.get('created_at', ''), page['id']), default=None)
     if target_page:
         current_target = (target_page['id'], target_page.get('run_attempt', 1))
-    independent_page = latest_independent_page(pages, target_page['id'] if target_page else None)
+    target_id = target_page['id'] if target_page else None
+    pages = [first_deployment(page) if page.get('run_attempt', 1) == 1 and page['id'] in first_successes
+             else page for page in pages]
+    independent_page = latest_independent_page(pages, target_id)
+    while independent_page and independent_page.get('conclusion') == 'success':
+        actual = deployment(independent_page, independent=True)
+        if not actual.get('obsolete_push'):
+            break
+        prior = latest_deployment(successful_prior_attempts([actual], errors))
+        pages = [(prior or actual) if page['id'] == actual['id'] else page for page in pages]
+        independent_page = latest_independent_page(pages, target_id)
     independent_id = independent_page['id'] if independent_page else None
     deployments = []
     for page in pages:
         actual = deployment(page)
-        if 'catalog_sha256' in target and actual.get('run_attempt', 1) != page.get('run_attempt', 1):
+        if (not target or 'catalog_sha256' in target) and actual.get('run_attempt', 1) != page.get('run_attempt', 1):
             actual, = publication_receipts([actual], target, check, errors)
         deployments.append(actual)
     pages = deployments

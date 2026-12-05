@@ -76,6 +76,26 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
+for (const encoding of ['windows-1251', 'cp1251']) {
+  test(`binary ${encoding} XML rejects byte 0x98 before schema validation`, async ({ page }) => {
+    const validator = await openValidator(page, result);
+    const [before, after] = validXml.split('TEST');
+    for (const [value, status] of [
+      [[0xc0, 0xc1, 0xc2], 'XML соответствует XSD'],
+      [[0x98], 'Некорректные байты'],
+    ]) {
+      const buffer = Buffer.concat([
+        Buffer.from(`<?xml version="1.0" encoding="${encoding}"?>\n${before}`),
+        Buffer.from(value), Buffer.from(after),
+      ]);
+      await validator.getByLabel('Выберите XML до 10 МиБ', { exact: true })
+        .setInputFiles({ name: 'result.xml', mimeType: 'application/xml', buffer });
+      await validator.getByRole('button', { name: 'Проверить XML', exact: true }).click();
+      await expect(validator.getByRole('status')).toContainText(status);
+    }
+  });
+}
+
 test('default comparison chooses different production and test editions', async ({ page }) => {
   await page.goto('#message=10510');
   await page.getByRole('link', { name: 'Сравнить редакции', exact: true }).click();

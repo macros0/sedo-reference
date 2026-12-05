@@ -102,6 +102,20 @@ const expectedLast='Последняя успешная выкладка: 13.11.
 const publicationCard=model(publicationReport,now).cards[2];
 assert.equal(publicationCard.url,related.url);
 assert.deepEqual(publicationCard.latestDeployment,{text:expectedLast,url:latest.url},'an independent deployment stays visible alongside the earlier verified publication');
+for(const [finished_at,tone,summary] of [
+ ['2026-11-13T10:45:00Z','failure',/ошибка независимой выкладки GitHub Pages/],
+ ['2026-11-13T10:15:00Z','success',/успешно · новых редакций нет/]
+]){
+ const report=structuredClone(publicationReport);
+ report.github.independent_publication={state:'failure',run_id:43,url:publicationURL(43),finished_at};
+ const view=model(report,now);
+ assert.equal(view.tone,tone);
+ assert.match(view.summary,summary);
+ assert.equal(view.cards[2].state,'success');
+ assert.equal(view.cards[2].url,related.url);
+ assert.match(view.cards[2].independentDeployment.text,/Независимая выкладка · Ошибка/);
+ assert.equal(view.cards[2].latestDeployment.url,latest.url);
+}
 for(const [state,tone] of [['waiting','processing'],['failure','failure'],['superseded','unknown']]){
  const independent=structuredClone(publicationReport);independent.github.publication.state=state;
  const view=model(independent,now);
@@ -190,6 +204,14 @@ for(const state of ['processing','failure']){
 d=structuredClone(data);d.github.check.state='processing';d.github.versions.count=null;assert.match(model(d,now).cards[1].lines[0],/выполняется/);
 d=structuredClone(data);delete d.sourcecraft.contours.test.observed_at;assert.notEqual(model(d,now).tone,'success');
 d=structuredClone(data);d.sourcecraft.state='failure';assert.equal(model(d,now).tone,'failure');
+const reportExpiry=Date.parse('2026-11-14T23:00:00Z');
+for(const offset of [-1,0,1]){
+ const view=model(d,reportExpiry+offset);
+ assert.equal(view.tone,'failure');
+ assert.match(view.summary,/есть ошибка/);
+ if(offset>0)assert.match(view.summary,/данные статуса устарели/);
+ else assert.doesNotMatch(view.summary,/устарели/);
+}
 assert.equal(model(data,now+48*3600*1000).tone,'stale');
 d=structuredClone(data);d.generated_at='bad';assert.equal(model(d,now).tone,'unknown');assert.doesNotThrow(()=>date('bad'));
 assert.equal(safeLink('javascript:alert(1)'),null);assert.equal(safeLink('https://evil.test'),null);
@@ -275,6 +297,18 @@ console.log('Automation status states and safe links passed.');
   ['Открыть последнюю успешную выкладку',latest.url+'/attempts/1']
  ]);
  current.github=saved;
+ const freshGeneratedAt=current.generated_at;
+ current.github.publication.state='failure';
+ current.generated_at=new Date(Date.parse(freshGeneratedAt)-48*3600*1000).toISOString();
+ await app.refresh();
+ assert.equal(nodes['automation-status'].dataset.tone,'failure');
+ assert.match(nodes['automation-summary'].textContent,/есть ошибка.*данные статуса устарели/);
+ current.generated_at=freshGeneratedAt;
+ await app.refresh();
+ assert.equal(nodes['automation-status'].dataset.tone,'failure');
+ assert.match(nodes['automation-summary'].textContent,/есть ошибка/);
+ assert.doesNotMatch(nodes['automation-summary'].textContent,/устарели/);
+ current.github.publication.state='success';
  let release;pending=new Promise(resolve=>{release=resolve});
  const before=calls,inFlight=app.refresh();
  visibility('hidden');visibility('visible');await app.refresh();assert.equal(calls,before+1,'visibility changes and manual clicks do not overlap requests');

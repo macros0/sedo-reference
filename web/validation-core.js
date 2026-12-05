@@ -32,6 +32,8 @@ function inspectBytes(bytes){
  let text;
  try{
   const label=encoding.toLowerCase();
+  // TextDecoder maps this undefined Windows-1251 byte to U+0098 even in fatal mode.
+  if(['windows-1251','cp1251'].includes(label)&&bytes.includes(0x98))throw Error('Недопустимый байт Windows-1251');
   if(['ascii','us-ascii'].includes(label)){
    if(bytes.some(b=>b>127))throw Error('Недопустимый байт ASCII');text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   }else if(['iso-8859-1','iso8859-1','latin1'].includes(label)){

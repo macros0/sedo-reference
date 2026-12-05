@@ -26,6 +26,14 @@ def resume_build_candidate(base, current, run_id, *, cwd=None):
     return current if paths and all(path.startswith((b'state/', b'data/')) for path in paths) else None
 
 
+def build_preflight(base, current, run_id, event, *, cwd=None):
+    """Skip a superseded push unless this run already saved a validated import."""
+    saved = resume_build_candidate(base, current, run_id, cwd=cwd)
+    if saved:
+        return saved
+    return 'obsolete' if event == 'push' and base != current else ''
+
+
 def select_build_candidate(base, candidate, current, *, cwd=None):
     """Resume a tested tree already saved as a sibling of the retry commit."""
     if not all(re.fullmatch(r'[0-9a-f]{40}', sha) for sha in (base, candidate, current)):
@@ -70,10 +78,13 @@ if __name__ == '__main__':
     args.add_argument('candidate_sha', nargs='?')
     args.add_argument('--build-candidate', nargs=3, metavar=('BASE', 'CANDIDATE', 'CURRENT'))
     args.add_argument('--resume-build', nargs=3, metavar=('BASE', 'CURRENT', 'RUN_ID'))
+    args.add_argument('--build-preflight', nargs=4, metavar=('BASE', 'CURRENT', 'RUN_ID', 'EVENT'))
     options = parser.parse_args()
     if options.build_candidate:
         print(select_build_candidate(*options.build_candidate))
     elif options.resume_build:
         print(resume_build_candidate(*options.resume_build) or '')
+    elif options.build_preflight:
+        print(build_preflight(*options.build_preflight))
     else:
         print('Validated Pages candidate ' + ensure_current(options.candidate_sha))

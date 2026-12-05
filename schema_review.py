@@ -6,11 +6,12 @@ from xml.etree import ElementTree as ET
 import audit_individual_tables
 import audit_module_tables
 import audit_xml_examples
+from document_metadata import cell_text
 from module_xsd import W, text
 from review_field_links import attach_targets, attach_schema_sources
 
 
-def compare_schema_location(body, schema_path):
+def compare_schema_location(body, schema_path, *, confirmed_wsdl_location=None):
     count, findings = 0, []
     for number, table in enumerate(body.findall(W + "tbl"), 1):
         for row in table.findall(W + "tr"):
@@ -22,6 +23,8 @@ def compare_schema_location(body, schema_path):
             if not relative:
                 continue
             count += 1
+            if confirmed_wsdl_location and cell_text(cells[1]) == confirmed_wsdl_location:
+                continue
             # Some deliveries put the contents of the logical xsd directory
             # directly under the dated archive wrapper.
             relative = relative.removeprefix("xsd/")
@@ -60,7 +63,12 @@ def compare_revision(revision, fields, objects):
         tables, table_findings = audit_module_tables.audit(revision, prepared, fields, notes=table_notes, archive_path=archive)
     else:
         tables, table_findings = audit_individual_tables.audit(revision, body, fields, archive_path=archive, notes=table_notes)
-        paths, path_findings = compare_schema_location(body, revision["schema_path"])
+        confirmed_wsdl_location = None
+        # A confirmed DOCX locator names the WSDL resource, whose packaged path can differ.
+        if revision.get("schema_source_type") == "wsdl" and revision.get("schema_docx_path"):
+            confirmed_wsdl_location = revision.get("schema_docx_location")
+        paths, path_findings = compare_schema_location(body, revision["schema_path"],
+                                                      confirmed_wsdl_location=confirmed_wsdl_location)
         tables += paths
         table_findings = [*table_findings, *path_findings]
     examples, example_findings, notes = audit_xml_examples.audit(revision, body, archive)

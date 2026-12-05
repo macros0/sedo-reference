@@ -564,6 +564,150 @@ class AutomationStatusTests(unittest.TestCase):
         self.assertEqual(result['github']['publication']['state'],'success')
         self.assertEqual(result['github']['publication']['candidate_sha'], receipt['candidate_sha'])
 
+    def test_missing_check_reports_use_only_a_receipt_for_the_confirmed_deploy_attempt(self):
+        from unittest.mock import patch
+        from automation_status import collect_status
+
+        check, page, _, receipt = self.publication_fixture()
+        check = dict(check, conclusion='failure')
+        title = 'Publish reference for check 10 attempt 2 at ' + receipt['checked_sha']
+        page = dict(page, display_title=title)
+        standalone = dict(run(21, sha=receipt['checked_sha'], created='2026-11-13T08:06:00Z'), event='push')
+        for overrides, artifact, deploy, expected in (
+                ({}, receipt, True, 'success'),
+                ({'run_attempt': 1}, dict(receipt, pages_run_attempt=1), True, 'success'),
+                ({}, dict(receipt, pages_run_attempt=2), True, 'unknown'),
+                ({}, dict(receipt, checked_sha='b'*40), True, 'unknown'),
+                ({}, dict(receipt, checked_catalog_sha256='invalid'), True, 'unknown'),
+                ({}, dict(receipt, catalog_sha256='e'*64), True, 'superseded'),
+                ({}, None, True, 'unknown'),
+                ({}, receipt, False, 'unknown'),
+                ({'display_title': title.replace('attempt 2', 'attempt 1')}, receipt, True, 'not_published')):
+            with self.subTest(overrides=overrides, artifact=artifact, deploy=deploy):
+                pages = [standalone, dict(page, **overrides)]
+
+                def read(path):
+                    if 'check-sfr.yml' in path:
+                        return {'workflow_runs': [check]}
+                    if 'pages.yml' in path:
+                        return {'workflow_runs': pages}
+                    if '/jobs?' in path:
+                        if 'runs/20/' in path and not deploy:
+                            return {'jobs': []}
+                        return {'jobs': [{'name': 'deploy', 'conclusion': 'success', 'completed_at': page['updated_at']}]}
+                    self.fail(path)
+
+                with patch('automation_status.api', side_effect=read), \
+                        patch('automation_status.sourcecraft_status', return_value=None), \
+                        patch('automation_status.run_reports', return_value={}), \
+                        patch('automation_status.artifact_reports', return_value={'publication-receipt.json': artifact}) as artifacts:
+                    result = collect_status()['github']
+                self.assertEqual(result['check']['state'], 'failure')
+                self.assertEqual(result['publication']['state'], expected)
+                self.assertEqual(result['independent_publication']['run_id'], standalone['id'])
+                if expected == 'success':
+                    self.assertEqual(result['publication']['candidate_sha'], receipt['candidate_sha'])
+                    artifacts.assert_called_once()
+
+    def test_obsolete_push_with_skipped_deploy_is_not_a_publication(self):
+        from unittest.mock import patch
+        from automation_status import collect_status
+
+        prior = dict(run(21, created='2026-11-13T07:00:00Z'), event='push', updated_at='2026-11-13T07:10:00Z')
+        obsolete = dict(run(22), event='push', display_title='Publish reference for push')
+
+        for jobs, independent in (([dict(name='deploy', conclusion='skipped')], prior['id']),
+                                  (None, obsolete['id'])):
+            with self.subTest(jobs=jobs):
+                def read(path):
+                    if 'check-sfr.yml' in path:
+                        return {'workflow_runs': []}
+                    if 'pages.yml' in path:
+                        return {'workflow_runs': [obsolete, prior]}
+                    if '/jobs?' in path:
+                        if 'runs/22/' not in path:
+                            return {'jobs': [dict(name='deploy', conclusion='success', completed_at=prior['updated_at'])]}
+                        if jobs is None:
+                            raise RuntimeError('Attempt jobs are unavailable')
+                        return {'jobs': jobs}
+                    self.fail(path)
+
+                with patch('automation_status.api', side_effect=read), \
+                        patch('automation_status.sourcecraft_status', return_value=None):
+                    status = collect_status()['github']
+                self.assertEqual(status['last_successful_publication']['run_id'], prior['id'])
+                self.assertEqual(status['independent_publication']['run_id'], independent)
+                self.assertEqual(status['independent_publication']['state'], 'success' if jobs else 'unknown')
+
+    def test_status_only_retry_keeps_obsolete_push_out_of_publication_history(self):
+        from unittest.mock import patch
+        from automation_status import publication_evidence
+
+        original = dict(run(20), event='push', display_title='Publish reference for push')
+        retry = dict(original, run_attempt=2)
+        jobs = {1: [{'name': 'deploy', 'conclusion': 'skipped'}],
+                2: [{'name': 'refresh-status', 'conclusion': 'success'}]}
+        with patch('automation_status.publication_jobs', side_effect=lambda _, n: jobs[n]), \
+                patch('automation_status.api', return_value=original):
+            evidence = publication_evidence(retry)
+        self.assertEqual(evidence.get('conclusion'), 'skipped')
+        self.assertTrue(evidence.get('obsolete_push'))
+
+    def test_multiple_obsolete_pushes_do_not_hide_an_older_independent_failure(self):
+        from unittest.mock import patch
+        from automation_status import collect_status
+
+        failure = dict(run(17, conclusion='failure'), event='push')
+        obsolete = [dict(run(18), event='push', display_title='Publish reference for push'),
+                    dict(run(19), event='push', display_title='Publish reference for push', run_attempt=2)]
+        linked = dict(run(20, created='2026-11-13T10:00:00Z'), event='workflow_dispatch',
+                      display_title='Publish reference for check 10 attempt 1 at ' + 'a'*40,
+                      updated_at='2026-11-13T10:05:00Z')
+
+        def read(path):
+            if 'check-sfr.yml' in path:
+                return {'workflow_runs': []}
+            if 'pages.yml' in path:
+                return {'workflow_runs': [linked, *reversed(obsolete), failure]}
+            if '/jobs?' in path:
+                if 'runs/20/' in path:
+                    return {'jobs': [dict(name='deploy', conclusion='success', completed_at=linked['updated_at'])]}
+                return {'jobs': [dict(name='deploy', conclusion='skipped')]}
+            self.fail(path)
+
+        with patch('automation_status.api', side_effect=read), \
+                patch('automation_status.sourcecraft_status', return_value=None):
+            status = collect_status()['github']
+        self.assertEqual(status['last_successful_publication']['run_id'], linked['id'])
+        self.assertEqual(status['independent_publication']['run_id'], failure['id'])
+
+    def test_obsolete_build_retry_keeps_its_original_independent_deployment(self):
+        from unittest.mock import patch
+        from automation_status import collect_status
+
+        original = dict(run(20), event='push', display_title='Publish reference for push')
+        retry = dict(original, run_attempt=2, updated_at='2026-11-13T10:00:00Z')
+
+        def read(path):
+            if 'check-sfr.yml' in path:
+                return {'workflow_runs': []}
+            if 'pages.yml' in path:
+                return {'workflow_runs': [retry]}
+            if path == 'actions/runs/20/attempts/1':
+                return original
+            if '/attempts/1/jobs?' in path:
+                return {'jobs': [dict(name='deploy', conclusion='success', completed_at=original['updated_at'])]}
+            if '/attempts/2/jobs?' in path:
+                return {'jobs': [dict(name='deploy', conclusion='skipped')]}
+            self.fail(path)
+
+        with patch('automation_status.api', side_effect=read), \
+                patch('automation_status.sourcecraft_status', return_value=None), \
+                patch('automation_status.successful_prior_attempts', successful_prior_attempts):
+            status = collect_status()['github']
+        for key in ('independent_publication', 'last_successful_publication'):
+            self.assertEqual((status[key]['state'], status[key].get('run_attempt')), ('success', 1))
+
     def test_final_refresh_reads_finished_run_when_workflow_list_still_shows_processing(self):
         from unittest.mock import patch
         from automation_status import collect_status

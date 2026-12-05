@@ -232,7 +232,7 @@ async function renderComparison(m,params,applied=false,view=null){
    detachedUndoError.textContent=detachedUndoError.hidden?"":undoFailure.message;
   }
   search.oninput=draw;kind.onchange=draw;refreshComparison();
-  const mappingPanel=SedoMapping.mount(mappingHost,mappingOptions,saved,()=>renderComparison(m,params,true),{openSaved:view?.openSaved,onSavedChange:latest=>{
+  const mappingPanel=SedoMapping.mount(mappingHost,mappingOptions,saved,()=>renderComparison(m,params,true,{search:search.value,kind:kind.value}),{openSaved:view?.openSaved,onSavedChange:latest=>{
    saved=latest;feedback?.remove();refreshComparison();
   }});
   const storageKey=SedoMapping.storageKey(left,right);
