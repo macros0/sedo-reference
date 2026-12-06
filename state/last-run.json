@@ -1,20 +1,15 @@
 {
   "status": "ok",
-  "started_at": "2026-12-05T13:38:54.394003+00:00",
-  "observed_at": "2026-12-05T13:51:13.951277+00:00",
+  "started_at": "2026-12-06T13:40:39.857597+00:00",
+  "observed_at": "2026-12-06T13:52:42.333027+00:00",
   "errors": [],
   "snapshot": "6454f0d8877431c5c98c518031f0e69786e1a6d6b728ed23d380c54466c23d1c",
-  "previous": "0296d127eb7674a7c17203eff92ad9afc17265c41173ccab800e359953444412",
+  "previous": "6454f0d8877431c5c98c518031f0e69786e1a6d6b728ed23d380c54466c23d1c",
   "files": 108,
   "diff": {
     "added": [],
     "removed": [],
-    "changed": [
-      [
-        "test",
-        "https://lk-test.fss.ru/mchd.html"
-      ]
-    ]
+    "changed": []
   },
   "collector_replay": [
     {
