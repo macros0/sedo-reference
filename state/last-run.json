@@ -1,66 +1,15 @@
 {
   "status": "ok",
-  "started_at": "2026-12-07T13:44:17.219205+00:00",
-  "observed_at": "2026-12-07T13:56:47.904446+00:00",
+  "started_at": "2026-12-07T16:07:54.329990+00:00",
+  "observed_at": "2026-12-07T16:20:24.057165+00:00",
   "errors": [],
   "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602",
-  "previous": "6454f0d8877431c5c98c518031f0e69786e1a6d6b728ed23d380c54466c23d1c",
+  "previous": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602",
   "files": 108,
   "diff": {
-    "added": [
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/WOZM_XSD_07_12_26.zip"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_15_Тип_сообщения_10010_v3.1.0_тест_07.12.26.docx"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_2_Типовые_элементы_v3.0.9_тест_07.12.26.docx"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_6_Возмещения_Том_3_Тип_сообщения_12010_v3.4.1_тест_07.12.26.docx"
-      ]
-    ],
-    "removed": [
-      [
-        "test",
-        "https://ecp-test-sedo.sfr.gov.ru/sedo/fss/api/soap/SedoGatewaySimple?wsdl"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_11_2026.zip"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/WOZM_XSD_23_11_26.zip"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_15_Тип_сообщения_10010_v3_0_4_тест_13.08.2026.docx"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_2_Типовые_элементы_v3.0.8_тест_23.11.26.docx"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_6_Возмещения_Том_3_Тип_сообщения_12010_v3.4.0_тест_23.11.26.docx"
-      ]
-    ],
-    "changed": [
-      [
-        "test",
-        "https://lk-test.fss.ru/mchd.html"
-      ]
-    ]
+    "added": [],
+    "removed": [],
+    "changed": []
   },
   "collector_replay": [
     {
