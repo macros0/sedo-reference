@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-07T14:52:58.621209+00:00",
+  "generated_at": "2026-12-07T15:40:39.473672+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
     "state": "unknown",
@@ -13,27 +13,20 @@
   },
   "github": {
     "check": {
-      "state": "success",
-      "run_id": 47833629312,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/47833629312",
+      "state": "processing",
+      "run_id": 47856850688,
+      "url": "https://github.com/macros0/sedo-reference/actions/runs/47856850688",
       "run_attempt": 1,
-      "started_at": "2026-12-07T13:43:16Z",
-      "finished_at": "2026-12-07T14:45:46Z",
-      "started_at_utc": "2026-12-07T13:43:16.000000Z",
-      "finished_at_utc": "2026-12-07T14:45:46.000000Z"
+      "started_at": "2026-12-07T15:40:00Z",
+      "finished_at": null,
+      "started_at_utc": "2026-12-07T15:40:00.000000Z"
     },
     "versions": {
       "count": null,
       "checked_at": null
     },
     "publication": {
-      "state": "processing",
-      "run_id": 47845725325,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/47845725325",
-      "run_attempt": 1,
-      "started_at": "2026-12-07T14:45:40Z",
-      "finished_at": null,
-      "started_at_utc": "2026-12-07T14:45:40.000000Z"
+      "state": "waiting"
     },
     "independent_publication": {
       "state": "success",
@@ -56,8 +49,8 @@
       "finished_at_utc": "2026-12-07T11:57:29.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-07T14:52:58.621209Z",
+  "generated_at_utc": "2026-12-07T15:40:39.473672Z",
   "errors": [
-    "SourceCraft: <urlopen error [Errno 101] Network is unreachable>"
+    "SourceCraft: Command '['git', '-c', 'credential.helper=', 'ls-remote', 'https://git@git.sourcecraft.dev/alexey-sagitov/sedo-xsd-collector.git', 'refs/heads/status']' returned non-zero exit status 128."
   ]
 }
