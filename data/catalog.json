@@ -30023,7 +30023,7 @@
       "resolved_schema_graph": "9760395a663b052a7fd01acbaaf4aac5c8595dd4b21c77036eb93346e13385d9",
       "revision_id": "c609735e71013bead408bab1727fda5c67aaf82c41305d5c4bfb3227dcc2ffcc",
       "display_metadata_applied": true,
-      "listed_now": true
+      "listed_now": false
     },
     {
       "number": "14",
@@ -30187,7 +30187,7 @@
       "resolved_schema_graph": "9760395a663b052a7fd01acbaaf4aac5c8595dd4b21c77036eb93346e13385d9",
       "revision_id": "2ba54c5b3a6267ae0b9b3840351e8db3af695ecfe8e1fe7d923f8d737d996f52",
       "display_metadata_applied": true,
-      "listed_now": true
+      "listed_now": false
     },
     {
       "number": "14",
@@ -30416,7 +30416,7 @@
       "resolved_schema_graph": "9760395a663b052a7fd01acbaaf4aac5c8595dd4b21c77036eb93346e13385d9",
       "revision_id": "ca171570170bd8ec700521228ed868c46c61190e23ee68a885c0e2023ba3ba81",
       "display_metadata_applied": true,
-      "listed_now": true
+      "listed_now": false
     },
     {
       "number": "1",
@@ -37865,6 +37865,528 @@
       "revision_id": "0a9e48a88ad8540aae37c376ee664490aecd594b74b524309a859bd315ee8545",
       "display_metadata_applied": true,
       "listed_now": true
+    },
+    {
+      "number": "14",
+      "title": "найденные ошибки при обработке сообщения",
+      "root": "invalidDataFault",
+      "namespace": "http://www.fss.ru/integration/types/fault/v01",
+      "archive_sha256": "2843b6853fbcdffb887e32254b2e63c5b2817cbd0f946069fb02aa920de9dda6",
+      "archive_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl#xsd-bundle",
+      "archive_name": "wsdl-schemas.zip",
+      "schema_path": "schemas/005/Fault.xsd",
+      "dependencies": [
+        [
+          "../004/Sedo.xsd",
+          "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98"
+        ],
+        [
+          "../006/Organization.xsd",
+          "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760"
+        ],
+        [
+          "../007/Common.xsd",
+          "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3"
+        ],
+        [
+          "../008/FaultCode.xsd",
+          "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe"
+        ],
+        [
+          "../009/Errors.xsd",
+          "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29"
+        ],
+        [
+          "Fault.xsd",
+          "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320"
+        ]
+      ],
+      "dependency_digest": "f2ab56de5821f2d54cbb28a2e356e7035130408f877f9cd131930f17a5015caa",
+      "schema_source_type": "wsdl",
+      "schema_source_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+      "schema_sources": [
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+          "sha256": "5a354b1eafaea6dbc31175ab6960a43cc95f4aca87690874d44e79178fecdfc1",
+          "bytes": 9332,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/gateway/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=Faults.wsdl",
+          "sha256": "4d48602084ea784d2dc2bcfba9f6538d376ba98b97b842fabe703850743f1f04",
+          "bytes": 1127,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=SedoCommon.wsdl",
+          "sha256": "94a6ee213bd3cd10afdac80a22ab7fd5070a833e3f593e699d26497c906d4f1d",
+          "bytes": 1677,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/common/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/sedo/Sedo.xsd",
+          "sha256": "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98",
+          "bytes": 39913,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Fault.xsd",
+          "sha256": "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320",
+          "bytes": 5999,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Organization.xsd",
+          "sha256": "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760",
+          "bytes": 7173,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/organization/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Common.xsd",
+          "sha256": "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3",
+          "bytes": 37976,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/common/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/FaultCode.xsd",
+          "sha256": "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe",
+          "bytes": 735,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/dic/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Errors.xsd",
+          "sha256": "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29",
+          "bytes": 6427,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/dic/errors/v01"
+        }
+      ],
+      "environment": "test",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+      "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+      "document_version": "3.1",
+      "label_date": "12.12.2024",
+      "module": "Спецификация служебных типов сообщений СЭДО",
+      "source_type": "module",
+      "status": "matched",
+      "version_tables": [],
+      "document_history": [
+        {
+          "version": "3.0",
+          "date": "07.08.2024",
+          "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР"
+        },
+        {
+          "version": "3.1",
+          "date": "12.12.2024",
+          "description": "Добавлены типы сообщений 1000-1002"
+        }
+      ],
+      "resolved_schema_graph": "352f132898406f7950ac93a490a7ed7b5f7e3ec1f507be2ccf783cf8466d1416",
+      "revision_id": "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f",
+      "display_metadata_applied": true,
+      "listed_now": true
+    },
+    {
+      "number": "14",
+      "title": "найденные ошибки при обработке сообщения",
+      "root": "invalidDataFault",
+      "namespace": "http://www.fss.ru/integration/types/fault/v01",
+      "archive_sha256": "2843b6853fbcdffb887e32254b2e63c5b2817cbd0f946069fb02aa920de9dda6",
+      "archive_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl#xsd-bundle",
+      "archive_name": "wsdl-schemas.zip",
+      "schema_path": "schemas/005/Fault.xsd",
+      "dependencies": [
+        [
+          "../004/Sedo.xsd",
+          "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98"
+        ],
+        [
+          "../006/Organization.xsd",
+          "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760"
+        ],
+        [
+          "../007/Common.xsd",
+          "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3"
+        ],
+        [
+          "../008/FaultCode.xsd",
+          "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe"
+        ],
+        [
+          "../009/Errors.xsd",
+          "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29"
+        ],
+        [
+          "Fault.xsd",
+          "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320"
+        ]
+      ],
+      "dependency_digest": "f2ab56de5821f2d54cbb28a2e356e7035130408f877f9cd131930f17a5015caa",
+      "schema_source_type": "wsdl",
+      "schema_source_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+      "schema_sources": [
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+          "sha256": "5a354b1eafaea6dbc31175ab6960a43cc95f4aca87690874d44e79178fecdfc1",
+          "bytes": 9332,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/gateway/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=Faults.wsdl",
+          "sha256": "4d48602084ea784d2dc2bcfba9f6538d376ba98b97b842fabe703850743f1f04",
+          "bytes": 1127,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=SedoCommon.wsdl",
+          "sha256": "94a6ee213bd3cd10afdac80a22ab7fd5070a833e3f593e699d26497c906d4f1d",
+          "bytes": 1677,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/common/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/sedo/Sedo.xsd",
+          "sha256": "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98",
+          "bytes": 39913,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Fault.xsd",
+          "sha256": "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320",
+          "bytes": 5999,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Organization.xsd",
+          "sha256": "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760",
+          "bytes": 7173,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/organization/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Common.xsd",
+          "sha256": "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3",
+          "bytes": 37976,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/common/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/FaultCode.xsd",
+          "sha256": "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe",
+          "bytes": 735,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/dic/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Errors.xsd",
+          "sha256": "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29",
+          "bytes": 6427,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/dic/errors/v01"
+        }
+      ],
+      "environment": "test",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v5.5 Пр_05_РУСТ (20.08.2025).docx",
+      "document_sha256": "c02d1153d3bdd128ac9138af8bcf64bb6aacc9f172e7e211944d8632bc2df554",
+      "document_version": "5.5",
+      "label_date": "20.08.2025",
+      "module": "Сообщения ФК «Реестр страхователей»",
+      "source_type": "module",
+      "status": "matched",
+      "version_tables": [],
+      "document_history": [
+        {
+          "version": "2.0",
+          "date": "30.12.2021",
+          "description": "Первоначальная версия документа"
+        },
+        {
+          "version": "3.0",
+          "date": "04.04.2023",
+          "description": "Изменен тип сообщения 15: Элемент regNum переименован на regNumFund; Установлено ограничение элемента regNumFund – допустимое количество символов 10 или 12; Элемент kpsNum переименован на codeTerrOrg; Установлено ограничение элемента codeTerrOrg - не более 5 символов."
+        },
+        {
+          "version": "4.0",
+          "date": "10.05.2023",
+          "description": "Добавлен тип сообщения 14; Добавлено описание атрибутов типа CommonFault"
+        },
+        {
+          "version": "5.0",
+          "date": "18.12.2023",
+          "description": "Добавлена XSD-схема для типа сообщения 15 (раздел 4.4.)"
+        },
+        {
+          "version": "5.1",
+          "date": "21.12.2023",
+          "description": "Обновлен справочник кодов ошибок (раздел 2.2), добавлены коды: RUST_0006; RUST_0007; RUST_0008; RUST_0009; Обновлены Сведения об ошибках/Возможные коды (раздел 3.2) , добавлены коды: RUST_0006; RUST_0007; RUST_0008; RUST_0009"
+        },
+        {
+          "version": "5.2",
+          "date": "28.10.2024",
+          "description": "Добавлены требования к приему и обработке сообщения от СЭДО"
+        },
+        {
+          "version": "5.3",
+          "date": "13.11.2024",
+          "description": "Добавлен атрибут для типа сообщения 16 (раздел 5.2; 5.3)"
+        },
+        {
+          "version": "5.4",
+          "date": "13.12.2024",
+          "description": "Добавлен атрибут для типа сообщения 31 (раздел 6.2; 6.3)"
+        },
+        {
+          "version": "5.5",
+          "date": "20.08.2025",
+          "description": "Добавлены типы сообщений 600, 601, 602"
+        }
+      ],
+      "resolved_schema_graph": "352f132898406f7950ac93a490a7ed7b5f7e3ec1f507be2ccf783cf8466d1416",
+      "revision_id": "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb",
+      "display_metadata_applied": true,
+      "listed_now": true
+    },
+    {
+      "number": "14",
+      "title": "найденные ошибки при обработке сообщения",
+      "root": "invalidDataFault",
+      "namespace": "http://www.fss.ru/integration/types/fault/v01",
+      "archive_sha256": "2843b6853fbcdffb887e32254b2e63c5b2817cbd0f946069fb02aa920de9dda6",
+      "archive_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl#xsd-bundle",
+      "archive_name": "wsdl-schemas.zip",
+      "schema_path": "schemas/005/Fault.xsd",
+      "dependencies": [
+        [
+          "../004/Sedo.xsd",
+          "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98"
+        ],
+        [
+          "../006/Organization.xsd",
+          "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760"
+        ],
+        [
+          "../007/Common.xsd",
+          "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3"
+        ],
+        [
+          "../008/FaultCode.xsd",
+          "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe"
+        ],
+        [
+          "../009/Errors.xsd",
+          "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29"
+        ],
+        [
+          "Fault.xsd",
+          "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320"
+        ]
+      ],
+      "dependency_digest": "f2ab56de5821f2d54cbb28a2e356e7035130408f877f9cd131930f17a5015caa",
+      "schema_source_type": "wsdl",
+      "schema_source_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+      "schema_sources": [
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+          "sha256": "5a354b1eafaea6dbc31175ab6960a43cc95f4aca87690874d44e79178fecdfc1",
+          "bytes": 9332,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/gateway/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=Faults.wsdl",
+          "sha256": "4d48602084ea784d2dc2bcfba9f6538d376ba98b97b842fabe703850743f1f04",
+          "bytes": 1127,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=SedoCommon.wsdl",
+          "sha256": "94a6ee213bd3cd10afdac80a22ab7fd5070a833e3f593e699d26497c906d4f1d",
+          "bytes": 1677,
+          "kind": "wsdl",
+          "namespace": "http://www.fss.ru/integration/ws/common/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/sedo/Sedo.xsd",
+          "sha256": "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98",
+          "bytes": 39913,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/sedo/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Fault.xsd",
+          "sha256": "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320",
+          "bytes": 5999,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Organization.xsd",
+          "sha256": "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760",
+          "bytes": 7173,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/organization/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Common.xsd",
+          "sha256": "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3",
+          "bytes": 37976,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/common/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/FaultCode.xsd",
+          "sha256": "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe",
+          "bytes": 735,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/dic/fault/v01"
+        },
+        {
+          "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Errors.xsd",
+          "sha256": "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29",
+          "bytes": 6427,
+          "kind": "xsd",
+          "namespace": "http://www.fss.ru/integration/types/dic/errors/v01"
+        }
+      ],
+      "environment": "test",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v2_22_Пр_12_Доходная часть (09.02.2026).docx",
+      "document_sha256": "29eb6c023e82123d3670bc915c55081e12487b749cf57ccdebcc02959f44a435",
+      "document_version": "2.22",
+      "label_date": "09.02.2026",
+      "module": "Сообщения ФК «Доходная часть»",
+      "source_type": "module",
+      "status": "matched",
+      "version_tables": [],
+      "document_history": [
+        {
+          "version": "2.1",
+          "date": "04.05.2022",
+          "description": "1) Тип сообщения 317: Заявление на формирование справки о расчетах. Добавлен пример. 2) Тип сообщения 318: Результат регистрации заявление на формирование справки о расчетах. Добавлен пример. 3) Тип сообщения 319: Справка о расчетах. Изменен состав атрибутов. Добавлен пример."
+        },
+        {
+          "version": "2.2",
+          "date": "25.05.2022",
+          "description": "1) Тип сообщения 300-312: Элемент DocumentType/messageId переименован на DocumentType/idMessage. 2) Тип сообщения 313-314: Элемент ResponseDocType/ messageId переименован на ResponseDocType/idMessage. 3) Тип сообщения 315-316: Элемент NotificationDocType/ messageId переименован на NotificationDocType/idMessage. 4) Тип сообщения 303, 308: Элемент DocumentType/requestDocs/requestDoc/codeDocument, переименован на DocumentType/requestDocs/requestDoc/typeDocument. 5) Тип сообщения 313-314: ЭлементResponseDocType/provideDocs/codeDocument, переименован на ResponseDocType/provideDocs/ typeDocument. 6) Тип сообщения 315-316: Элемент NotificationDocType/statusDocument/codeDocument переименован на NotificationDocType/statusDocument/ typeDocument. 7) Тип сообщения 300-312: Добавлен элемент DocumentType/dateDeadline (Крайняя дата выгрузки документа из СЭДО). 8) Тип сообщения 303, 308: Добавлено ограничение для элемента DocumentType/requestDocs/requestDoc, допустимое количество от 1 до 150. 9) Тип сообщения 303, 308: Добавлено ограничение для атрибута DocumentType/requestDocs/requestDoc/@count, допустимое количество от 1 до 50000. 10) Тип сообщения 300-312: Изменено описание элемента DocumentType/attachment, определены ограничения для дочерних элементов size (допустимое значение от 1 до 5000000), name (допустимое значение от 1 до 200). 11) Тип сообщения 315-316: Добавлено ограничение для элемента NotificationDocType/statusDocument, допустимое количество от 1 до 25. 12) Тип сообщения 315-316: Добавлен элемент NotificationDocType/statusDocument/idDocument (Идентификатор представленного документа), допустимое значение от 1 до 999999999. 13) Тип сообщения 313-314: Добавлено ограничение для элемента ResponseDocType/provideDocs, допустимое количество от 1 до 25. 14) Тип сообщения 313-314: Добавлен элемент ResponseDocType/provideDocs/idDocument (Идентификатор представленного документа), допустимое значение от 1 до 999999999. 15) Тип сообщения 313-314: Изменено описание элемента ResponseDocType/provideDocs/attachment, определены ограничения для дочерних элементов size (допустимое значение от 1 до 5000000), name (допустимое значение от 1 до 200) 16) Тип сообщения 317-319: Элемент messageId переименован на idMessage"
+        },
+        {
+          "version": "2.3",
+          "date": "09.06.2022",
+          "description": "1) Тип сообщения 313-314: Добавлен элемент ResponseDocType/responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ). 2) Тип сообщения 313-314: Элемент ResponseDocType/provideDocs/idDocument (Идентификатор представленного набора документов), переименован на ResponseDocType/provideDocs /idDocumentsGroup. 3) Тип сообщения 313-314: Добавлен элемент ResponseDocType/provideDocs/count (Количество представленных документов во вложении). Допустимое значение от 1 до 50000. 4) Тип сообщения 315-316: Добавлен элемент NotificationDocType/responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ). 5) Тип сообщения 315-316: Элемент NotificationDocType/statusDocument/idDocument (Идентификатор представленного набора документов), переименован на NotificationDocType/statusDocument/idDocumentsGroup. 6) Тип сообщения 315-316: Добавлен элемент NotificationDocType/ statusDocument /count (Количество принятых (отклоненных) документов, представленных в составе ранее направленного набора документов по idDocumentsGroup). Допустимое значение от 1 до 50000"
+        },
+        {
+          "version": "2.4",
+          "date": "12.07.2022",
+          "description": "1) Тип сообщения 303 и 308: Введена обязательность для нижеуказанных атрибутов: DocumentType/requestDocs/requestDoc/@typeDocument DocumentType/requestDocs/requestDoc/@description DocumentType/requestDocs/requestDoc/@count"
+        },
+        {
+          "version": "2.5",
+          "date": "25.07.2022",
+          "description": "Тип сообщения 300-312,313-314: Введена обязательность для вложенных элементов для элемента attachment"
+        },
+        {
+          "version": "2.6",
+          "date": "22.08.2022",
+          "description": "1) Тип сообщения 300-312: Добавлен элемент DocumenType/organizationSize (Признак численности сотрудников у страхователя)"
+        },
+        {
+          "version": "2.7",
+          "date": "12.09.2022",
+          "description": "1) Тип сообщения 313-314: Добавлен необязательный элемент ResponseDocType/letter (Сопроводительное письмо страхователя к направляемым документам (опционально)). 2) Тип сообщения 14: Дополнена причина для возникновения ошибки ERR_0001 - если в сообщении есть хотя бы один элемент responseDocKp/provideDocs/attachment/ext, responseDocVp/provideDocs/attachment/ext, имеющий одно из перечисленных значений: bat, cmd, com, exe, msi будет сформирован технический отказ в приеме сообщения"
+        },
+        {
+          "version": "2.8",
+          "date": "16.01.2023",
+          "description": "1) Тип сообщения 300-312: Элемент DocumentType/signature переименован на signatureEmpl и перемещен в элемент DocumentType/attachment/. 2) Тип сообщения 300-312: добавлен элемент DocumentType/attachment/signatureFund (подпись Фонда к документу). 3) Тип сообщения 303 и 308: изменена длина элемента DocumentType/requestDocs/requestDoc/description с 500 символов до 4000. 4) Тип сообщения 300 и 305: добавлен необязательный множественный комплексный элемент DocumentType/attachment/application (приложения к основному документу). В случае выявления нарушений в ходе проверки Фонд будет передавать вместе с оновным документом (Акт проверки) приложения к нему (расчет пени/расчет пособий). 5) Обновлено наименование Фонда с «Фонд социального страхования Российской Федерации» на «Фонд пенсионного и социального страхования Российской Федерации»."
+        },
+        {
+          "version": "2.9",
+          "date": "15.02.2023",
+          "description": "1) Тип сообщения 300-312: DocumentType/attachment/application В данный блок добавлена выгрузка печатных форм документов с наложенными подписями сотрудника и Фонда. 2) Тип сообщения 300-312: добавлено новое возможное значение в элемент DocumentType/attachment/application/description «Печатная форма [Название типа выгружаемого документа]» 3) Тип сообщения 300-312: DocumentType/attachment/application/signatureEmpl Для выгружаемых печатных форм элемент не заполняется DocumentType/attachment/application/ signatureFund Для выгружаемых печатных форм элемент не заполняется"
+        },
+        {
+          "version": "2.10",
+          "date": "18.05.2023",
+          "description": "1) Тип сообщения 300 и 305: DocumentType/attachment/application В данный блок добавлена выгрузка «Уведомления о вызове страхователя», направляемое по СЭДО вместе с актом камеральной/выездной проверки"
+        },
+        {
+          "version": "2.11",
+          "date": "26.09.2023",
+          "description": "1) В справочник видов документов добавлены документы со значением 390 и 646"
+        },
+        {
+          "version": "2.12",
+          "date": "24.04.2024",
+          "description": "1) Тип сообщения 300-312: добавлен необязательный элемент DocumentType/regNumSFR (регистрационный номер страхователя СФР). 2) Тип сообщения 300-312: DocumentType/department В блоке будет осуществляться выгрузка кода и наименования территориального органа СФР. Пример: <v011:department> <v012:code>046</v012:code> <v012:name>ОТДЕЛЕНИЕ ФОНДА ПЕНСИОННОГО И СОЦИАЛЬНОГО СТРАХОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ ПО ВОРОНЕЖСКОЙ ОБЛАСТИ</v012:name> </v011:department> 3) Тип сообщения 317: добавлен необязательный элемент: Application/SvedSostRaschPhysRequest/regNumSFR (регистрационный номер страхователя СФР); Application/SvedSostRaschJurRequest/regNumSFR (регистрационный номер страхователя СФР). 4) Тип сообщения 318: добавлен необязательный элемент: AppResult/regNumSFR (регистрационный номер страхователя СФР). 5) Тип сообщения 319: добавлен необязательный элемент: Inquiry/regNumSFR (регистрационный номер страхователя СФР)"
+        },
+        {
+          "version": "2.13",
+          "date": "24.04.2024",
+          "description": "1) Тип сообщения 317: добавлен choice для передачи одного из возможных регистрационных номеров (regNum или regNumSFR) 2) Тип сообщения 317: изменена обязательность элемента Application/ CommonDataType/kpsNum"
+        },
+        {
+          "version": "2.14",
+          "date": "26.04.2024",
+          "description": "1) Тип сообщения 318: добавлен обязательный элемент AppResult /responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ) 2) Тип сообщения 319: добавлены необязательные элементы: Inquiry /responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ) Inquiry/attachment/application (приложения к основному документу)"
+        },
+        {
+          "version": "2.15",
+          "date": "05.07.24",
+          "description": "1) Были добавлены следующие типы сообщений: 1) Тип сообщения: 323 «Акт проверки выполнения банком (иной кредитной организацией) обязанностей, предусмотренных Федеральным законом от 24 июля 1998 г. № 125-ФЗ «Об обязательном социальном страховании от несчастных случаев на производстве и профессиональных заболеваний»; 2) Тип сообщения: 324 «Требование о предоставлении документов по проверке банка»; 3) Тип сообщения: 325 «Решение о привлечении банка (иной кредитной организации) к ответственности за совершение правонарушения»; 4) Тип сообщения: 326 «Решение об отказе в привлечении банка (иной кредитной организации) к ответственности за совершение правонарушения»; 5) Тип сообщения: 327 «Уведомление о приеме (отказе в приеме) территориальным органом Фонда документов по проверке банка»; 6) Тип сообщения: 328 «Ответ банка на запрос документов по проверке»; 7) Тип сообщения: 329 «Требование об уплате штрафов банками (иными кредитными организациями)»; 8) Тип сообщения: 333 «Уведомление о факте излишней уплаты»; 9) Тип сообщения: 334 «Решение о взыскании штрафов за счет денежных средств, находящихся на счетах банка (иных кредитных организациях)»; 10) Тип сообщения: 335 «Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации»; 11) Тип сообщения: 336 «Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации»; 2) В базовой схеме DocumentType элементы dateDeadline и organizaionSize изменены на необязательные"
+        },
+        {
+          "version": "2.16",
+          "date": "24.07.2024",
+          "description": "Добавлены новые коды в справочник «Виды документов» со значениями 658–667"
+        },
+        {
+          "version": "2.17",
+          "date": "20.05.2025",
+          "description": "Добавлен тип сообщения 342 «Требование о представлении необходимых пояснений или внесении соответствующих исправлений в отчет»"
+        },
+        {
+          "version": "2.18",
+          "date": "30.06.2025",
+          "description": "Тип сообщения 342: добавлен обязательный элемент organizaionSize В базовой схеме DocumentType добавлен необязательный элемент idProtocol (идентификатор протокола отчета). Данный идентификатор позволяет установить связь между Требованием о представлении необходимых пояснений или внесении соответствующих исправлений (тип сообщения 342) с отчетом ЕФС-1, в рамках которого направлен соответствующий документ"
+        },
+        {
+          "version": "2.19",
+          "date": "01.07.2025",
+          "description": "В базовой схеме DocumentType добавлен необязательный элемент idReport (идентификатор отчета). Данный идентификатор позволяет установить связь между Требованием о представлении необходимых пояснений или внесении соответствующих исправлений (тип сообщения 342) с отчетом ЕФС-1, в рамках которого направлен соответствующий документ"
+        },
+        {
+          "version": "2.20",
+          "date": "14.01.2026",
+          "description": "В базовой схеме DocumentType добавлен необязательный элемент addInfo. Даннный элемент используется для сообщений с типом в 333, 335, 336 и выбором соответствующего элемента, входящего в элемент addInfo. Для сообщения с типом 333: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации испольузется элемент payNote Для сообщения с типом 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации используется элемент overOffsetDcBcc Для сообщения с типом 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации используется элемент overRefundDcBcc"
+        },
+        {
+          "version": "2.21",
+          "date": "02.02.2026",
+          "description": "1) Добавлен тип сообщения 611 «Решение о несоответствии сведений об ОВЭД страхователя по результатам камеральной проверки» 2) Добавлен тип сообщения 612 «Решение о несоответствии сведений об ОВЭД страхователя по результатам выездной проверки» Примечение: планируемый срок тестирования доработки: первая декада марта 2026 года."
+        },
+        {
+          "version": "2.22",
+          "date": "09.02.2026",
+          "description": "В базовой схеме DocumentType, в необязательный элемент addInfo, добавлен элемент – overDcResultId «Резолюция Решения о возврате излишне уплаченных/взысканных (Возврат/Отказ)». Является обязательным для сообщений с типом overDcResultId 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд зпенсионного и социального страхования и 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации."
+        }
+      ],
+      "resolved_schema_graph": "352f132898406f7950ac93a490a7ed7b5f7e3ec1f507be2ccf783cf8466d1416",
+      "revision_id": "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae",
+      "display_metadata_applied": true,
+      "listed_now": true
     }
   ],
   "registry": [
@@ -42909,7 +43431,7 @@
         "root": "subscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -42945,7 +43467,7 @@
         "root": "unsubscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -42981,7 +43503,7 @@
         "root": "confirmMessageReadRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43017,7 +43539,7 @@
         "root": "subscriptionResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43053,7 +43575,7 @@
         "root": "confirmMessageReadResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43089,7 +43611,7 @@
         "root": "dicMessageTypeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43125,7 +43647,7 @@
         "root": "dicMessageTypeResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43161,7 +43683,7 @@
         "root": "requestRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43197,7 +43719,7 @@
         "root": "responseRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43233,7 +43755,7 @@
         "root": "getCountMessageRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43269,7 +43791,7 @@
         "root": "getCountMessageOperatorRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43305,7 +43827,7 @@
         "root": "countMessageResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43341,7 +43863,7 @@
         "root": "sedoAppealResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43377,7 +43899,7 @@
         "root": "sedoAppealRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43413,7 +43935,7 @@
         "root": "sedoAppealNotification",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44671,7 +45193,7 @@
         "root": "subscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44707,7 +45229,7 @@
         "root": "unsubscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44743,7 +45265,7 @@
         "root": "confirmMessageReadRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44779,7 +45301,7 @@
         "root": "subscriptionResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44815,7 +45337,7 @@
         "root": "confirmMessageReadResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44851,7 +45373,7 @@
         "root": "dicMessageTypeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44887,7 +45409,7 @@
         "root": "dicMessageTypeResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44923,7 +45445,7 @@
         "root": "requestRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44959,7 +45481,7 @@
         "root": "responseRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -44995,7 +45517,7 @@
         "root": "getCountMessageRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45031,7 +45553,7 @@
         "root": "getCountMessageOperatorRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45067,7 +45589,7 @@
         "root": "countMessageResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45103,7 +45625,7 @@
         "root": "sedoAppealResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45139,7 +45661,7 @@
         "root": "sedoAppealRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45175,7 +45697,7 @@
         "root": "sedoAppealNotification",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -46783,7 +47305,7 @@
         "root": "AppResult",
         "declared_namespace": "http://www.fss.ru/integration/types/ls/v01",
         "document_sha256": "987d87743ee6bb7c13aede75cc2993d72e5fb22347c24b36d21a96f4c8d038d2",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -46814,7 +47336,7 @@
         "root": "Inquiry",
         "declared_namespace": "http://www.fss.ru/integration/types/ls/v01",
         "document_sha256": "987d87743ee6bb7c13aede75cc2993d72e5fb22347c24b36d21a96f4c8d038d2",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47128,7 +47650,7 @@
         "root": "DecisionSurchargeRust",
         "declared_namespace": "http://www.fss.ru/integration/rust/RustDocumentsAsv/v01",
         "document_sha256": "d048abee7679f5deddd69b07478859bb6d3ab3cd5dfd5fae2cad94fc8952fef7",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47264,7 +47786,7 @@
         "root": "Application",
         "declared_namespace": "",
         "document_sha256": "6e53dbd41f7241b0bb9011692f0cd6e8a71cb4a42df5e4dd5cc81d5ffae4da8d",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47295,7 +47817,7 @@
         "root": "Application",
         "declared_namespace": "",
         "document_sha256": "987d87743ee6bb7c13aede75cc2993d72e5fb22347c24b36d21a96f4c8d038d2",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47366,7 +47888,7 @@
         "root": "DecisionSurchargeRust",
         "declared_namespace": "http://www.fss.ru/integration/rust/RustDocumentsAsv/v01",
         "document_sha256": "c02d1153d3bdd128ac9138af8bcf64bb6aacc9f172e7e211944d8632bc2df554",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47502,7 +48024,7 @@
         "root": "Application",
         "declared_namespace": "",
         "document_sha256": "29eb6c023e82123d3670bc915c55081e12487b749cf57ccdebcc02959f44a435",
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -49686,6 +50208,27 @@
       "observed_at": "2026-12-07T13:56:47.904446+00:00",
       "initial_import": false,
       "previous_revision_id": "d5aaa5c6a23405ec26f1565d0b7b4ab55b33ff0595ca867eaac24d48c84450a3"
+    },
+    {
+      "revision_id": "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f",
+      "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+      "observed_at": "2026-12-10T17:58:23.477600+00:00",
+      "initial_import": false,
+      "previous_revision_id": "ca171570170bd8ec700521228ed868c46c61190e23ee68a885c0e2023ba3ba81"
+    },
+    {
+      "revision_id": "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb",
+      "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+      "observed_at": "2026-12-10T17:58:23.477600+00:00",
+      "initial_import": false,
+      "previous_revision_id": "ca171570170bd8ec700521228ed868c46c61190e23ee68a885c0e2023ba3ba81"
+    },
+    {
+      "revision_id": "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae",
+      "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+      "observed_at": "2026-12-10T17:58:23.477600+00:00",
+      "initial_import": false,
+      "previous_revision_id": "ca171570170bd8ec700521228ed868c46c61190e23ee68a885c0e2023ba3ba81"
     }
   ],
   "update_sources": {
@@ -72429,6 +72972,213 @@
           "version": "3.0.1",
           "date": "22.07.2026",
           "description": "Добавлены атрибуты: - номер версии спецификации для xml документа (specVersion) - дата и время формирования сообщения на стороне СФР (messageDateTime) - технический атрибут, позволяющий расширять XML документа (any)"
+        }
+      ]
+    },
+    "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f": {
+      "revision_id": "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f",
+      "number": "14",
+      "environment": "test",
+      "title": "найденные ошибки при обработке сообщения",
+      "document_version": "3.1",
+      "label_date": "12.12.2024",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+      "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+      "source_type": "module",
+      "module": "Спецификация служебных типов сообщений СЭДО",
+      "document_history": [
+        {
+          "version": "3.0",
+          "date": "07.08.2024",
+          "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР"
+        },
+        {
+          "version": "3.1",
+          "date": "12.12.2024",
+          "description": "Добавлены типы сообщений 1000-1002"
+        }
+      ]
+    },
+    "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb": {
+      "revision_id": "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb",
+      "number": "14",
+      "environment": "test",
+      "title": "найденные ошибки при обработке сообщения",
+      "document_version": "5.5",
+      "label_date": "20.08.2025",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v5.5 Пр_05_РУСТ (20.08.2025).docx",
+      "document_sha256": "c02d1153d3bdd128ac9138af8bcf64bb6aacc9f172e7e211944d8632bc2df554",
+      "source_type": "module",
+      "module": "Сообщения ФК «Реестр страхователей»",
+      "document_history": [
+        {
+          "version": "2.0",
+          "date": "30.12.2021",
+          "description": "Первоначальная версия документа"
+        },
+        {
+          "version": "3.0",
+          "date": "04.04.2023",
+          "description": "Изменен тип сообщения 15: Элемент regNum переименован на regNumFund; Установлено ограничение элемента regNumFund – допустимое количество символов 10 или 12; Элемент kpsNum переименован на codeTerrOrg; Установлено ограничение элемента codeTerrOrg - не более 5 символов."
+        },
+        {
+          "version": "4.0",
+          "date": "10.05.2023",
+          "description": "Добавлен тип сообщения 14; Добавлено описание атрибутов типа CommonFault"
+        },
+        {
+          "version": "5.0",
+          "date": "18.12.2023",
+          "description": "Добавлена XSD-схема для типа сообщения 15 (раздел 4.4.)"
+        },
+        {
+          "version": "5.1",
+          "date": "21.12.2023",
+          "description": "Обновлен справочник кодов ошибок (раздел 2.2), добавлены коды: RUST_0006; RUST_0007; RUST_0008; RUST_0009; Обновлены Сведения об ошибках/Возможные коды (раздел 3.2) , добавлены коды: RUST_0006; RUST_0007; RUST_0008; RUST_0009"
+        },
+        {
+          "version": "5.2",
+          "date": "28.10.2024",
+          "description": "Добавлены требования к приему и обработке сообщения от СЭДО"
+        },
+        {
+          "version": "5.3",
+          "date": "13.11.2024",
+          "description": "Добавлен атрибут для типа сообщения 16 (раздел 5.2; 5.3)"
+        },
+        {
+          "version": "5.4",
+          "date": "13.12.2024",
+          "description": "Добавлен атрибут для типа сообщения 31 (раздел 6.2; 6.3)"
+        },
+        {
+          "version": "5.5",
+          "date": "20.08.2025",
+          "description": "Добавлены типы сообщений 600, 601, 602"
+        }
+      ]
+    },
+    "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae": {
+      "revision_id": "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae",
+      "number": "14",
+      "environment": "test",
+      "title": "найденные ошибки при обработке сообщения",
+      "document_version": "2.22",
+      "label_date": "09.02.2026",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v2_22_Пр_12_Доходная часть (09.02.2026).docx",
+      "document_sha256": "29eb6c023e82123d3670bc915c55081e12487b749cf57ccdebcc02959f44a435",
+      "source_type": "module",
+      "module": "Сообщения ФК «Доходная часть»",
+      "document_history": [
+        {
+          "version": "2.1",
+          "date": "04.05.2022",
+          "description": "1) Тип сообщения 317: Заявление на формирование справки о расчетах. Добавлен пример. 2) Тип сообщения 318: Результат регистрации заявление на формирование справки о расчетах. Добавлен пример. 3) Тип сообщения 319: Справка о расчетах. Изменен состав атрибутов. Добавлен пример."
+        },
+        {
+          "version": "2.2",
+          "date": "25.05.2022",
+          "description": "1) Тип сообщения 300-312: Элемент DocumentType/messageId переименован на DocumentType/idMessage. 2) Тип сообщения 313-314: Элемент ResponseDocType/ messageId переименован на ResponseDocType/idMessage. 3) Тип сообщения 315-316: Элемент NotificationDocType/ messageId переименован на NotificationDocType/idMessage. 4) Тип сообщения 303, 308: Элемент DocumentType/requestDocs/requestDoc/codeDocument, переименован на DocumentType/requestDocs/requestDoc/typeDocument. 5) Тип сообщения 313-314: ЭлементResponseDocType/provideDocs/codeDocument, переименован на ResponseDocType/provideDocs/ typeDocument. 6) Тип сообщения 315-316: Элемент NotificationDocType/statusDocument/codeDocument переименован на NotificationDocType/statusDocument/ typeDocument. 7) Тип сообщения 300-312: Добавлен элемент DocumentType/dateDeadline (Крайняя дата выгрузки документа из СЭДО). 8) Тип сообщения 303, 308: Добавлено ограничение для элемента DocumentType/requestDocs/requestDoc, допустимое количество от 1 до 150. 9) Тип сообщения 303, 308: Добавлено ограничение для атрибута DocumentType/requestDocs/requestDoc/@count, допустимое количество от 1 до 50000. 10) Тип сообщения 300-312: Изменено описание элемента DocumentType/attachment, определены ограничения для дочерних элементов size (допустимое значение от 1 до 5000000), name (допустимое значение от 1 до 200). 11) Тип сообщения 315-316: Добавлено ограничение для элемента NotificationDocType/statusDocument, допустимое количество от 1 до 25. 12) Тип сообщения 315-316: Добавлен элемент NotificationDocType/statusDocument/idDocument (Идентификатор представленного документа), допустимое значение от 1 до 999999999. 13) Тип сообщения 313-314: Добавлено ограничение для элемента ResponseDocType/provideDocs, допустимое количество от 1 до 25. 14) Тип сообщения 313-314: Добавлен элемент ResponseDocType/provideDocs/idDocument (Идентификатор представленного документа), допустимое значение от 1 до 999999999. 15) Тип сообщения 313-314: Изменено описание элемента ResponseDocType/provideDocs/attachment, определены ограничения для дочерних элементов size (допустимое значение от 1 до 5000000), name (допустимое значение от 1 до 200) 16) Тип сообщения 317-319: Элемент messageId переименован на idMessage"
+        },
+        {
+          "version": "2.3",
+          "date": "09.06.2022",
+          "description": "1) Тип сообщения 313-314: Добавлен элемент ResponseDocType/responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ). 2) Тип сообщения 313-314: Элемент ResponseDocType/provideDocs/idDocument (Идентификатор представленного набора документов), переименован на ResponseDocType/provideDocs /idDocumentsGroup. 3) Тип сообщения 313-314: Добавлен элемент ResponseDocType/provideDocs/count (Количество представленных документов во вложении). Допустимое значение от 1 до 50000. 4) Тип сообщения 315-316: Добавлен элемент NotificationDocType/responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ). 5) Тип сообщения 315-316: Элемент NotificationDocType/statusDocument/idDocument (Идентификатор представленного набора документов), переименован на NotificationDocType/statusDocument/idDocumentsGroup. 6) Тип сообщения 315-316: Добавлен элемент NotificationDocType/ statusDocument /count (Количество принятых (отклоненных) документов, представленных в составе ранее направленного набора документов по idDocumentsGroup). Допустимое значение от 1 до 50000"
+        },
+        {
+          "version": "2.4",
+          "date": "12.07.2022",
+          "description": "1) Тип сообщения 303 и 308: Введена обязательность для нижеуказанных атрибутов: DocumentType/requestDocs/requestDoc/@typeDocument DocumentType/requestDocs/requestDoc/@description DocumentType/requestDocs/requestDoc/@count"
+        },
+        {
+          "version": "2.5",
+          "date": "25.07.2022",
+          "description": "Тип сообщения 300-312,313-314: Введена обязательность для вложенных элементов для элемента attachment"
+        },
+        {
+          "version": "2.6",
+          "date": "22.08.2022",
+          "description": "1) Тип сообщения 300-312: Добавлен элемент DocumenType/organizationSize (Признак численности сотрудников у страхователя)"
+        },
+        {
+          "version": "2.7",
+          "date": "12.09.2022",
+          "description": "1) Тип сообщения 313-314: Добавлен необязательный элемент ResponseDocType/letter (Сопроводительное письмо страхователя к направляемым документам (опционально)). 2) Тип сообщения 14: Дополнена причина для возникновения ошибки ERR_0001 - если в сообщении есть хотя бы один элемент responseDocKp/provideDocs/attachment/ext, responseDocVp/provideDocs/attachment/ext, имеющий одно из перечисленных значений: bat, cmd, com, exe, msi будет сформирован технический отказ в приеме сообщения"
+        },
+        {
+          "version": "2.8",
+          "date": "16.01.2023",
+          "description": "1) Тип сообщения 300-312: Элемент DocumentType/signature переименован на signatureEmpl и перемещен в элемент DocumentType/attachment/. 2) Тип сообщения 300-312: добавлен элемент DocumentType/attachment/signatureFund (подпись Фонда к документу). 3) Тип сообщения 303 и 308: изменена длина элемента DocumentType/requestDocs/requestDoc/description с 500 символов до 4000. 4) Тип сообщения 300 и 305: добавлен необязательный множественный комплексный элемент DocumentType/attachment/application (приложения к основному документу). В случае выявления нарушений в ходе проверки Фонд будет передавать вместе с оновным документом (Акт проверки) приложения к нему (расчет пени/расчет пособий). 5) Обновлено наименование Фонда с «Фонд социального страхования Российской Федерации» на «Фонд пенсионного и социального страхования Российской Федерации»."
+        },
+        {
+          "version": "2.9",
+          "date": "15.02.2023",
+          "description": "1) Тип сообщения 300-312: DocumentType/attachment/application В данный блок добавлена выгрузка печатных форм документов с наложенными подписями сотрудника и Фонда. 2) Тип сообщения 300-312: добавлено новое возможное значение в элемент DocumentType/attachment/application/description «Печатная форма [Название типа выгружаемого документа]» 3) Тип сообщения 300-312: DocumentType/attachment/application/signatureEmpl Для выгружаемых печатных форм элемент не заполняется DocumentType/attachment/application/ signatureFund Для выгружаемых печатных форм элемент не заполняется"
+        },
+        {
+          "version": "2.10",
+          "date": "18.05.2023",
+          "description": "1) Тип сообщения 300 и 305: DocumentType/attachment/application В данный блок добавлена выгрузка «Уведомления о вызове страхователя», направляемое по СЭДО вместе с актом камеральной/выездной проверки"
+        },
+        {
+          "version": "2.11",
+          "date": "26.09.2023",
+          "description": "1) В справочник видов документов добавлены документы со значением 390 и 646"
+        },
+        {
+          "version": "2.12",
+          "date": "24.04.2024",
+          "description": "1) Тип сообщения 300-312: добавлен необязательный элемент DocumentType/regNumSFR (регистрационный номер страхователя СФР). 2) Тип сообщения 300-312: DocumentType/department В блоке будет осуществляться выгрузка кода и наименования территориального органа СФР. Пример: <v011:department> <v012:code>046</v012:code> <v012:name>ОТДЕЛЕНИЕ ФОНДА ПЕНСИОННОГО И СОЦИАЛЬНОГО СТРАХОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ ПО ВОРОНЕЖСКОЙ ОБЛАСТИ</v012:name> </v011:department> 3) Тип сообщения 317: добавлен необязательный элемент: Application/SvedSostRaschPhysRequest/regNumSFR (регистрационный номер страхователя СФР); Application/SvedSostRaschJurRequest/regNumSFR (регистрационный номер страхователя СФР). 4) Тип сообщения 318: добавлен необязательный элемент: AppResult/regNumSFR (регистрационный номер страхователя СФР). 5) Тип сообщения 319: добавлен необязательный элемент: Inquiry/regNumSFR (регистрационный номер страхователя СФР)"
+        },
+        {
+          "version": "2.13",
+          "date": "24.04.2024",
+          "description": "1) Тип сообщения 317: добавлен choice для передачи одного из возможных регистрационных номеров (regNum или regNumSFR) 2) Тип сообщения 317: изменена обязательность элемента Application/ CommonDataType/kpsNum"
+        },
+        {
+          "version": "2.14",
+          "date": "26.04.2024",
+          "description": "1) Тип сообщения 318: добавлен обязательный элемент AppResult /responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ) 2) Тип сообщения 319: добавлены необязательные элементы: Inquiry /responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ) Inquiry/attachment/application (приложения к основному документу)"
+        },
+        {
+          "version": "2.15",
+          "date": "05.07.24",
+          "description": "1) Были добавлены следующие типы сообщений: 1) Тип сообщения: 323 «Акт проверки выполнения банком (иной кредитной организацией) обязанностей, предусмотренных Федеральным законом от 24 июля 1998 г. № 125-ФЗ «Об обязательном социальном страховании от несчастных случаев на производстве и профессиональных заболеваний»; 2) Тип сообщения: 324 «Требование о предоставлении документов по проверке банка»; 3) Тип сообщения: 325 «Решение о привлечении банка (иной кредитной организации) к ответственности за совершение правонарушения»; 4) Тип сообщения: 326 «Решение об отказе в привлечении банка (иной кредитной организации) к ответственности за совершение правонарушения»; 5) Тип сообщения: 327 «Уведомление о приеме (отказе в приеме) территориальным органом Фонда документов по проверке банка»; 6) Тип сообщения: 328 «Ответ банка на запрос документов по проверке»; 7) Тип сообщения: 329 «Требование об уплате штрафов банками (иными кредитными организациями)»; 8) Тип сообщения: 333 «Уведомление о факте излишней уплаты»; 9) Тип сообщения: 334 «Решение о взыскании штрафов за счет денежных средств, находящихся на счетах банка (иных кредитных организациях)»; 10) Тип сообщения: 335 «Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации»; 11) Тип сообщения: 336 «Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации»; 2) В базовой схеме DocumentType элементы dateDeadline и organizaionSize изменены на необязательные"
+        },
+        {
+          "version": "2.16",
+          "date": "24.07.2024",
+          "description": "Добавлены новые коды в справочник «Виды документов» со значениями 658–667"
+        },
+        {
+          "version": "2.17",
+          "date": "20.05.2025",
+          "description": "Добавлен тип сообщения 342 «Требование о представлении необходимых пояснений или внесении соответствующих исправлений в отчет»"
+        },
+        {
+          "version": "2.18",
+          "date": "30.06.2025",
+          "description": "Тип сообщения 342: добавлен обязательный элемент organizaionSize В базовой схеме DocumentType добавлен необязательный элемент idProtocol (идентификатор протокола отчета). Данный идентификатор позволяет установить связь между Требованием о представлении необходимых пояснений или внесении соответствующих исправлений (тип сообщения 342) с отчетом ЕФС-1, в рамках которого направлен соответствующий документ"
+        },
+        {
+          "version": "2.19",
+          "date": "01.07.2025",
+          "description": "В базовой схеме DocumentType добавлен необязательный элемент idReport (идентификатор отчета). Данный идентификатор позволяет установить связь между Требованием о представлении необходимых пояснений или внесении соответствующих исправлений (тип сообщения 342) с отчетом ЕФС-1, в рамках которого направлен соответствующий документ"
+        },
+        {
+          "version": "2.20",
+          "date": "14.01.2026",
+          "description": "В базовой схеме DocumentType добавлен необязательный элемент addInfo. Даннный элемент используется для сообщений с типом в 333, 335, 336 и выбором соответствующего элемента, входящего в элемент addInfo. Для сообщения с типом 333: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации испольузется элемент payNote Для сообщения с типом 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации используется элемент overOffsetDcBcc Для сообщения с типом 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации используется элемент overRefundDcBcc"
+        },
+        {
+          "version": "2.21",
+          "date": "02.02.2026",
+          "description": "1) Добавлен тип сообщения 611 «Решение о несоответствии сведений об ОВЭД страхователя по результатам камеральной проверки» 2) Добавлен тип сообщения 612 «Решение о несоответствии сведений об ОВЭД страхователя по результатам выездной проверки» Примечение: планируемый срок тестирования доработки: первая декада марта 2026 года."
+        },
+        {
+          "version": "2.22",
+          "date": "09.02.2026",
+          "description": "В базовой схеме DocumentType, в необязательный элемент addInfo, добавлен элемент – overDcResultId «Резолюция Решения о возврате излишне уплаченных/взысканных (Возврат/Отказ)». Является обязательным для сообщений с типом overDcResultId 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд зпенсионного и социального страхования и 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации."
         }
       ]
     }
@@ -97125,6 +97875,231 @@
           }
         ]
       }
+    },
+    {
+      "revision_id": "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f",
+      "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+      "observed_at": "2026-12-10T17:58:23.477600+00:00",
+      "initial_import": false,
+      "source": {
+        "revision_id": "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f",
+        "number": "14",
+        "environment": "test",
+        "title": "найденные ошибки при обработке сообщения",
+        "document_version": "3.1",
+        "label_date": "12.12.2024",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+        "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+        "source_type": "module",
+        "module": "Спецификация служебных типов сообщений СЭДО",
+        "document_history": [
+          {
+            "version": "3.0",
+            "date": "07.08.2024",
+            "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР"
+          },
+          {
+            "version": "3.1",
+            "date": "12.12.2024",
+            "description": "Добавлены типы сообщений 1000-1002"
+          }
+        ]
+      }
+    },
+    {
+      "revision_id": "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb",
+      "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+      "observed_at": "2026-12-10T17:58:23.477600+00:00",
+      "initial_import": false,
+      "source": {
+        "revision_id": "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb",
+        "number": "14",
+        "environment": "test",
+        "title": "найденные ошибки при обработке сообщения",
+        "document_version": "5.5",
+        "label_date": "20.08.2025",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v5.5 Пр_05_РУСТ (20.08.2025).docx",
+        "document_sha256": "c02d1153d3bdd128ac9138af8bcf64bb6aacc9f172e7e211944d8632bc2df554",
+        "source_type": "module",
+        "module": "Сообщения ФК «Реестр страхователей»",
+        "document_history": [
+          {
+            "version": "2.0",
+            "date": "30.12.2021",
+            "description": "Первоначальная версия документа"
+          },
+          {
+            "version": "3.0",
+            "date": "04.04.2023",
+            "description": "Изменен тип сообщения 15: Элемент regNum переименован на regNumFund; Установлено ограничение элемента regNumFund – допустимое количество символов 10 или 12; Элемент kpsNum переименован на codeTerrOrg; Установлено ограничение элемента codeTerrOrg - не более 5 символов."
+          },
+          {
+            "version": "4.0",
+            "date": "10.05.2023",
+            "description": "Добавлен тип сообщения 14; Добавлено описание атрибутов типа CommonFault"
+          },
+          {
+            "version": "5.0",
+            "date": "18.12.2023",
+            "description": "Добавлена XSD-схема для типа сообщения 15 (раздел 4.4.)"
+          },
+          {
+            "version": "5.1",
+            "date": "21.12.2023",
+            "description": "Обновлен справочник кодов ошибок (раздел 2.2), добавлены коды: RUST_0006; RUST_0007; RUST_0008; RUST_0009; Обновлены Сведения об ошибках/Возможные коды (раздел 3.2) , добавлены коды: RUST_0006; RUST_0007; RUST_0008; RUST_0009"
+          },
+          {
+            "version": "5.2",
+            "date": "28.10.2024",
+            "description": "Добавлены требования к приему и обработке сообщения от СЭДО"
+          },
+          {
+            "version": "5.3",
+            "date": "13.11.2024",
+            "description": "Добавлен атрибут для типа сообщения 16 (раздел 5.2; 5.3)"
+          },
+          {
+            "version": "5.4",
+            "date": "13.12.2024",
+            "description": "Добавлен атрибут для типа сообщения 31 (раздел 6.2; 6.3)"
+          },
+          {
+            "version": "5.5",
+            "date": "20.08.2025",
+            "description": "Добавлены типы сообщений 600, 601, 602"
+          }
+        ]
+      }
+    },
+    {
+      "revision_id": "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae",
+      "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+      "observed_at": "2026-12-10T17:58:23.477600+00:00",
+      "initial_import": false,
+      "source": {
+        "revision_id": "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae",
+        "number": "14",
+        "environment": "test",
+        "title": "найденные ошибки при обработке сообщения",
+        "document_version": "2.22",
+        "label_date": "09.02.2026",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v2_22_Пр_12_Доходная часть (09.02.2026).docx",
+        "document_sha256": "29eb6c023e82123d3670bc915c55081e12487b749cf57ccdebcc02959f44a435",
+        "source_type": "module",
+        "module": "Сообщения ФК «Доходная часть»",
+        "document_history": [
+          {
+            "version": "2.1",
+            "date": "04.05.2022",
+            "description": "1) Тип сообщения 317: Заявление на формирование справки о расчетах. Добавлен пример. 2) Тип сообщения 318: Результат регистрации заявление на формирование справки о расчетах. Добавлен пример. 3) Тип сообщения 319: Справка о расчетах. Изменен состав атрибутов. Добавлен пример."
+          },
+          {
+            "version": "2.2",
+            "date": "25.05.2022",
+            "description": "1) Тип сообщения 300-312: Элемент DocumentType/messageId переименован на DocumentType/idMessage. 2) Тип сообщения 313-314: Элемент ResponseDocType/ messageId переименован на ResponseDocType/idMessage. 3) Тип сообщения 315-316: Элемент NotificationDocType/ messageId переименован на NotificationDocType/idMessage. 4) Тип сообщения 303, 308: Элемент DocumentType/requestDocs/requestDoc/codeDocument, переименован на DocumentType/requestDocs/requestDoc/typeDocument. 5) Тип сообщения 313-314: ЭлементResponseDocType/provideDocs/codeDocument, переименован на ResponseDocType/provideDocs/ typeDocument. 6) Тип сообщения 315-316: Элемент NotificationDocType/statusDocument/codeDocument переименован на NotificationDocType/statusDocument/ typeDocument. 7) Тип сообщения 300-312: Добавлен элемент DocumentType/dateDeadline (Крайняя дата выгрузки документа из СЭДО). 8) Тип сообщения 303, 308: Добавлено ограничение для элемента DocumentType/requestDocs/requestDoc, допустимое количество от 1 до 150. 9) Тип сообщения 303, 308: Добавлено ограничение для атрибута DocumentType/requestDocs/requestDoc/@count, допустимое количество от 1 до 50000. 10) Тип сообщения 300-312: Изменено описание элемента DocumentType/attachment, определены ограничения для дочерних элементов size (допустимое значение от 1 до 5000000), name (допустимое значение от 1 до 200). 11) Тип сообщения 315-316: Добавлено ограничение для элемента NotificationDocType/statusDocument, допустимое количество от 1 до 25. 12) Тип сообщения 315-316: Добавлен элемент NotificationDocType/statusDocument/idDocument (Идентификатор представленного документа), допустимое значение от 1 до 999999999. 13) Тип сообщения 313-314: Добавлено ограничение для элемента ResponseDocType/provideDocs, допустимое количество от 1 до 25. 14) Тип сообщения 313-314: Добавлен элемент ResponseDocType/provideDocs/idDocument (Идентификатор представленного документа), допустимое значение от 1 до 999999999. 15) Тип сообщения 313-314: Изменено описание элемента ResponseDocType/provideDocs/attachment, определены ограничения для дочерних элементов size (допустимое значение от 1 до 5000000), name (допустимое значение от 1 до 200) 16) Тип сообщения 317-319: Элемент messageId переименован на idMessage"
+          },
+          {
+            "version": "2.3",
+            "date": "09.06.2022",
+            "description": "1) Тип сообщения 313-314: Добавлен элемент ResponseDocType/responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ). 2) Тип сообщения 313-314: Элемент ResponseDocType/provideDocs/idDocument (Идентификатор представленного набора документов), переименован на ResponseDocType/provideDocs /idDocumentsGroup. 3) Тип сообщения 313-314: Добавлен элемент ResponseDocType/provideDocs/count (Количество представленных документов во вложении). Допустимое значение от 1 до 50000. 4) Тип сообщения 315-316: Добавлен элемент NotificationDocType/responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ). 5) Тип сообщения 315-316: Элемент NotificationDocType/statusDocument/idDocument (Идентификатор представленного набора документов), переименован на NotificationDocType/statusDocument/idDocumentsGroup. 6) Тип сообщения 315-316: Добавлен элемент NotificationDocType/ statusDocument /count (Количество принятых (отклоненных) документов, представленных в составе ранее направленного набора документов по idDocumentsGroup). Допустимое значение от 1 до 50000"
+          },
+          {
+            "version": "2.4",
+            "date": "12.07.2022",
+            "description": "1) Тип сообщения 303 и 308: Введена обязательность для нижеуказанных атрибутов: DocumentType/requestDocs/requestDoc/@typeDocument DocumentType/requestDocs/requestDoc/@description DocumentType/requestDocs/requestDoc/@count"
+          },
+          {
+            "version": "2.5",
+            "date": "25.07.2022",
+            "description": "Тип сообщения 300-312,313-314: Введена обязательность для вложенных элементов для элемента attachment"
+          },
+          {
+            "version": "2.6",
+            "date": "22.08.2022",
+            "description": "1) Тип сообщения 300-312: Добавлен элемент DocumenType/organizationSize (Признак численности сотрудников у страхователя)"
+          },
+          {
+            "version": "2.7",
+            "date": "12.09.2022",
+            "description": "1) Тип сообщения 313-314: Добавлен необязательный элемент ResponseDocType/letter (Сопроводительное письмо страхователя к направляемым документам (опционально)). 2) Тип сообщения 14: Дополнена причина для возникновения ошибки ERR_0001 - если в сообщении есть хотя бы один элемент responseDocKp/provideDocs/attachment/ext, responseDocVp/provideDocs/attachment/ext, имеющий одно из перечисленных значений: bat, cmd, com, exe, msi будет сформирован технический отказ в приеме сообщения"
+          },
+          {
+            "version": "2.8",
+            "date": "16.01.2023",
+            "description": "1) Тип сообщения 300-312: Элемент DocumentType/signature переименован на signatureEmpl и перемещен в элемент DocumentType/attachment/. 2) Тип сообщения 300-312: добавлен элемент DocumentType/attachment/signatureFund (подпись Фонда к документу). 3) Тип сообщения 303 и 308: изменена длина элемента DocumentType/requestDocs/requestDoc/description с 500 символов до 4000. 4) Тип сообщения 300 и 305: добавлен необязательный множественный комплексный элемент DocumentType/attachment/application (приложения к основному документу). В случае выявления нарушений в ходе проверки Фонд будет передавать вместе с оновным документом (Акт проверки) приложения к нему (расчет пени/расчет пособий). 5) Обновлено наименование Фонда с «Фонд социального страхования Российской Федерации» на «Фонд пенсионного и социального страхования Российской Федерации»."
+          },
+          {
+            "version": "2.9",
+            "date": "15.02.2023",
+            "description": "1) Тип сообщения 300-312: DocumentType/attachment/application В данный блок добавлена выгрузка печатных форм документов с наложенными подписями сотрудника и Фонда. 2) Тип сообщения 300-312: добавлено новое возможное значение в элемент DocumentType/attachment/application/description «Печатная форма [Название типа выгружаемого документа]» 3) Тип сообщения 300-312: DocumentType/attachment/application/signatureEmpl Для выгружаемых печатных форм элемент не заполняется DocumentType/attachment/application/ signatureFund Для выгружаемых печатных форм элемент не заполняется"
+          },
+          {
+            "version": "2.10",
+            "date": "18.05.2023",
+            "description": "1) Тип сообщения 300 и 305: DocumentType/attachment/application В данный блок добавлена выгрузка «Уведомления о вызове страхователя», направляемое по СЭДО вместе с актом камеральной/выездной проверки"
+          },
+          {
+            "version": "2.11",
+            "date": "26.09.2023",
+            "description": "1) В справочник видов документов добавлены документы со значением 390 и 646"
+          },
+          {
+            "version": "2.12",
+            "date": "24.04.2024",
+            "description": "1) Тип сообщения 300-312: добавлен необязательный элемент DocumentType/regNumSFR (регистрационный номер страхователя СФР). 2) Тип сообщения 300-312: DocumentType/department В блоке будет осуществляться выгрузка кода и наименования территориального органа СФР. Пример: <v011:department> <v012:code>046</v012:code> <v012:name>ОТДЕЛЕНИЕ ФОНДА ПЕНСИОННОГО И СОЦИАЛЬНОГО СТРАХОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ ПО ВОРОНЕЖСКОЙ ОБЛАСТИ</v012:name> </v011:department> 3) Тип сообщения 317: добавлен необязательный элемент: Application/SvedSostRaschPhysRequest/regNumSFR (регистрационный номер страхователя СФР); Application/SvedSostRaschJurRequest/regNumSFR (регистрационный номер страхователя СФР). 4) Тип сообщения 318: добавлен необязательный элемент: AppResult/regNumSFR (регистрационный номер страхователя СФР). 5) Тип сообщения 319: добавлен необязательный элемент: Inquiry/regNumSFR (регистрационный номер страхователя СФР)"
+          },
+          {
+            "version": "2.13",
+            "date": "24.04.2024",
+            "description": "1) Тип сообщения 317: добавлен choice для передачи одного из возможных регистрационных номеров (regNum или regNumSFR) 2) Тип сообщения 317: изменена обязательность элемента Application/ CommonDataType/kpsNum"
+          },
+          {
+            "version": "2.14",
+            "date": "26.04.2024",
+            "description": "1) Тип сообщения 318: добавлен обязательный элемент AppResult /responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ) 2) Тип сообщения 319: добавлены необязательные элементы: Inquiry /responseOn (Идентификатор транспортного сообщения, в рамках которого направлен ответ) Inquiry/attachment/application (приложения к основному документу)"
+          },
+          {
+            "version": "2.15",
+            "date": "05.07.24",
+            "description": "1) Были добавлены следующие типы сообщений: 1) Тип сообщения: 323 «Акт проверки выполнения банком (иной кредитной организацией) обязанностей, предусмотренных Федеральным законом от 24 июля 1998 г. № 125-ФЗ «Об обязательном социальном страховании от несчастных случаев на производстве и профессиональных заболеваний»; 2) Тип сообщения: 324 «Требование о предоставлении документов по проверке банка»; 3) Тип сообщения: 325 «Решение о привлечении банка (иной кредитной организации) к ответственности за совершение правонарушения»; 4) Тип сообщения: 326 «Решение об отказе в привлечении банка (иной кредитной организации) к ответственности за совершение правонарушения»; 5) Тип сообщения: 327 «Уведомление о приеме (отказе в приеме) территориальным органом Фонда документов по проверке банка»; 6) Тип сообщения: 328 «Ответ банка на запрос документов по проверке»; 7) Тип сообщения: 329 «Требование об уплате штрафов банками (иными кредитными организациями)»; 8) Тип сообщения: 333 «Уведомление о факте излишней уплаты»; 9) Тип сообщения: 334 «Решение о взыскании штрафов за счет денежных средств, находящихся на счетах банка (иных кредитных организациях)»; 10) Тип сообщения: 335 «Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации»; 11) Тип сообщения: 336 «Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации»; 2) В базовой схеме DocumentType элементы dateDeadline и organizaionSize изменены на необязательные"
+          },
+          {
+            "version": "2.16",
+            "date": "24.07.2024",
+            "description": "Добавлены новые коды в справочник «Виды документов» со значениями 658–667"
+          },
+          {
+            "version": "2.17",
+            "date": "20.05.2025",
+            "description": "Добавлен тип сообщения 342 «Требование о представлении необходимых пояснений или внесении соответствующих исправлений в отчет»"
+          },
+          {
+            "version": "2.18",
+            "date": "30.06.2025",
+            "description": "Тип сообщения 342: добавлен обязательный элемент organizaionSize В базовой схеме DocumentType добавлен необязательный элемент idProtocol (идентификатор протокола отчета). Данный идентификатор позволяет установить связь между Требованием о представлении необходимых пояснений или внесении соответствующих исправлений (тип сообщения 342) с отчетом ЕФС-1, в рамках которого направлен соответствующий документ"
+          },
+          {
+            "version": "2.19",
+            "date": "01.07.2025",
+            "description": "В базовой схеме DocumentType добавлен необязательный элемент idReport (идентификатор отчета). Данный идентификатор позволяет установить связь между Требованием о представлении необходимых пояснений или внесении соответствующих исправлений (тип сообщения 342) с отчетом ЕФС-1, в рамках которого направлен соответствующий документ"
+          },
+          {
+            "version": "2.20",
+            "date": "14.01.2026",
+            "description": "В базовой схеме DocumentType добавлен необязательный элемент addInfo. Даннный элемент используется для сообщений с типом в 333, 335, 336 и выбором соответствующего элемента, входящего в элемент addInfo. Для сообщения с типом 333: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации испольузется элемент payNote Для сообщения с типом 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации используется элемент overOffsetDcBcc Для сообщения с типом 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации используется элемент overRefundDcBcc"
+          },
+          {
+            "version": "2.21",
+            "date": "02.02.2026",
+            "description": "1) Добавлен тип сообщения 611 «Решение о несоответствии сведений об ОВЭД страхователя по результатам камеральной проверки» 2) Добавлен тип сообщения 612 «Решение о несоответствии сведений об ОВЭД страхователя по результатам выездной проверки» Примечение: планируемый срок тестирования доработки: первая декада марта 2026 года."
+          },
+          {
+            "version": "2.22",
+            "date": "09.02.2026",
+            "description": "В базовой схеме DocumentType, в необязательный элемент addInfo, добавлен элемент – overDcResultId «Резолюция Решения о возврате излишне уплаченных/взысканных (Возврат/Отказ)». Является обязательным для сообщений с типом overDcResultId 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд зпенсионного и социального страхования и 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации."
+          }
+        ]
+      }
     }
   ],
   "schema_source_observations": {
@@ -97173,7 +98148,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "bf8b73ced84609142e11520ec244a8e822c1071f61521ccbbd4bacd3a317be6a": [
@@ -97221,7 +98196,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "5c84dc74a62652dd26176fe57be06656b43a2076d356ecfad591354865067043": [
@@ -97317,7 +98292,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "3a439568c2611ad1e4a5ea2743ea6def0c7a206115be01c85edfbd7e486ad1b1": [
@@ -97413,7 +98388,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "48e8c9aaa40a0f7fb9bb55c43ecfd02b5eabce84b85e15eb8e1250e762569f0c": [
@@ -97605,7 +98580,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "994f593589eab6c9b1e129706a662898c4750a9334ff091bc8ed5f966ce5c259": [
@@ -97701,7 +98676,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "b8ddb7e3c38e6895dad6e7935061e1757454fc158783d6b66fcca868fea508c7": [
@@ -97797,7 +98772,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "6ab9c2e9234a8fddd53170d6becd33f5b40813c6bb351c33fbad0d137b8f652e": [
@@ -97893,7 +98868,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "5e297219cd2e991b6e4e301264cc2e4de79c45509d464778c5bf06b7f7c1e39e": [
@@ -97989,7 +98964,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "cbd7a0d29f9e6262afb5e8eb00cfa6bf75f465a9e80cb953c4a8ecb077aa5a8f": [
@@ -98085,7 +99060,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "ca374aa9557af2cbde36044fbc87f71aaa4502d8de345a9029c607a943dc3a7f": [
@@ -98181,7 +99156,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "120b4b6897078df2532d9267b9f773f36140c241b43930c421643be2aa9d6eff": [
@@ -98277,7 +99252,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "34358cb8bd6372529bb768ccab39a9b01f53c4f5f330cc643963a13686180ad8": [
@@ -98373,7 +99348,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "909656b9fd5642729d17bc547ccac028a53b9c8e5e0e34c5434d41639b1ab040": [
@@ -98469,7 +99444,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "73e6059bc73d806b022e8e6bfa493587a30cca203b44e51d057de9083c7a1607": [
@@ -98565,7 +99540,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "097aee6b2eb2ebb9d0feb160f2c582349e58086b587c5a28e50c075782624674": [
@@ -98661,7 +99636,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "eb1f214a933bbd554298a5d3de5e98420f6ba71353544563addefbda6a76a865": [
@@ -98757,7 +99732,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "c1074170c72ba52e081bedd3f6a14451887f713bac8fb85f34b6659876cbece1": [
@@ -98845,7 +99820,7 @@
             "9684a5dd09f3626292b0eeb8d33a40d3ee20170cbb38822099ce51219354bbd4"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "bb8d09abfec9e0b648e8ca1031537f152203c60466743d7918a711052893c5e4": [
@@ -98933,7 +99908,7 @@
             "028fa84d1e386fa98d69afd4b3bbad28b3a42069b5e591d904cd94da97b7d130"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "a85fd7a962d01a11332858ab2a9650b6d9fd2f24818ed72eed9e2bbbf5032ff0": [
@@ -99029,7 +100004,7 @@
             "017e14aa1a15c438e310c1f2dafda625f7a3b35f4b8e8a21bcccccbbe92ec57b"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "f25868c4357270133c4fb75db88137e3896e859283e24c39bd29292bcf205a73": [
@@ -99125,7 +100100,7 @@
             "0390f8241aaa1c2f7d48bb71195368811f3654ee51d1a07ccb4828b24e2ab3ee"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "78e186ed159499929048e9b7a995157e1903b914626304211e558397cb3c38fc": [
@@ -99269,7 +100244,7 @@
             "5e10a795bc87c3fb44d4216a5f4a7106eab133f1b74ef5b03b94ed09e8baa11f"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "b85c06fa97ca7f8330cd7b683ce5be1341c3423eb0dd5bbb834edabd05c23414": [
@@ -99341,7 +100316,7 @@
             "99a5c58c800cc773580fe6e4558f760de4858b419c2e8780a0fbbbcc323f00eb"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "ec38d95864ce569006810c4f22307f8de0360a3d4cc8c12fe65099332fe2c4e3": [
@@ -99437,7 +100412,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "2964ef8cc01b8c33a07d3e32eaa6680c500ced1c4722800e226bef00d8d87c9a": [
@@ -99533,7 +100508,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "15976874f14fab823fe8cab78b1b32e5cb42de961f14b3081f88aa07c706391b": [
@@ -99629,7 +100604,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "0927e870c003b4dd55a099025908e7155afc575f94225e104c1556a96a154954": [
@@ -99725,7 +100700,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "2a30d868fb16f8a3bad005badee350223bf5c37c31dd46247a333234b194b9ec": [
@@ -99821,7 +100796,7 @@
             "fddd175aa25fb2590123a686aea8da58f948959a512501f7819c44b3c795c55e"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "ac82584cff60ee5b5e860285db38b79e3c51889bd10dbc8ee93d44e26f6eb112": [
@@ -99909,7 +100884,7 @@
             "4782fd49d4a7998140c964efaf76fbe505bbe58413035f2773510fb7640cd13b"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8a75077fce190ab35ef1c0e7ceb8082f6c5293fc2e4c50f90b9027877fe1209d": [
@@ -100005,7 +100980,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "5e95d37c9ac71ab8d55240154afc36edeb469462301dd6af3d12194d9060f341": [
@@ -100101,7 +101076,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "38fa98da257a186293455fd16a8206d428ac9a8bdf98e7dec32aa1dd46040da9": [
@@ -100197,7 +101172,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "07c77f282d8c530ee4db7fe536ffe21ff7d77d0fc91cb6d9fb66f99953216fee": [
@@ -100293,7 +101268,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "ec4c9fdedd554bf0c06de18574401cb440165738266a0990117c7163bf92f9f4": [
@@ -100389,7 +101364,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "241f002a1c6dcd9cdeff24decaab23c34f4a01cd5c943ec53681cc0765e3b3af": [
@@ -100485,7 +101460,7 @@
             "37eb94efc7abb0d341025a0528ad8aabec137e29fa327faaaf9993dce2738d93"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "a65ea410313c70fd9b01f1451c3f76dfc8f8fda10b46012440bf8b9788c82c4d": [
@@ -100581,7 +101556,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "590f0173a7eaad846760c6bab2bce493024608e3680f3897c0d8d71965026766": [
@@ -100677,7 +101652,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "1fb1d8d78c21db446a8df6104016b49153e82cf1cb5196937049c6f839d84048": [
@@ -100725,7 +101700,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "2106c44547348ca58ede654d110c81632f43fcee0e5ceb7a851d4d35a67c9534": [
@@ -100773,7 +101748,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "3de9048efafa64190deb2e59908880cb4519d083cf0d3fee319a620338188ca7": [
@@ -100869,7 +101844,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "c649590d7dbf25b15ec6df7d99068100c1df97dbbd680aafc310134c12aa02c9": [
@@ -100965,7 +101940,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "d265fecf23e855212f268fe6bcbdc9dbc356d7039bd1c836befd47bb8510bb8b": [
@@ -101157,7 +102132,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "25649d6c151bc475b90f1ad5d385bce6f7e4dd78ef56c123e61bb2ac8f7fab6b": [
@@ -101253,7 +102228,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "03a1e4cc373f9215b0ea00d3701b7fb33289641a1d622717c0d911faf29f1468": [
@@ -101349,7 +102324,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "13ea19094748f431441b0585fcc9026e710874a82ce680b4797f08bdce470d34": [
@@ -101445,7 +102420,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "f248fa09f737d09fca5d6a1cf6ed0c6f421081190e4ef0dcdc07377a83193f1b": [
@@ -101541,7 +102516,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "fbf2e82a2c23adfe5188e50abba14a57c703d4ced7f637e7c354575cfa28ef2a": [
@@ -101637,7 +102612,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "ae89dd5e180a1449f1492d8d6ef0960a9ec233186700749770b5e13a165bbb90": [
@@ -101733,7 +102708,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "40d578fa7572b0215f2116a0e1579111f3e5d95405be4403af50c944616e6dbb": [
@@ -101829,7 +102804,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "dd2d40be7fc6f96701dd3381800e6d228e222e495579b74c70e0bece0a0b7580": [
@@ -101925,7 +102900,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8084b26fecf646228133a4a215f10988135822b9ca689c0c4ff4d62a4cd4355c": [
@@ -102021,7 +102996,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "7e84d0e951ff89d4b60ebe145b9209427122e5f53d5f63772f03fd4ccd29ee72": [
@@ -102117,7 +103092,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "7929a69c2978ff4b7e21984f548f3458a1f796025f26cfce58bef44346a46900": [
@@ -102213,7 +103188,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "1eb2d966819da572ee4eca6395b7fcf5dadb66caa3a1ab5e3da323d54d1bbb88": [
@@ -102309,7 +103284,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "238ca3ef37659185f7831cc840aac86601b20a1fa6608566f0f9543a3bf7f003": [
@@ -102397,7 +103372,7 @@
             "9684a5dd09f3626292b0eeb8d33a40d3ee20170cbb38822099ce51219354bbd4"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "90431b6ba5de748e57a5d0b55e3241efa65bd6f3d4c5a78d64b2fd3802ed8c77": [
@@ -102485,7 +103460,7 @@
             "028fa84d1e386fa98d69afd4b3bbad28b3a42069b5e591d904cd94da97b7d130"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8912cdde0f15361ba92213c7aad069fc412199e4309821524207a9fbda6e9f09": [
@@ -102581,7 +103556,7 @@
             "017e14aa1a15c438e310c1f2dafda625f7a3b35f4b8e8a21bcccccbbe92ec57b"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "f31881a003e30cf1640cfc710a398a374ee85128adbc5ec4955d4f616e5ccd1c": [
@@ -102677,7 +103652,7 @@
             "0390f8241aaa1c2f7d48bb71195368811f3654ee51d1a07ccb4828b24e2ab3ee"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "483811f98e123523eea498aa287722843aa7189d9e2656efba64667bfcbaa7ac": [
@@ -102821,7 +103796,7 @@
             "5e10a795bc87c3fb44d4216a5f4a7106eab133f1b74ef5b03b94ed09e8baa11f"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "f1369fe71cea6c5a2aa8ed23888d367388abf807582c4b6b245f455bf03a7e2d": [
@@ -102893,7 +103868,7 @@
             "99a5c58c800cc773580fe6e4558f760de4858b419c2e8780a0fbbbcc323f00eb"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8b5fa1f8099beeef479d173e4c88f4b5de82de818257a0e919ce62afd6c9c0d9": [
@@ -102989,7 +103964,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "cbfa373487a9e66cf1b19df845f59bf5d1b1d26509ab80dbd33858ca1512bdab": [
@@ -103085,7 +104060,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "9978e2027f1f00da21c3c2fc3e96d1de30def0b9a2e8c2b07c9b4a6314bafbac": [
@@ -103181,7 +104156,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "a854b85ef42b19763d7af9e991ed77c8c8735fb2aab9d72c020e60b9cbb5fcc9": [
@@ -103277,7 +104252,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8b7b2226199de6887e6d4042177c9f058a200b7764b067d2218ad7a54cd021cd": [
@@ -103373,7 +104348,7 @@
             "fddd175aa25fb2590123a686aea8da58f948959a512501f7819c44b3c795c55e"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "25151b547933609966266fcf7f1c69aafa23eb807b4dc3132fce17f138907f1a": [
@@ -103461,7 +104436,7 @@
             "4782fd49d4a7998140c964efaf76fbe505bbe58413035f2773510fb7640cd13b"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "fac804c3c826f107b34b7ca344c6910ff37f5de80250811c6b932432c4f16f45": [
@@ -103557,7 +104532,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "fef3af5b7a19a2dc6672369492b9e54aab0c37319bae07126dec79655150ebff": [
@@ -103653,7 +104628,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "0f17b3b1a47c9be4163a59c00340f050a0d2223c3cfc75bc1c4768dc3cc3e0d4": [
@@ -103749,7 +104724,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "554f34e7711a0dd97ba30f04f127d4af750f2e63cf14a4e222e977113a4f2c2d": [
@@ -103845,7 +104820,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "a12d3a48542d5e81695cb36761188904c5852af809293398806e878128a033d8": [
@@ -103941,7 +104916,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "7e3ee0b7013e3c1ea185c52f00baecc09350d5bfa5d47b344c50f1fa5d92955b": [
@@ -104037,7 +105012,7 @@
             "37eb94efc7abb0d341025a0528ad8aabec137e29fa327faaaf9993dce2738d93"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "e8b417cbda1f144bf24d257d9c7b1b23c010f43ac6c211249a183b1a72a979b7": [
@@ -104133,7 +105108,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "b0a7ff7502d82517d74e7320911d0a97038df8d9ddf31fbc08c896de3ba2a39e": [
@@ -104229,7 +105204,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "da26c812d0ca671eb7dfa12e04964867fbd68b8b90da86252c71ccfffbba2563": [
@@ -104301,7 +105276,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "c2e46d1d56915a52c5940594ef5b6099af68932d7c2900c41c19bf0e2047459b": [
@@ -104373,7 +105348,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "e144364a7f5824250b1a74c329a819e5bb3d3fc74ebd9d05a1ef9b453e42e504": [
@@ -104445,7 +105420,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "03b300e9fd1ee44aba24b71c14b9b21b5ee707fbc6feccb2c709e4a6cb38e237": [
@@ -104557,7 +105532,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "0bd20c74167c1b1d487dfe9ef26967da860f75cb3f69408c9b1863b8fb0d8989": [
@@ -104669,7 +105644,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "c5b39c53c2baef277557f112d13e810fa44fc2cb36b18f9e1799702726fd05d1": [
@@ -104781,7 +105756,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "784bedc6dab98350cc6ad8d33a75c1ef9d5bb8a2af0bd992a345a8eec8c3e0a6": [
@@ -104893,7 +105868,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "f19097fb0b88622f9eb8133531c50c146a82619ee90eb6857cb1b437ed629357": [
@@ -104941,7 +105916,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "2defcc2cc95bdbe6439ddd32dc94095b2667a0724b4763aed5e985f8b3996424": [
@@ -104989,7 +105964,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "35d2c142a53d12bfe99bbb7199d5f441579380f44e67ce3f36e9a0f4e2541c17": [
@@ -105037,7 +106012,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "5a6b5a3e7cbaf0087b2504fce53a9ce77c0e7e649c9fb38f977fe897bf03d35a": [
@@ -105085,7 +106060,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "c19484d7a514e86a3e081b95924e627a8298cdad7629de3fb208a4ae13641cca": [
@@ -105157,7 +106132,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "2bec967668efb96a11d26d1f501251ea8a54de4689d1beb0b4272c2e39a9fa30": [
@@ -105229,7 +106204,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "0b59ff7e1092ea368f7e226692007a5b4773b0433c5368ddff2de29c85df4478": [
@@ -105301,7 +106276,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "912d36349ff07c4f58145d1058d2877bc8bf219ada5053620fda69e4bcd52b51": [
@@ -105413,7 +106388,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "576522e279aacb2a6f79638d86cf52a58b6fa678a566aa8ed404e18c73b36908": [
@@ -105525,7 +106500,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "9c1819b62e07fdbe320bab8a4d6d95c2c0c6eef89ef2f251929408948256f02b": [
@@ -105637,7 +106612,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8cfdfc3224b1aa14ce6a31fe7d4e8746249f2612e8d97126f4ca7b4fa74954e5": [
@@ -105749,7 +106724,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "fda9888ca96167555344dea8a0ddb99202c416d0da75110e6d29c6fb8e8835b2": [
@@ -105797,7 +106772,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "b91902ff245f558977f596de48ddbd77829599c3b63533952628ed6b8ac15c36": [
@@ -105845,7 +106820,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "5ba3272af375cc378313ee39e59e2a6dab3ae52a9ed3bf447099f006c9b5e921": [
@@ -105893,7 +106868,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "a15f5ced161525b938ec67baa49b7d542a5c0b769318a9355ed327c936a1e9b7": [
@@ -105941,7 +106916,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "8744f3bff2100c957a82516ffe0b24e4d7c6827677f432a57fde1643703a6dd1": [
@@ -105989,7 +106964,7 @@
             "8290caad35a3b0683efbfce99e8af0b90fc6a81071a74a463af6579d69e3bfa2"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "def41714d016fad5783765db91f0d5e9d9509847e665aa8df7e1c21cc96451c3": [
@@ -106101,7 +107076,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "9608f15d761169d0854824198e87a53abb6c33ddb3d4ee96d2249c8ae23dfb43": [
@@ -106213,7 +107188,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "c64e170493118910cf5f05d2dfb96dcf83cf9381e9753ae2c013962b1fa44aa2": [
@@ -106261,7 +107236,7 @@
             "8290caad35a3b0683efbfce99e8af0b90fc6a81071a74a463af6579d69e3bfa2"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "2f25383fd691a2c4e898941bbb8965278ae0d98220508e2ed735f3a1f0576ff5": [
@@ -106373,7 +107348,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "5dba78da05ddce5b469bf56aa32d07456335ac0d0eb6e8a7b77cec6dd848f553": [
@@ -106485,7 +107460,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "3bc8f140e2a9e2b207e2b4daa41252d8d37c9ab050a94e4cfdb59315f40e79db": [
@@ -113045,7 +114020,7 @@
             "de0254e1eb6f99e16cd3378d483590be53e3af34be089f9633f2ed829d5691e4"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "a457cfc410adcb6d38d5f1b188e9f42b2e735067e620ac242f5bd6b05e6cc314": [
@@ -113201,7 +114176,7 @@
             "989f1764d0f1d9f9920bdf3c84a61d6fb4e50a0ef73c29259714ae0f04a884cf"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "3b8b82ba0584d6120157b7b748eca7107ff0c22f61ecd95e72cdfb6159d826f1": [
@@ -113287,7 +114262,7 @@
             "bdab16d7b706a8b33a2d0444bbc30d3e521589a0d3de22e1fb1f76f23040697a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "b25e3f4215a934c701671689ec13e0dca760f29eeb3cf5c81e413c5845d14401": [
@@ -113349,7 +114324,7 @@
             "bdab16d7b706a8b33a2d0444bbc30d3e521589a0d3de22e1fb1f76f23040697a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "cfbdfaf09a9d292fb4f60970e283705492dd1e24c9a8abab44bc5acc219e2783": [
@@ -113443,7 +114418,7 @@
             "bdab16d7b706a8b33a2d0444bbc30d3e521589a0d3de22e1fb1f76f23040697a"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "121494c5b8a57f4e5300ac1f3ae4a246044c8d5cf16f6fb18319862af27ac231": [
@@ -113505,7 +114480,7 @@
             "efae10eddd966f8ed8c27743f14b32218b863fed0bd93cc29c3e132e7dd99c21"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "950e3e84ded18c8dcb3595427709980732046f9b4d63bae9385bf116683dbb61": [
@@ -113567,7 +114542,7 @@
             "bbc902838d7b9133468c4f67f172655f78d75bf7d0228cc5d9fe69850db63656"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "775a97c1b7fa921551888b0b268972df764ad70d181f82e70689eb03304b77f8": [
@@ -113629,7 +114604,7 @@
             "f39cf1c29dfaddf6299788b2d39144a2d847f09719c8fd8533bc53fa2031c127"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ],
     "918940371aec793bf431c2edc92db073b5b86513a7288f91b48b378040aee575": [
@@ -113691,7 +114666,7 @@
             "197321d1ca54fa491c6afa5f83abc166637a900d97a15d0cf32b0c08c8f3f3d4"
           ]
         ],
-        "snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9"
+        "snapshot": "2682ab1ccd9b980fa5d863d335ee1bcc1548ec9de6918dbe6963a0e018d498c2"
       }
     ]
   },
@@ -127062,6 +128037,309 @@
           ]
         ]
       }
+    },
+    "db75a4f514587df63e1de578e6798b1c3acd3a2d4573f1c78cc53bafbf01375f": {
+      "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx": {
+        "archive_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl#xsd-bundle",
+        "archive_sha256": "2843b6853fbcdffb887e32254b2e63c5b2817cbd0f946069fb02aa920de9dda6",
+        "archive_name": "wsdl-schemas.zip",
+        "schema_path": "schemas/005/Fault.xsd",
+        "schema_source_type": "wsdl",
+        "schema_source_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+        "schema_sources": [
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+            "sha256": "5a354b1eafaea6dbc31175ab6960a43cc95f4aca87690874d44e79178fecdfc1",
+            "bytes": 9332,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/gateway/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=Faults.wsdl",
+            "sha256": "4d48602084ea784d2dc2bcfba9f6538d376ba98b97b842fabe703850743f1f04",
+            "bytes": 1127,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=SedoCommon.wsdl",
+            "sha256": "94a6ee213bd3cd10afdac80a22ab7fd5070a833e3f593e699d26497c906d4f1d",
+            "bytes": 1677,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/common/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/sedo/Sedo.xsd",
+            "sha256": "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98",
+            "bytes": 39913,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Fault.xsd",
+            "sha256": "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320",
+            "bytes": 5999,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Organization.xsd",
+            "sha256": "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760",
+            "bytes": 7173,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/organization/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Common.xsd",
+            "sha256": "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3",
+            "bytes": 37976,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/common/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/FaultCode.xsd",
+            "sha256": "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe",
+            "bytes": 735,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/dic/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Errors.xsd",
+            "sha256": "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29",
+            "bytes": 6427,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/dic/errors/v01"
+          }
+        ],
+        "dependencies": [
+          [
+            "../004/Sedo.xsd",
+            "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98"
+          ],
+          [
+            "../006/Organization.xsd",
+            "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760"
+          ],
+          [
+            "../007/Common.xsd",
+            "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3"
+          ],
+          [
+            "../008/FaultCode.xsd",
+            "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe"
+          ],
+          [
+            "../009/Errors.xsd",
+            "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29"
+          ],
+          [
+            "Fault.xsd",
+            "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320"
+          ]
+        ]
+      }
+    },
+    "9352eecff89e919730f3448bab62b729fa6e0b7ae64480a2fb6bf9360089cffb": {
+      "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v5.5 Пр_05_РУСТ (20.08.2025).docx": {
+        "archive_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl#xsd-bundle",
+        "archive_sha256": "2843b6853fbcdffb887e32254b2e63c5b2817cbd0f946069fb02aa920de9dda6",
+        "archive_name": "wsdl-schemas.zip",
+        "schema_path": "schemas/005/Fault.xsd",
+        "schema_source_type": "wsdl",
+        "schema_source_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+        "schema_sources": [
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+            "sha256": "5a354b1eafaea6dbc31175ab6960a43cc95f4aca87690874d44e79178fecdfc1",
+            "bytes": 9332,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/gateway/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=Faults.wsdl",
+            "sha256": "4d48602084ea784d2dc2bcfba9f6538d376ba98b97b842fabe703850743f1f04",
+            "bytes": 1127,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=SedoCommon.wsdl",
+            "sha256": "94a6ee213bd3cd10afdac80a22ab7fd5070a833e3f593e699d26497c906d4f1d",
+            "bytes": 1677,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/common/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/sedo/Sedo.xsd",
+            "sha256": "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98",
+            "bytes": 39913,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Fault.xsd",
+            "sha256": "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320",
+            "bytes": 5999,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Organization.xsd",
+            "sha256": "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760",
+            "bytes": 7173,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/organization/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Common.xsd",
+            "sha256": "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3",
+            "bytes": 37976,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/common/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/FaultCode.xsd",
+            "sha256": "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe",
+            "bytes": 735,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/dic/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Errors.xsd",
+            "sha256": "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29",
+            "bytes": 6427,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/dic/errors/v01"
+          }
+        ],
+        "dependencies": [
+          [
+            "../004/Sedo.xsd",
+            "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98"
+          ],
+          [
+            "../006/Organization.xsd",
+            "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760"
+          ],
+          [
+            "../007/Common.xsd",
+            "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3"
+          ],
+          [
+            "../008/FaultCode.xsd",
+            "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe"
+          ],
+          [
+            "../009/Errors.xsd",
+            "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29"
+          ],
+          [
+            "Fault.xsd",
+            "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320"
+          ]
+        ]
+      }
+    },
+    "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae": {
+      "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v2_22_Пр_12_Доходная часть (09.02.2026).docx": {
+        "archive_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl#xsd-bundle",
+        "archive_sha256": "2843b6853fbcdffb887e32254b2e63c5b2817cbd0f946069fb02aa920de9dda6",
+        "archive_name": "wsdl-schemas.zip",
+        "schema_path": "schemas/005/Fault.xsd",
+        "schema_source_type": "wsdl",
+        "schema_source_url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+        "schema_sources": [
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl",
+            "sha256": "5a354b1eafaea6dbc31175ab6960a43cc95f4aca87690874d44e79178fecdfc1",
+            "bytes": 9332,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/gateway/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=Faults.wsdl",
+            "sha256": "4d48602084ea784d2dc2bcfba9f6538d376ba98b97b842fabe703850743f1f04",
+            "bytes": 1127,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?wsdl=SedoCommon.wsdl",
+            "sha256": "94a6ee213bd3cd10afdac80a22ab7fd5070a833e3f593e699d26497c906d4f1d",
+            "bytes": 1677,
+            "kind": "wsdl",
+            "namespace": "http://www.fss.ru/integration/ws/common/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/sedo/Sedo.xsd",
+            "sha256": "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98",
+            "bytes": 39913,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/sedo/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Fault.xsd",
+            "sha256": "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320",
+            "bytes": 5999,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Organization.xsd",
+            "sha256": "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760",
+            "bytes": 7173,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/organization/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Common.xsd",
+            "sha256": "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3",
+            "bytes": 37976,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/common/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/FaultCode.xsd",
+            "sha256": "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe",
+            "bytes": 735,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/dic/fault/v01"
+          },
+          {
+            "url": "https://ecp-test.sfr.gov.ru/sedo/fss/api/soap/SedoGateway?xsd=xsd/fss/v01/type/Errors.xsd",
+            "sha256": "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29",
+            "bytes": 6427,
+            "kind": "xsd",
+            "namespace": "http://www.fss.ru/integration/types/dic/errors/v01"
+          }
+        ],
+        "dependencies": [
+          [
+            "../004/Sedo.xsd",
+            "dacf0831d642e81cdbdff6b2c9e0477feb0ca9911f268c97f1e38bf78b786a98"
+          ],
+          [
+            "../006/Organization.xsd",
+            "e45795c26ffe7bb2ff9aef51bd9772d9bc5b6eb395c4b84c2acb0325ebb1b760"
+          ],
+          [
+            "../007/Common.xsd",
+            "8c4fc2a2d74c69790d68cc3902c370734e6680914c9d06127d8bfed4d65be6a3"
+          ],
+          [
+            "../008/FaultCode.xsd",
+            "8044d43cbc4892c305e077502d525753fb4c627659edde143eb0108ea5023cbe"
+          ],
+          [
+            "../009/Errors.xsd",
+            "2cb98f05397b7aaf911a1f9e2ecbb31a147eb294a7fcbd798a751d05a4fe2f29"
+          ],
+          [
+            "Fault.xsd",
+            "f6866c437ac77b8014cfce4b359b890370e6a2dd9cddb1878827fcd161bd2320"
+          ]
+        ]
+      }
     }
   },
   "document_display": {
@@ -129740,5 +131018,5 @@
       "text_replacements": {}
     }
   },
-  "checked_at": "2026-12-09T18:13:54.142622+00:00"
+  "checked_at": "2026-12-10T20:05:28.797993+00:00"
 }

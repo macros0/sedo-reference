@@ -19,6 +19,171 @@
         "reason": "Недостаточно подтверждённых данных, чтобы однозначно установить DOCX на момент наблюдения WSDL.",
         "module_decision_version": 2,
         "current_snapshot": "838fb876d7244c5d58ee96dcb8912174f8c25a4429592685d6310479b37e28fc"
+      },
+      "ac0456e88bfc66e4fb9cfe973a9b663de8c4dba2de67e6ade7f981f7385a7f6f": {
+        "status": "replayed",
+        "snapshot": "6a98e2ac3b57caad41e7c980c5511d0b1d6040e6ad913e969429c7c71ca0524a",
+        "observed_at": "2026-12-10T17:58:23.477600+00:00",
+        "document_snapshot": "e7e5037d876a2c528c9bda1f30c9089d3d819f07a4076e806f763e5a0c5c19f9",
+        "replay_proof": "9b8a36e417c107487d1da3cfd438f1de0e4babab30ba5ecb46f1cbc25aeae19f",
+        "module_decision_version": 2,
+        "module_match_version": 11,
+        "unmatched_documents": [
+          {
+            "number": "1",
+            "root": "subscribeRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "2",
+            "root": "unsubscribeRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "6",
+            "root": "confirmMessageReadRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "9",
+            "root": "subscriptionResponse",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "11",
+            "root": "confirmMessageReadResponse",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "27",
+            "root": "dicMessageTypeRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "28",
+            "root": "dicMessageTypeResponse",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "90",
+            "root": "requestRegNum",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "91",
+            "root": "responseRegNum",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "330",
+            "root": "getCountMessageRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "331",
+            "root": "getCountMessageOperatorRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "332",
+            "root": "countMessageResponse",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "1000",
+            "root": "sedoAppealResponse",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "1001",
+            "root": "sedoAppealRequest",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "1002",
+            "root": "sedoAppealNotification",
+            "namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
+            "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v3.1 Пр_02_Служ_типы_СЭДО (12.12.2024).docx",
+            "revision_id": null,
+            "reason": "Не найден импорт ../type/Organization.xsd в SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в inline-1.xsd; Не найден импорт ../type/Organization.xsd в package-0/SedoArm_ЕЦП.xsd; Не найден импорт ../type/Organization.xsd в package-1/inline-1.xsd; Неоднозначные схемы"
+          },
+          {
+            "number": "602",
+            "root": "DecisionSurchargeRust",
+            "namespace": "http://www.fss.ru/integration/rust/RustDocumentsAsv/v01",
+            "document_sha256": "c02d1153d3bdd128ac9138af8bcf64bb6aacc9f172e7e211944d8632bc2df554",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v5.5 Пр_05_РУСТ (20.08.2025).docx",
+            "revision_id": null,
+            "reason": "Не найдена полная схема"
+          },
+          {
+            "number": "317",
+            "root": "Application",
+            "namespace": "",
+            "document_sha256": "29eb6c023e82123d3670bc915c55081e12487b749cf57ccdebcc02959f44a435",
+            "document_url": "https://lk-test.fss.ru/specs_sedo/Спецификация типов документов СЭДО v2_22_Пр_12_Доходная часть (09.02.2026).docx",
+            "revision_id": null,
+            "reason": "Не найдена полная схема"
+          }
+        ],
+        "module_input_version": 1
       }
     }
   }
