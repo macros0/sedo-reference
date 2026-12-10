@@ -1,31 +1,37 @@
 {
   "format": 1,
-  "generated_at": "2026-12-09T20:07:30.224516+00:00",
+  "generated_at": "2026-12-10T19:22:36.147721+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
-    "state": "failure",
-    "started_at": "2026-12-09T04:01:21.317581+00:00",
-    "finished_at": "2026-12-09T04:02:18.515178+00:00",
+    "state": "success",
+    "started_at": "2026-12-10T17:56:45.624683+00:00",
+    "finished_at": "2026-12-10T17:58:24.603441+00:00",
     "contours": {
       "prod": {
         "content_id": "9b194ccd99775c37a0f925ce0436a44101040de33820daac069b945e54f38e68",
         "source_count": 9,
-        "observed_at": "2026-12-09T04:02:08.401177+00:00",
+        "observed_at": "2026-12-10T17:57:32.626631+00:00",
         "changed": false,
-        "observed_at_utc": "2026-12-09T04:02:08.401177Z"
+        "observed_at_utc": "2026-12-10T17:57:32.626631Z"
+      },
+      "test": {
+        "content_id": "ac0456e88bfc66e4fb9cfe973a9b663de8c4dba2de67e6ade7f981f7385a7f6f",
+        "source_count": 9,
+        "observed_at": "2026-12-10T17:58:23.477600+00:00",
+        "changed": true,
+        "observed_at_utc": "2026-12-10T17:58:23.477600Z"
       }
     },
-    "run_id": "32",
+    "run_id": "34",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
-    "last_success_at": "2026-12-07T04:03:07.434062+00:00",
-    "error": "ValueError: No complete test WSDL closure: HTTPError, RuntimeError, RuntimeError",
-    "started_at_utc": "2026-12-09T04:01:21.317581Z",
-    "finished_at_utc": "2026-12-09T04:02:18.515178Z",
-    "last_success_at_utc": "2026-12-07T04:03:07.434062Z"
+    "last_success_at": "2026-12-10T17:58:24.603441+00:00",
+    "started_at_utc": "2026-12-10T17:56:45.624683Z",
+    "finished_at_utc": "2026-12-10T17:58:24.603441Z",
+    "last_success_at_utc": "2026-12-10T17:58:24.603441Z"
   },
   "github": {
     "check": {
-      "state": "success",
+      "state": "waiting",
       "run_id": 48368441860,
       "url": "https://github.com/macros0/sedo-reference/actions/runs/48368441860",
       "run_attempt": 1,
@@ -35,9 +41,8 @@
       "finished_at_utc": "2026-12-09T19:02:50.000000Z"
     },
     "versions": {
-      "count": 0,
-      "checked_at": "2026-12-09T18:13:54.142622+00:00",
-      "checked_at_utc": "2026-12-09T18:13:54.142622Z"
+      "count": null,
+      "checked_at": null
     },
     "publication": {
       "state": "success",
@@ -71,6 +76,6 @@
       "finished_at_utc": "2026-12-09T20:07:02.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-09T20:07:30.224516Z",
+  "generated_at_utc": "2026-12-10T19:22:36.147721Z",
   "errors": []
 }
