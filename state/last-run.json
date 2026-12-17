@@ -1,15 +1,20 @@
 {
   "status": "ok",
-  "started_at": "2026-12-16T15:28:56.250385+00:00",
-  "observed_at": "2026-12-16T15:42:24.331854+00:00",
+  "started_at": "2026-12-17T11:03:39.883595+00:00",
+  "observed_at": "2026-12-17T11:17:21.716206+00:00",
   "errors": [],
-  "snapshot": "5f9cd9b8a86f2a84412f9e0dd25ca5276d11467d075c367e8f6ab9d7baa85e1d",
+  "snapshot": "0c413d8cc7bd6ce8abddfb0da7008c8358d773e54934068dde7615a46426731d",
   "previous": "5f9cd9b8a86f2a84412f9e0dd25ca5276d11467d075c367e8f6ab9d7baa85e1d",
   "files": 108,
   "diff": {
     "added": [],
     "removed": [],
-    "changed": []
+    "changed": [
+      [
+        "test",
+        "https://lk-test.fss.ru/eln.html"
+      ]
+    ]
   },
   "collector_replay": [
     {
