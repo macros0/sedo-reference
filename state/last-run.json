@@ -1,50 +1,15 @@
 {
   "status": "ok",
-  "started_at": "2026-12-19T10:09:11.012144+00:00",
-  "observed_at": "2026-12-19T10:21:37.911640+00:00",
+  "started_at": "2026-12-20T10:14:33.719612+00:00",
+  "observed_at": "2026-12-20T10:26:49.136857+00:00",
   "errors": [],
   "snapshot": "40d8f2284b3be6a62ad650cdbb996bccec5e83fa5fd0bcde0ab681476a1769a6",
-  "previous": "e7911d78d5caea9ab9c861ff780b85f396bf2c3cf1e570b8e26f2f590f72cdf1",
+  "previous": "40d8f2284b3be6a62ad650cdbb996bccec5e83fa5fd0bcde0ab681476a1769a6",
   "files": 107,
   "diff": {
-    "added": [
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/sedo/TLS ГОСТ инструкция внешние пользователи СЭДО продуктивный контур.docx"
-      ],
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/sedo/Спецификация сервис СЭДО v2.4 ЕЦП (23.04.2026).docx"
-      ],
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/sedo/Спецификация сервис СЭДО v2.5 ЕЦП (18.12.2026).docx"
-      ],
-      [
-        "prod",
-        "https://sedo-gost.sfr.gov.ru/api/soap/SedoGateway?wsdl"
-      ]
-    ],
-    "removed": [
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/sfr_certs_2026/Инструкция по использованию сертификатов СФР.docx"
-      ],
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/sfr_certs_2026/ФОНД_ПЕНСИОННОГО_И_СОЦИАЛЬНОГО_СТРАХОВАНИЯ_РОССИЙСКОЙ_ФЕДЕРАЦИИ.cer"
-      ],
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/specs_sedo/Спецификация сервис СЭДО v2.3_ЕЦП (09.12.2025).docx"
-      ]
-    ],
-    "changed": [
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/eln.html"
-      ]
-    ]
+    "added": [],
+    "removed": [],
+    "changed": []
   },
   "collector_replay": [
     {
