@@ -83,6 +83,7 @@ test('122 preserves the complete document change history with its exact source',
   await page.goto('/site/#message=122&env=test');
   const panel = page.locator('.version-panel').filter({has: page.getByRole('heading', {name: 'Тестовый контур'})});
   const source = panel.locator('.edition-source').filter({hasText: 'версия 2.49'});
+  await source.locator('.edition-details>summary').click();
   const history = source.locator('.document-change-history');
   const summary = history.locator('summary');
   await expect(summary).toHaveText('История изменений документа (49)');

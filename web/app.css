@@ -69,6 +69,88 @@
 .recommendation-results .recommendation-source-list {margin:0}
 .recommendation-results h3 {margin:0 0 6px; font-size:15px}
 .recommendation-results .source {margin-top:0}
+.recommendation-page {max-width:860px;margin:26px auto;padding:30px 36px;background:white;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+.recommendation-page h1 {font-size:28px;line-height:1.25;letter-spacing:-.4px;margin:18px 0 12px}
+.recommendation-page h2 {margin:24px 0 10px;padding-top:18px;border-top:1px solid var(--line);font-size:17px}
+.recommendation-page>p:not(.meta) {font-size:16px;line-height:1.7;color:inherit}
+.recommendation-page>.meta {font-size:14px}
+.recommendation-messages {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:20px}
+.recommendation-messages a {font-weight:600}
+.recommendation-copy {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--muted)}
+.recommendation-copy button {background:none;border:0;padding:4px 0;color:var(--green);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.recommendation-copy span {min-width:0}
+.recommendation-copy span:empty {display:none}
+.recommendation-info .recommendation-copy {margin-left:auto}
+.recommendation-info .recommendation-copy button {padding:7px 12px;border:1px solid #b7cbc2;border-radius:6px;text-decoration:none;font-weight:600}
+.recommendation-link {text-underline-offset:3px}
+.message-recommendations .schema-review-item {display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 20px;margin:0;padding:14px 0}
+.message-recommendations .schema-review-item h3,.message-recommendations .recommendation-info {margin:0}
+.message-recommendations .recommendation-info {justify-self:end}
+.recommendation-text {min-width:0}
+.recommendation-text summary {cursor:pointer;color:var(--green);font-size:13px}
+.message-recommendations .recommendation-copy {justify-self:end}
+#versions>h1 {margin-bottom:4px;font-size:30px}
+#versions>p {font-size:17px;margin-top:0}
+.message-actions,.edition-controls,.edition-heading {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.message-actions {margin-top:18px;font-size:14px}
+.message-actions .related-comparisons {display:contents}
+.message-actions a,.message-actions .message-recommendations>button {margin:0;font:inherit}
+.message-actions .message-recommendations {display:contents}
+.message-actions .message-recommendations>button,.message-actions>a.open,.edition-controls .validation-link {background:white;color:var(--green);border:1px solid #b7cbc2;border-radius:6px;padding:7px 12px;text-decoration:none}
+.message-actions .message-recommendations>button {order:-1;font-weight:600}
+.message-actions .schema-review-details {flex-basis:100%;padding:0 20px;background:white;border-radius:9px;border:1px solid var(--line)}
+.message-actions button:hover,.message-actions>a.open:hover,.edition-controls .validation-link:hover,.recommendation-info button:hover {background:#e8f4ee}
+#versions .versions-grid {margin-top:18px;align-items:start}
+.version-panel {padding:0;overflow-wrap:anywhere;min-width:0}
+.version-panel h2 {display:flex;align-items:center;gap:10px;font-size:18px;padding:16px 20px;margin:0;background:#e6f2ec;border-radius:10px 10px 0 0}
+.version-panel h2::before {content:"";width:9px;height:9px;border-radius:50%;background:#16836d}
+.version-panel:nth-child(2) h2 {background:#fcf1da}
+.version-panel:nth-child(2) h2::before {background:#c78d27}
+.version-panel>p {padding:12px 20px}
+.version-panel .card {padding:18px 20px;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:transparent}
+.version-panel>.card:last-child {border-bottom:0}
+.edition-heading .meta {margin:0;font-size:13px}
+.edition-controls {margin:14px 0;font-size:14px;gap:10px}
+.edition-controls:empty {display:none}
+.edition-controls .open,.edition-controls .source {margin:0}
+.edition-controls .open:not(.validation-link) {font-weight:600;padding:8px 14px}
+.edition-controls .open:not(.validation-link):hover {background:#07564d}
+.version-panel .edition-controls+.edition-sources .edition-source {display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;padding:4px 0}
+.edition-details,.edition-archive {font-size:14px}
+.edition-details {min-width:0;flex:1}
+.edition-details[open] {flex-basis:100%}
+.edition-details summary,.edition-archive>summary {cursor:pointer;color:var(--green);font-weight:600}
+.edition-details[open]>summary {margin-bottom:12px}
+.edition-details+.source {margin:0}
+.version-panel .schema-review {flex-basis:100%;margin:0}
+.version-panel .edition-details:not([open])+.schema-review:has(>button[aria-expanded="false"]) {flex-basis:auto}
+.version-panel .schema-review button {margin:0;padding:3px 0;color:#855409;background:none;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.version-panel .schema-review-notes {margin:0;font-size:13px}
+.edition-archive>summary {padding:14px 20px}
+.edition-archive[open] {background:#f8fbf9}
+.edition-archive .card {border-top:1px solid var(--line);border-bottom:0}
+.version-panel .registry-source {border-top:1px solid var(--line);font-size:14px;padding-block:14px}
+.version-panel .card+.registry-source {border-top:0}
+.version-panel .registry-source .meta,.version-panel .registry-source .source {margin:4px 0}
+.version-panel .registry-source strong {font-size:14px}
+@media(max-width:850px){
+ #versions .versions-grid {grid-template-columns:minmax(0,1fr)}
+ .recommendation-page {margin:14px auto;padding:18px}
+ .recommendation-page h1 {font-size:23px}
+ .message-recommendations .schema-review-item {grid-template-columns:minmax(0,1fr)}
+ .message-recommendations .recommendation-info,.message-recommendations .recommendation-copy {justify-self:start}
+ .recommendation-info .recommendation-copy {margin-left:0}
+ .message-actions {gap:10px 14px}
+ .version-panel .card,.version-panel h2,.edition-archive>summary {padding:14px}
+}
+@media(max-width:520px){
+ .edition-controls .open {padding-inline:9px;font-size:13px}
+ .edition-controls .open:not(.validation-link) {padding-inline:9px}
+ .edition-controls,.message-actions {column-gap:12px}
+ .message-actions {font-size:13px}
+ .message-actions .message-recommendations>button,.message-actions>a.open {padding-inline:9px}
+ .edition-details {min-width:145px}
+}
 .header-tools {flex-wrap:wrap}
 .version-panel .source {overflow-wrap:anywhere; max-width:100%}
 .document-change-history,.schema-review-notes{margin:8px 0}

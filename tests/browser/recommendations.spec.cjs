@@ -29,6 +29,7 @@ test('recommendation journal links to the message and its editions', async ({pag
  await expect(show).toHaveAttribute('aria-expanded', 'false');
  await expect(sourceLink(recommendations)).toBeHidden();
  await show.click();
+ await recommendations.locator('article').filter({has:sourceLink(page)}).locator('summary').click();
  await expect(sourceLink(recommendations)).toBeVisible();
  await expect(recommendations).toContainText('предположением');
  await recommendations.getByRole('button', {name:/^Скрыть рекомендации/}).click();
@@ -36,6 +37,7 @@ test('recommendation journal links to the message and its editions', async ({pag
  await card.getByRole('link', {name:'Открыть дерево'}).first().click();
  const viewer = page.locator('#viewer');
  await viewer.getByRole('button', {name:/^Показать рекомендации/}).click();
+ await viewer.locator('.message-recommendations article').filter({has:sourceLink(page)}).locator('summary').click();
  await expect(sourceLink(viewer)).toBeVisible();
  const other = catalog.revisions.find(r => !catalog.recommendations.some(item => item.numbers.includes(r.number)));
  await page.goto('/site/#message='+other.number);
@@ -58,7 +60,51 @@ test('recommendation journal filters statuses and retains every source and messa
  const recommendations = page.locator('#versions .message-recommendations');
  await recommendations.getByRole('button',{name:/^Показать рекомендации/}).click();
  const item = recommendations.locator('article').filter({has:page.locator(`a[href="${editableSource}"]`)});
+ await item.locator('summary').click();
  await expect(item.locator(`a[href="${editableTable}"]`)).toBeVisible();
  await expect(item.locator('.recommendation-status')).toHaveText('Продуктив');
  await expect(item).toContainText('20.08.2026');
+});
+
+test('individual recommendations have stable links in the journal and message card', async ({page,context}) => {
+ const ids=catalog.recommendations.map(item=>item.id);
+ expect(new Set(ids).size).toBe(ids.length);
+ expect(ids.every(id=>typeof id==='string' && id.length>0)).toBe(true);
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{window.copiedUrl=url}}});
+ });
+ await page.goto('/site/?check=preview#recommendations=1');
+ const journal=page.locator('#recommendation-journal');
+ await expect(journal.locator('.recommendation-link')).toHaveCount(ids.length);
+ const link=journal.getByRole('link',{name:/editable/});
+ await expect(link).toHaveAttribute('href','#recommendation=46537');
+ await link.click();
+ const detail=journal.locator('.recommendation-page');
+ await expect(detail.getByRole('heading',{level:1})).toContainText('editable');
+ await expect(detail.locator(`a[href="${editableTable}"]`)).toBeVisible();
+ await detail.getByRole('button',{name:'Копировать ссылку'}).click();
+ await expect(detail.getByRole('status')).toHaveText('Ссылка скопирована');
+ const url=await page.evaluate(()=>window.copiedUrl);
+ expect(url).toBe(new URL('/site/#recommendation=46537',page.url()).href);
+ const tab=await context.newPage();
+ await tab.goto(url);
+ await expect(tab.locator('.recommendation-page')).toContainText('20.08.2026');
+ await expect(tab.locator('.recommendation-page a[href*="t.me/"]')).toHaveCount(1);
+ await tab.close();
+ await detail.getByRole('link',{name:'10110',exact:true}).click();
+ await page.locator('#versions .message-recommendations>button').click();
+ await page.locator('#versions').getByRole('link',{name:/editable/}).click();
+ await expect(detail).toBeVisible();
+ await expect(page).toHaveURL(/#recommendation=46537$/);
+});
+
+test('manual copy fallback and unavailable recommendation', async ({page}) => {
+ await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+ await page.goto('/site/#recommendation=46537');
+ await page.getByRole('button',{name:'Копировать ссылку'}).click();
+ await expect(page.getByRole('textbox',{name:'Ссылка на рекомендацию'})).toHaveValue(page.url());
+ await page.goto('/site/#recommendation=missing');
+ await expect(page.getByRole('heading',{name:'Рекомендация не найдена'})).toBeVisible();
+ await page.getByRole('link',{name:'Все рекомендации'}).click();
+ await expect(page.locator('#recommendation-journal tbody tr')).toHaveCount(catalog.recommendations.length);
 });

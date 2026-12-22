@@ -107,7 +107,10 @@ test('renamed message keeps its current contour title while archived editions re
   await expect(card.locator('strong')).toHaveText(title);
   await card.locator('.message-main').click();
   await expect(page.locator('#versions > p').first()).toHaveText(title);
-  await expect(page.locator('.version-panel').filter({has:page.getByRole('heading',{name:environment==='prod'?'Продуктивный контур':'Тестовый контур'})}).getByRole('link',{name:'Открыть дерево'})).toHaveCount(2);
+  const panel=page.locator('.version-panel').filter({has:page.getByRole('heading',{name:environment==='prod'?'Продуктивный контур':'Тестовый контур'})});
+  await expect(panel.getByRole('link',{name:'Открыть дерево'})).toHaveCount(1);
+  await panel.locator('.edition-archive>summary').click();
+  await expect(panel.getByRole('link',{name:'Открыть дерево'})).toHaveCount(2);
   await page.getByRole('link',{name:'Все сообщения',exact:true}).click();
  }
 });

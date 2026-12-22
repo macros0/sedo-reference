@@ -61,6 +61,8 @@ test('7810 production shows label date and version history from its DOCX',async(
  await page.goto('/site/#message=7810&env=prod');
  const panel=page.locator('.version-panel').filter({has:page.getByRole('heading',{name:'Продуктивный контур'})});
  const source=panel.locator('.edition-source').filter({hasText:'версия 3.1'});
+ await expect(source.locator('.document-version-history')).toBeHidden();
+ await source.locator('.edition-details>summary').click();
  await expect(source).toContainText('Дата в названии документа на сайте СФР · 08.06.2026');
  await expect(source).toContainText('Дата публикации спецификации · 08.06.2025');
  await expect(source).toContainText('Период действия XML-схемы «С» · 08.06.2026');
@@ -190,6 +192,7 @@ test('catalog search finds each module of the shared schema in its contour',asyn
   const second=additional.find(r=>r.environment===env);
   await expect(panel.locator('.card').filter({has:page.locator('a[href="#'+new URLSearchParams({message:second.number,env,rev:second.revision_id})+'"]')})).toHaveCount(1);
   const edition=panel.locator('.card').filter({has:page.locator('a[href="#'+new URLSearchParams({message:row.number,env,rev:row.revision_id})+'"]')});
+  if(!row.listed_now)await panel.locator('.edition-archive>summary').click();
   await expect(edition.getByRole('link',{name:'Открыть дерево'})).toHaveCount(1);
   for(const source of row.edition_sources){
    const entry=edition.locator('.edition-source').filter({has:page.locator('a').filter({hasText:decodeURIComponent(new URL(source.document_url).pathname.split('/').pop())})});

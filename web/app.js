@@ -155,9 +155,69 @@ function appendRecommendationSources(container,recommendation){
  container.append(list);
 }
 function appendRecommendationDescription(container,recommendation){
- if(recommendation.title)container.append(node("h3","",recommendation.title));
  for(const paragraph of recommendation.description)container.append(node("p","",paragraph));
  if(recommendation.note)container.append(node("p","meta",recommendation.note));
+}
+function recommendationRoute(recommendation){
+ return new URLSearchParams({recommendation:recommendation.id}).toString();
+}
+function recommendationLink(recommendation){
+ return anchor(recommendation.title,recommendationRoute(recommendation),"recommendation-link");
+}
+function recommendationCopy(recommendation){
+ const control=node("div","recommendation-copy");
+ const button=node("button","","Копировать ссылку");
+ button.type="button";
+ const feedback=node("span");
+ feedback.setAttribute("role","status");
+ control.append(button,feedback);
+ button.onclick=async()=>{
+  const url=new URL(location.href);
+  url.search="";
+  url.hash=recommendationRoute(recommendation);
+  try{
+   await navigator.clipboard.writeText(url.href);
+   feedback.textContent="Ссылка скопирована";
+  }catch{
+   const input=node("input");
+   input.readOnly=true;
+   input.value=url.href;
+   input.setAttribute("aria-label","Ссылка на рекомендацию");
+   feedback.replaceChildren(node("span","","Скопируйте ссылку вручную"),input);
+   input.select();
+  }
+ };
+ return control;
+}
+function recommendationInfo(recommendation){
+ const info=node("div","recommendation-info");
+ const date=node("time","meta",recommendationDate(recommendation.date));
+ date.dateTime=recommendation.date;
+ info.append(recommendationStatus(recommendation),date);
+ return info;
+}
+function renderRecommendation(section,id){
+ const recommendation=catalog.recommendations?.find(item=>item.id===id);
+ $("crumbs").append(node("span","","/"),anchor("Журнал рекомендаций","recommendations=1"));
+ if(!recommendation){
+  document.title="Рекомендация не найдена · СЭДО";
+  section.replaceChildren(node("h1","","Рекомендация не найдена"),anchor("Все рекомендации","recommendations=1"));
+  return;
+ }
+ document.title=recommendation.title+" · СЭДО";
+ const article=node("article","recommendation-page");
+ const info=recommendationInfo(recommendation);
+ info.append(recommendationCopy(recommendation));
+ article.append(info,node("h1","",recommendation.title));
+ const messages=node("div","recommendation-messages");
+ messages.append(node("span","","Сообщения"));
+ for(const number of recommendation.numbers)messages.append(anchor(number,route(number)));
+ article.append(messages);
+ appendRecommendationDescription(article,recommendation);
+ article.append(node("h2","","Источники"));
+ appendRecommendationSources(article,recommendation);
+ article.append(node("p","meta","Ссылки на сообщения Telegram доступны участникам закрытой группы."));
+ section.replaceChildren(article);
 }
 function appendRecommendations(container,number){
  const recommendations=(catalog.recommendations||[]).filter(r=>r.numbers.includes(number));
@@ -169,11 +229,13 @@ function appendRecommendations(container,number){
  details.append(node("p","meta","Ссылки на сообщения Telegram доступны участникам закрытой группы."));
  for(const recommendation of recommendations){
   const item=node("article","schema-review-item");
-  const info=node("p","recommendation-info");
-  info.append(recommendationStatus(recommendation),node("span","meta","Дата разъяснения · "+recommendationDate(recommendation.date)));
-  item.append(info);
-  appendRecommendationDescription(item,recommendation);
-  appendRecommendationSources(item,recommendation);
+  const title=node("h3");
+  title.append(recommendationLink(recommendation));
+  const disclosure=node("details","recommendation-text");
+  disclosure.append(node("summary","","Текст и источники"));
+  appendRecommendationDescription(disclosure,recommendation);
+  appendRecommendationSources(disclosure,recommendation);
+  item.append(title,recommendationInfo(recommendation),disclosure,recommendationCopy(recommendation));
   details.append(item);
  }
  button.onclick=()=>{
@@ -211,7 +273,11 @@ function renderRecommendations(section){
    status.append(recommendationStatus(recommendation));
    const date=node("time","",recommendationDate(recommendation.date));date.dateTime=recommendation.date;dateCell.append(date);
    appendRecommendationSources(source,recommendation);
+   const title=node("h3");
+   title.append(recommendationLink(recommendation));
+   description.append(title);
    appendRecommendationDescription(description,recommendation);
+   description.append(recommendationCopy(recommendation));
    row.append(message,status,dateCell,source,description);body.append(row);
   }
  }
@@ -271,21 +337,32 @@ function appendDocumentHistory(container,source){
  }
  container.append(history);
 }
-function appendEditionSources(container,r){
+function appendEditionSources(container,r,controls=null){
  const list=node("div","edition-sources");
+ const grouped=editionSources(r).length>1;
  for(const source of editionSources(r)){
   const item=node("div","edition-source");
-  item.append(node("p","meta","Формат описан в спецификации · версия "+(source.document_version||"не указана")));
-  appendDocumentHistory(item,source);
-  if(source.module)item.append(node("p","meta",source.module));
+  const details=controls?node("details","edition-details"):item;
+  if(controls){
+   const label=grouped?[source.module,"версия "+(source.document_version||"не указана"),date(source.label_date)].filter(Boolean).join(" · "):"Источники и история";
+   details.append(node("summary","",label));
+   item.append(details);
+  }
+  details.append(node("p","meta","Формат описан в спецификации · версия "+(source.document_version||"не указана")));
+  appendDocumentHistory(details,source);
+  if(source.module)details.append(node("p","meta",source.module));
   const url=officialDocumentURL(source);
-  item.append(url?external(documentName(source),url):node("p","meta",documentName(source)));
+  details.append(url?external(documentName(source),url):node("p","meta",documentName(source)));
   if(!source.document_url&&source.manual_source?.label&&source.manual_source.label!==documentName(source))
-   item.append(node("p","meta","Источник загрузки · "+source.manual_source.label));
-  if(source.document_download)item.append(node("br"),documentDownload(source));
-  if(source.listed_now===false)item.append(node("p","meta","Источник сохранён в истории"));
+   details.append(node("p","meta","Источник загрузки · "+source.manual_source.label));
+  if(source.document_download){
+   if(!controls)item.append(node("br"));
+   const downloads=controls&&!grouped?controls:item;
+   downloads.append(documentDownload(source));
+  }
+  if(source.listed_now===false)details.append(node("p","meta","Источник сохранён в истории"));
   const revision=catalog.revisions.find(row=>row.revision_id===source.revision_id)||r;
-  appendSchemaOrigin(item,source);
+  appendSchemaOrigin(details,source);
   appendSchemaReview(item,revision);
   list.append(item);
  }
@@ -374,11 +451,13 @@ function renderMessages(){
 function renderVersions(m,env){
  const section=$("versions");section.replaceChildren(node("h1","","Сообщение "+m.number),node("p","",title(m,env)));
  const replacement=replacementNotice(m,env);if(replacement)section.append(replacement);
- appendRelatedComparisons(section,m,env);
+ const actions=node("div","message-actions");
  const ready=m.revisions.filter(r=>r.ready);
- if(ready.length>=2){const pair=comparisonDefaults(m);section.append(anchor("Сравнить редакции",comparisonRoute(m.number,pair.left,pair.right),"open"))}
- section.append(anchor("Журнал сообщения",updatesRoute(m.number,env),"message-updates"));
- appendRecommendations(section,m.number);
+ if(ready.length>=2){const pair=comparisonDefaults(m);actions.append(anchor("Сравнить редакции",comparisonRoute(m.number,pair.left,pair.right),"open"))}
+ appendRelatedComparisons(actions,m,env);
+ actions.append(anchor("Журнал сообщения",updatesRoute(m.number,env),"message-updates"));
+ section.append(actions);
+ appendRecommendations(actions,m.number);
  const grid=node("div","versions-grid");section.append(grid);
  for(const e of ["prod","test"]){
   const panel=node("div","version-panel");panel.append(node("h2","",envNames[e]+" контур"));grid.append(panel);
@@ -403,18 +482,33 @@ function renderVersions(m,env){
   const documented=new Set(documents.map(sourceKey));
   const rows=m.rows.filter(r=>r.environment===e&&!documented.has(sourceKey(r)));
   if(revisions.length){
+   const archived=revisions.filter(r=>r.listed_now===false&&r.source_type!=="manual");
+   const archive=node("details","edition-archive");
+   archive.append(node("summary","","Архив редакций ("+archived.length+")"));
    for(const r of revisions){
-    const card=node("div","card");card.append(node("strong","",editionSources(r).length>1?"Редакция схемы · источников: "+editionSources(r).length:"Версия документа "+(r.document_version||"не указана")));
-    if(r.ready)card.append(anchor("Открыть дерево",route(m.number,e,r.revision_id),"open"));
+    const card=node("div","card");
+    const heading=node("div","edition-heading");
+    const grouped=editionSources(r).length>1;
+    heading.append(node("strong","",grouped?"Редакция схемы · источников: "+editionSources(r).length:"Версия документа "+(r.document_version||"не указана")));
+    if(!grouped&&r.label_date)heading.append(node("span","meta",date(r.label_date)));
+    if(r.source_type==="manual")heading.append(node("span","badge","Ручная загрузка"));
+    card.append(heading);
+    const controls=node("div","edition-controls");
+    if(r.ready)controls.append(anchor("Открыть дерево",route(m.number,e,r.revision_id),"open"));
     else card.append(node("p","",r.status==="document_only"?"DOCX сохранён. Схема XSD не загружена.":"Дерево тегов ожидает проверки"));
-    const schemaControl=schemaExportControl(r);if(schemaControl)card.append(schemaControl);
-    if(r.validation_download)card.append(anchor('Проверить XML локально',route(m.number,e,r.revision_id)+'&validate=1','open validation-link'));
-    appendEditionSources(card,r);
+    if(r.validation_download)controls.append(anchor('Проверить XML локально',route(m.number,e,r.revision_id)+'&validate=1','open validation-link'));
+    const schemaControl=schemaExportControl(r);if(schemaControl)controls.append(schemaControl);
+    card.append(controls);
+    appendEditionSources(card,r,controls);
     const issues=editionSources(r).flatMap(source=>diagnostics.get(sourceKey(source))||[]);
     for(const source of new Set(issues))card.append(renderSchemaDiagnostic(source));
-    if(!r.listed_now&&r.source_type!=="manual")card.append(node("p","meta","Редакция сохранена в истории"));
-    panel.append(card)
+    if(archived.includes(r)&&archived.length<revisions.length)archive.append(card);
+    else{
+     if(archived.includes(r))heading.append(node("span","badge","Архив"));
+     panel.append(card);
+    }
    }
+   if(archived.length&&archived.length<revisions.length)panel.append(archive);
   }else{
    if(rows.length||!documents.length)panel.append(node("p","",rows.length?"Доступно описание в перечне сообщений. Дерево схемы пока не сопоставлено.":"В собранных источниках этого контура сообщение не найдено."));
   }
@@ -471,10 +565,13 @@ function renderRoute(){
   section.hidden=false;$("crumbs").append(node("span","","/"),node("span","","Журнал замечаний"));
   document.title="Журнал замечаний · СЭДО";window.SedoReviewJournal.mount(section,catalog,p);return;
  }
- if(p.has("recommendations")){
+ if(p.has("recommendations")||p.has("recommendation")){
   let section=recommendations;
   if(!section){section=node("section");section.id="recommendation-journal";$("versions").after(section)}
-  section.hidden=false;$("crumbs").append(node("span","","/"),node("span","","Журнал рекомендаций"));
+  section.hidden=false;
+  window.scrollTo?.(0,0);
+  if(p.has("recommendation")){renderRecommendation(section,p.get("recommendation"));return}
+  $("crumbs").append(node("span","","/"),node("span","","Журнал рекомендаций"));
   document.title="Журнал рекомендаций · СЭДО";renderRecommendations(section);return;
  }
  if(p.has("import")){$("import-help").hidden=false;document.title="Ручная загрузка · СЭДО";return}
@@ -491,7 +588,7 @@ function renderRoute(){
  if(!m){document.title="Сообщение не найдено · СЭДО";$("error").hidden=false;$("error").replaceChildren(node("h1","","Сообщение не найдено"),node("p","","Выберите сообщение из каталога."));return}
  $("crumbs").append(node("span","","/"),anchor(number,route(number,env)));
  if(p.has("compare")){$("comparison").hidden=false;$("crumbs").append(node("span","","/"),node("span","","Сравнение"));document.title="Сравнение СЭДО "+number;renderComparison(m,p);return}
- if(!rev){document.title="Сообщение "+number+" · СЭДО";$("versions").hidden=false;renderVersions(m,env);return}
+ if(!rev){document.title="Сообщение "+number+" · СЭДО";$("versions").hidden=false;renderVersions(m,env);window.scrollTo?.(0,0);return}
  const r=catalog.revisions.find(r=>r.number===number&&r.revision_id===rev&&r.environment===env);
  if(!r||!r.ready){document.title="Редакция недоступна · СЭДО";$("error").hidden=false;$("error").replaceChildren(node("h1","","Редакция недоступна"),anchor("Посмотреть доступные редакции",route(number,env)));return}
  $("viewer").hidden=false;$("crumbs").append(node("span","","/"),node("span","",label(r)));
