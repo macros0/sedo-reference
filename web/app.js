@@ -139,6 +139,52 @@ function appendSchemaReview(container,r){
   button.textContent=details.hidden?"Показать замечания ("+found+")":"Скрыть замечания ("+found+")";
  };
 }
+function appendRecommendationSource(container,recommendation){
+ container.append(external(recommendation.source_label,recommendation.source_url));
+ if(recommendation.source_note)container.append(node("p","meta",recommendation.source_note));
+}
+function appendRecommendationDescription(container,recommendation){
+ container.append(node("h3","",recommendation.title));
+ for(const paragraph of recommendation.description)container.append(node("p","",paragraph));
+}
+function appendRecommendations(container,number){
+ const recommendations=(catalog.recommendations||[]).filter(r=>r.number===number);
+ if(!recommendations.length)return;
+ const section=node("section","schema-review message-recommendations");
+ const button=node("button","open","Показать рекомендации ("+recommendations.length+")");
+ button.type="button";button.setAttribute("aria-expanded","false");
+ const details=node("div","schema-review-details");details.hidden=true;
+ for(const recommendation of recommendations){
+  const item=node("article","schema-review-item");
+  appendRecommendationDescription(item,recommendation);
+  appendRecommendationSource(item,recommendation);
+  details.append(item);
+ }
+ button.onclick=()=>{
+  details.hidden=!details.hidden;
+  button.setAttribute("aria-expanded",String(!details.hidden));
+  button.textContent=(details.hidden?"Показать рекомендации (":"Скрыть рекомендации (")+recommendations.length+")";
+ };
+ section.append(button,details);container.append(section);
+}
+function renderRecommendations(section){
+ section.replaceChildren(node("h1","","Журнал рекомендаций"));
+ const recommendations=catalog.recommendations||[];
+ if(!recommendations.length){section.append(node("p","","Рекомендаций пока нет."));return}
+ const results=node("div","recommendation-results");
+ const table=node("table"),head=node("thead"),header=node("tr"),body=node("tbody");
+ for(const label of ["Сообщение","Источник","Описание рекомендации"]){
+  const cell=node("th","",label);cell.scope="col";header.append(cell);
+ }
+ head.append(header);table.append(head,body);results.append(table);section.append(results);
+ for(const recommendation of recommendations){
+  const row=node("tr"),message=node("td"),source=node("td"),description=node("td");
+  message.append(anchor(recommendation.number,route(recommendation.number)));
+  appendRecommendationSource(source,recommendation);
+  appendRecommendationDescription(description,recommendation);
+  row.append(message,source,description);body.append(row);
+ }
+}
 function schemaExportControl(r){
  if(r.schema_download){const a=node("a","source schema-download","Скачать XSD (ZIP)");a.href=r.schema_download+(r.schema_bundle_sha256?"?v="+r.schema_bundle_sha256.slice(0,16):"");a.download=r.schema_filename;a.title="XSD сообщения и зависимости для локальной валидации XML";if(r.validation_error){const box=node("span");box.append(a,node("span","meta validation-unavailable",r.validation_error));return box}return a}
  return r.schema_export_error?node("span","meta schema-export-unavailable",r.schema_export_error):null;
@@ -300,6 +346,7 @@ function renderVersions(m,env){
  const ready=m.revisions.filter(r=>r.ready);
  if(ready.length>=2){const pair=comparisonDefaults(m);section.append(anchor("Сравнить редакции",comparisonRoute(m.number,pair.left,pair.right),"open"))}
  section.append(anchor("Журнал сообщения",updatesRoute(m.number,env),"message-updates"));
+ appendRecommendations(section,m.number);
  const grid=node("div","versions-grid");section.append(grid);
  for(const e of ["prod","test"]){
   const panel=node("div","version-panel");panel.append(node("h2","",envNames[e]+" контур"));grid.append(panel);
@@ -382,6 +429,7 @@ let loadedRevision=null;
 function renderRoute(){
  window.SedoValidator?.dispose();
  const journal=document.getElementById("review-journal");if(journal)journal.hidden=true;
+ const recommendations=document.getElementById("recommendation-journal");if(recommendations)recommendations.hidden=true;
  const p=new URLSearchParams(location.hash.slice(1)),number=p.get("message"),env=p.get("env"),rev=p.get("rev"),field=p.get("field");
  for(const id of ["catalog","versions","viewer","comparison","updates","import-help","error"])$(id).hidden=true;
  $("crumbs").replaceChildren(anchor("Все сообщения",""));
@@ -390,6 +438,12 @@ function renderRoute(){
   if(!section){section=node("section");section.id="review-journal";$("versions").after(section)}
   section.hidden=false;$("crumbs").append(node("span","","/"),node("span","","Журнал замечаний"));
   document.title="Журнал замечаний · СЭДО";window.SedoReviewJournal.mount(section,catalog,p);return;
+ }
+ if(p.has("recommendations")){
+  let section=recommendations;
+  if(!section){section=node("section");section.id="recommendation-journal";$("versions").after(section)}
+  section.hidden=false;$("crumbs").append(node("span","","/"),node("span","","Журнал рекомендаций"));
+  document.title="Журнал рекомендаций · СЭДО";renderRecommendations(section);return;
  }
  if(p.has("import")){$("import-help").hidden=false;document.title="Ручная загрузка · СЭДО";return}
  if(p.has("updates")){$("updates").hidden=false;$("crumbs").append(node("span","","/"),node("span","","Журнал обновлений"));document.title="Журнал обновлений · СЭДО";renderUpdates(p);return}
@@ -425,6 +479,7 @@ function renderRoute(){
  sourceBox.replaceChildren();sourceBox.hidden=false;
   if(grouped){sourceBox.append(node("h2","","Источники этой схемы"));appendEditionSources(sourceBox,r)}
   else{appendDocumentHistory(sourceBox,r);appendSchemaOrigin(sourceBox,r);appendSchemaReview(sourceBox,r)}
+  appendRecommendations(sourceBox,number);
  document.getElementById("compare-from-viewer")?.remove();
  const pair=comparisonDefaults(m),other=m.revisions.find(x=>x.ready&&x.revision_id!==(r.display_revision_id||rev));
  if(other){const link=anchor("Сравнить с другой редакцией",comparisonRoute(number,rev,pair.right===(r.display_revision_id||rev)?other.revision_id:pair.right),"source");link.id="compare-from-viewer";$("doc-source").after(link)}

@@ -218,6 +218,8 @@ restoreField();
     if catalog.get("checked_at"):
         catalog["checked_at_utc"] = observation_clock(catalog["checked_at"])["observed_at_utc"]
     share_document_histories(catalog)
+    recommendations=HERE/"data/recommendations.json"
+    catalog["recommendations"]=json.loads(recommendations.read_bytes()) if recommendations.exists() else []
     (site/"catalog-data.js").write_text("window.SEDO_CATALOG="+packed(catalog)+";",encoding="utf8",newline="\n")
     assets=SITE_ASSETS
     for file in assets:

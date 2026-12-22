@@ -45,6 +45,15 @@
 .schema-review-item dl {margin:0; font-size:14px}
 .schema-review-item dt {margin-top:6px; font-weight:600}
 .schema-review-item dd {margin:0; white-space:pre-wrap}
+.message-recommendations .schema-review-item p {font-size:14px}
+.recommendation-results {overflow-x:auto; margin-top:18px}
+.recommendation-results table {border-collapse:collapse; width:100%; min-width:540px; font-size:14px; background:white}
+.recommendation-results th {background:#165a56; color:white; text-align:left}
+.recommendation-results th,.recommendation-results td {padding:12px; border:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere}
+.recommendation-results td:nth-child(2) {width:23%}
+.recommendation-results h3 {margin:0 0 6px; font-size:15px}
+.recommendation-results .source {margin-top:0}
+.header-tools {flex-wrap:wrap}
 .version-panel .source {overflow-wrap:anywhere; max-width:100%}
 .document-change-history,.schema-review-notes{margin:8px 0}
 :is(.document-change-history,.schema-review-notes)>summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--green)}
