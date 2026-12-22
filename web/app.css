@@ -46,11 +46,27 @@
 .schema-review-item dt {margin-top:6px; font-weight:600}
 .schema-review-item dd {margin:0; white-space:pre-wrap}
 .message-recommendations .schema-review-item p {font-size:14px}
+.recommendation-info {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 8px}
+.recommendation-info .meta {margin:0}
+.recommendation-status {display:inline-block;white-space:normal;line-height:1.35}
+.recommendation-status.planned {background:#fff1d5;color:#795408}
+.recommendation-status.production {background:#e2f1e7;color:#235d42}
+.recommendation-status.obsolete {background:#e5e9e9;color:#475a58}
+.recommendation-filter {max-width:290px;margin-top:18px}
 .recommendation-results {overflow-x:auto; margin-top:18px}
-.recommendation-results table {border-collapse:collapse; width:100%; min-width:540px; font-size:14px; background:white}
+.recommendation-results table {border-collapse:collapse; width:100%; min-width:870px; font-size:14px; background:white}
 .recommendation-results th {background:#165a56; color:white; text-align:left}
 .recommendation-results th,.recommendation-results td {padding:12px; border:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere}
-.recommendation-results td:nth-child(2) {width:23%}
+.recommendation-results th:nth-child(1) {width:9%}
+.recommendation-results th:nth-child(2) {width:13%}
+.recommendation-results th:nth-child(3) {width:10%}
+.recommendation-results th:nth-child(4) {width:23%}
+.recommendation-results time {white-space:nowrap}
+.recommendation-message-link {display:block;width:fit-content;margin-bottom:4px}
+.recommendation-source-list {list-style:none;padding:0;margin:8px 0 0}
+.recommendation-source-list li+li {margin-top:5px}
+.recommendation-source-list .source {margin-top:0;white-space:normal;overflow-wrap:anywhere}
+.recommendation-results .recommendation-source-list {margin:0}
 .recommendation-results h3 {margin:0 0 6px; font-size:15px}
 .recommendation-results .source {margin-top:0}
 .header-tools {flex-wrap:wrap}
