@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-22T14:11:18.965497+00:00",
+  "generated_at": "2026-12-22T17:16:03.123135+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
     "state": "success",
@@ -57,14 +57,13 @@
       "candidate_sha": "e4f442053807bf4880f7b8a8b86f222be2bd4aee"
     },
     "independent_publication": {
-      "state": "success",
-      "run_id": 47519186778,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/47519186778",
+      "state": "processing",
+      "run_id": 51120383916,
+      "url": "https://github.com/macros0/sedo-reference/actions/runs/51120383916",
       "run_attempt": 1,
-      "started_at": "2026-12-05T12:21:11Z",
-      "finished_at": "2026-12-05T13:37:50Z",
-      "started_at_utc": "2026-12-05T12:21:11.000000Z",
-      "finished_at_utc": "2026-12-05T13:37:50.000000Z"
+      "started_at": "2026-12-22T17:15:37Z",
+      "finished_at": null,
+      "started_at_utc": "2026-12-22T17:15:37.000000Z"
     },
     "last_successful_publication": {
       "state": "success",
@@ -77,6 +76,6 @@
       "finished_at_utc": "2026-12-22T14:10:41.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-22T14:11:18.965497Z",
+  "generated_at_utc": "2026-12-22T17:16:03.123135Z",
   "errors": []
 }
