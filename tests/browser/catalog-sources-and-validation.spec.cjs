@@ -7,6 +7,32 @@ const {catalog,pythonFixture}=require('./catalog-fixtures.cjs');
 const {namespaceCandidates}=require('../fixtures/namespace-candidates.cjs');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
+test('10010 groups the archived DOCX once and keeps each XSD and its actions distinct',async({page})=>{
+ // Keep the archive count stable as later releases enter the catalog.
+ const rows=catalog.revisions.filter(r=>r.number==='10010'&&r.environment==='test');
+ const revisions=['XSD_13_08_2026.zip','VNIM_XSD_23_11_2026.zip'].map(name=>
+  rows.find(r=>r.document_version==='3.0.4'&&r.archive_url?.endsWith('/'+name)));
+ const current=rows.find(r=>r.document_version==='3.1.0');
+ const fixture={...catalog,revisions:[...revisions,{...current,listed_now:true}]};
+ await page.route('**/catalog-data.js*',route=>route.fulfill({contentType:'application/javascript',body:'window.SEDO_CATALOG='+JSON.stringify(fixture)+';'}));
+ await page.goto('/site/#message=10010&env=test');
+ const archive=page.locator('.version-panel').filter({hasText:'Тестовый контур'}).locator('.edition-archive');
+ await expect(archive.locator('> summary')).toContainText('документов: 1 · схем XSD: 2');
+ await archive.locator('> summary').click();
+ const card=archive.locator('.card').filter({hasText:'Версия документа 3.0.4'});
+ await expect(card).toHaveCount(1);
+ await expect(card.getByRole('link',{name:'Скачать DOCX'})).toHaveAttribute('href',revisions[0].document_download);
+ for(const r of revisions){
+  const filename=new URL(r.archive_url).pathname.split('/').pop();
+  const schema=card.locator('.edition-variant').filter({has:page.getByText(filename,{exact:true})});
+  await expect(schema.getByText(filename,{exact:true})).toBeVisible();
+  const hash='#'+new URLSearchParams({message:r.number,env:r.environment,rev:r.revision_id});
+  await expect(schema.getByRole('link',{name:'Открыть дерево'})).toHaveAttribute('href',hash);
+  await expect(schema.getByRole('link',{name:'Проверить XML локально'})).toHaveAttribute('href',hash+'&validate=1');
+  await expect(schema.locator('.schema-download')).toHaveAttribute('href',r.schema_download+'?v='+r.schema_bundle_sha256.slice(0,16));
+ }
+});
+
 test('a ready module schema keeps the diagnostic for its unresolved declaration',async({page})=>{
  const built=pythonFixture([
   'import contextlib,io,json,shutil',

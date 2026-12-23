@@ -21,6 +21,17 @@ const text=node=>[node.textContent,...(node.children||[]).map(text)].join(' ');
 const descendants=node=>[node,...(node.children||[]).flatMap(descendants)];
 function render(number){vm.runInContext('renderVersions(messages.get('+JSON.stringify(number)+'),"prod")',context);return nodes.get('versions')}
 {
+ const source={document_sha256:'doc',document_url:'https://example.test/a.docx'};
+ const row={ready:true,revision_id:'first',document_version:'3',label_date:'13.08.2026',edition_sources:[source]};
+ const sizes=other=>Array.from(context.archiveCards([row,{...row,revision_id:'second',...other}]),group=>group.length);
+ assert.deepEqual(sizes({}),[2]);
+ for(const change of [{ready:false},{document_version:'4'},{label_date:null},
+  {edition_sources:[source,source]},{edition_sources:[{...source,document_sha256:'other'}]},
+  {edition_sources:[{...source,document_url:'https://example.test/b.docx'}]}]){
+  assert.deepEqual(sizes(change),[1,1]);
+ }
+}
+{
  const published='https://lk-test.fss.ru/specs_sedo/tom-v3.4.0';
  const row={document_url:published,document_official_url:published+'.docx'};
  const link=vm.runInContext('revisionOrigin('+JSON.stringify(row)+')',context);
