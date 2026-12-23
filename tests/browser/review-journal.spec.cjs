@@ -243,8 +243,11 @@ test('unusual percent-encoded filenames keep the journal, XLSX and archive card 
  const sheet=workbook.getWorksheet('Замечания');expect(sheet.rowCount).toBe(rows.length+1);
  expect(sheet.getCell('A2').value).toBe('6');
  await page.goto('/site/#message=999&env=prod');
- await expect(page.getByRole('link',{name:'Архив 100%.zip',exact:true})).toHaveAttribute('href',archive);
- await expect(page.getByRole('link',{name:'%CF%F0_100%.docx',exact:true})).toHaveAttribute('href',doc);
+ const sources=page.locator('#versions .edition-details');
+ await expect(sources).not.toHaveAttribute('open','');
+ await sources.locator(':scope > summary').click();
+ await expect(sources.getByRole('link',{name:'Архив 100%.zip',exact:true})).toHaveAttribute('href',archive);
+ await expect(sources.getByRole('link',{name:'%CF%F0_100%.docx',exact:true})).toHaveAttribute('href',doc);
 });
 
 test('XSD filters and Excel preserve different bytes at one official URL',async({page})=>{
