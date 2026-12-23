@@ -1,32 +1,26 @@
 {
   "format": 1,
-  "generated_at": "2026-12-23T02:47:19.119102+00:00",
+  "generated_at": "2026-12-23T07:01:29.617958+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
-    "state": "success",
-    "started_at": "2026-12-22T04:01:21.839954+00:00",
-    "finished_at": "2026-12-22T04:03:00.189145+00:00",
+    "state": "failure",
+    "started_at": "2026-12-23T04:01:13.770512+00:00",
+    "finished_at": "2026-12-23T04:02:41.077921+00:00",
     "contours": {
       "prod": {
         "content_id": "9b194ccd99775c37a0f925ce0436a44101040de33820daac069b945e54f38e68",
         "source_count": 9,
-        "observed_at": "2026-12-22T04:02:09.228733+00:00",
+        "observed_at": "2026-12-23T04:02:00.956065+00:00",
         "changed": false,
-        "observed_at_utc": "2026-12-22T04:02:09.228733Z"
-      },
-      "test": {
-        "content_id": "ac0456e88bfc66e4fb9cfe973a9b663de8c4dba2de67e6ade7f981f7385a7f6f",
-        "source_count": 9,
-        "observed_at": "2026-12-22T04:03:00.122726+00:00",
-        "changed": false,
-        "observed_at_utc": "2026-12-22T04:03:00.122726Z"
+        "observed_at_utc": "2026-12-23T04:02:00.956065Z"
       }
     },
-    "run_id": "46",
+    "run_id": "47",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
     "last_success_at": "2026-12-22T04:03:00.189145+00:00",
-    "started_at_utc": "2026-12-22T04:01:21.839954Z",
-    "finished_at_utc": "2026-12-22T04:03:00.189145Z",
+    "error": "ValueError: No complete test WSDL closure: TimeoutError, RuntimeError, RuntimeError",
+    "started_at_utc": "2026-12-23T04:01:13.770512Z",
+    "finished_at_utc": "2026-12-23T04:02:41.077921Z",
     "last_success_at_utc": "2026-12-22T04:03:00.189145Z"
   },
   "github": {
@@ -57,14 +51,13 @@
       "candidate_sha": "e4f442053807bf4880f7b8a8b86f222be2bd4aee"
     },
     "independent_publication": {
-      "state": "success",
-      "run_id": 51215771876,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/51215771876",
+      "state": "processing",
+      "run_id": 51271543546,
+      "url": "https://github.com/macros0/sedo-reference/actions/runs/51271543546",
       "run_attempt": 1,
-      "started_at": "2026-12-23T01:11:03Z",
-      "finished_at": "2026-12-23T02:46:05Z",
-      "started_at_utc": "2026-12-23T01:11:03.000000Z",
-      "finished_at_utc": "2026-12-23T02:46:05.000000Z"
+      "started_at": "2026-12-23T07:01:05Z",
+      "finished_at": null,
+      "started_at_utc": "2026-12-23T07:01:05.000000Z"
     },
     "last_successful_publication": {
       "state": "success",
@@ -77,6 +70,6 @@
       "finished_at_utc": "2026-12-23T02:46:05.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-23T02:47:19.119102Z",
+  "generated_at_utc": "2026-12-23T07:01:29.617958Z",
   "errors": []
 }
