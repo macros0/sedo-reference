@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-23T08:07:25.522380+00:00",
+  "generated_at": "2026-12-23T08:08:18.940315+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
     "state": "failure",
@@ -71,6 +71,6 @@
       "finished_at_utc": "2026-12-23T08:06:30.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-23T08:07:25.522380Z",
+  "generated_at_utc": "2026-12-23T08:08:18.940315Z",
   "errors": []
 }
