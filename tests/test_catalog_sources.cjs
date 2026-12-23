@@ -22,13 +22,21 @@ const descendants=node=>[node,...(node.children||[]).flatMap(descendants)];
 function render(number){vm.runInContext('renderVersions(messages.get('+JSON.stringify(number)+'),"prod")',context);return nodes.get('versions')}
 {
  const source={document_sha256:'doc',document_url:'https://example.test/a.docx'};
- const row={ready:true,revision_id:'first',document_version:'3',label_date:'13.08.2026',edition_sources:[source]};
- const sizes=other=>Array.from(context.archiveCards([row,{...row,revision_id:'second',...other}]),group=>group.length);
- assert.deepEqual(sizes({}),[2]);
+ const row={ready:true,listed_now:false,number:'10010',environment:'test',revision_id:'first',document_version:'3',label_date:'13.08.2026',edition_sources:[source]};
+ const newer={...row,revision_id:'second'};
+ const instants=new Map([['first',1n],['second',2n]]);
+ const ids=(rows,times=instants)=>Array.from(context.latestDocumentEditions(rows,times),r=>r.revision_id);
+ assert.deepEqual(ids([row,newer]),['second']);
+ assert.deepEqual(ids([newer,row]),['second']);
+ assert.deepEqual(ids([row,{...newer,listed_now:true}]),['second']);
+ assert.deepEqual(ids([{...row,listed_now:true},newer]),['first','second']);
+ assert.deepEqual(ids([row,newer],new Map([['first',1n]])),['first','second']);
+ assert.deepEqual(ids([row,newer],new Map([['first',1n],['second',1n]])),['first','second']);
  for(const change of [{ready:false},{document_version:'4'},{label_date:null},
+  {environment:'prod'},{number:'10011'},{source_type:'manual'},
   {edition_sources:[source,source]},{edition_sources:[{...source,document_sha256:'other'}]},
   {edition_sources:[{...source,document_url:'https://example.test/b.docx'}]}]){
-  assert.deepEqual(sizes(change),[1,1]);
+  assert.deepEqual(ids([row,{...newer,...change}]),['first','second']);
  }
 }
 {

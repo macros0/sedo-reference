@@ -9,6 +9,8 @@ if(catalog.checked_at){
  if(checkedAt)document.querySelector('header small').textContent='Каталог проверен '+observationDate(checkedAt);
 }
 const messages=new Map(),documentSourceRows=new Set(catalog.document_sources||[]);
+const schemaObservationInstants=new Map((catalog.schema_updates||catalog.updates||[]).map(event=>
+ [event.revision_id,journalObservation(event).instant]));
 for(const r of [...catalog.revisions,...catalog.registry,...documentSourceRows]){
  if(r.revision_id&&r.display_revision_id&&r.display_revision_id!==r.revision_id)continue;
  if(!messages.has(r.number))messages.set(r.number,{number:r.number,titles:new Set(),modules:new Set(),rows:[],revisions:[],documents:[]});
@@ -357,7 +359,7 @@ function appendDocumentHistory(container,source){
  }
  container.append(history);
 }
-function appendEditionSources(container,r,controls=null,sharedDocument=false){
+function appendEditionSources(container,r,controls=null){
  const list=node("div","edition-sources");
  const grouped=editionSources(r).length>1;
  for(const source of editionSources(r)){
@@ -375,7 +377,7 @@ function appendEditionSources(container,r,controls=null,sharedDocument=false){
   details.append(url?external(documentName(source),url):node("p","meta",documentName(source)));
   if(!source.document_url&&source.manual_source?.label&&source.manual_source.label!==documentName(source))
    details.append(node("p","meta","Источник загрузки · "+source.manual_source.label));
-  if(source.document_download&&!sharedDocument){
+  if(source.document_download){
    if(!controls)item.append(node("br"));
    const downloads=controls&&!grouped?controls:item;
    downloads.append(documentDownload(source));
@@ -462,33 +464,26 @@ function renderMessages(){
   if(modules.length)a.append(node("span","meta",modules.join(" · ")));
   const badges=node("div","badges");
   for(const e of ["prod","test"])if(catalogRows(m,e).length)badges.append(node("span","badge "+e,envNames[e]));
-  const readyCount=m.revisions.filter(r=>r.ready&&(!env||r.environment===env)).length;
+  const readyCount=latestDocumentEditions(m.revisions.filter(r=>r.ready&&(!env||r.environment===env))).length;
   a.append(badges,node("span","meta",readyCount?"Редакций с деревом · "+readyCount:"Документация"));
   card.append(a);const replacement=replacementNotice(m,env,true);if(replacement)card.append(replacement);$("messages").append(card)
  }
  if(!matches.length)$("messages").append(node("p","empty",onlyCurrent&&candidates.length?"Совпадений нет. Снимите флажок «Только актуальные», чтобы показать прежние типы сообщений.":"Совпадений нет. Попробуйте часть номера или названия."));
 }
-function archiveCards(revisions){
- const cards=new Map();
- for(const r of revisions){
-  // Only share a document heading. Each schema still owns its routes, files and review.
-  const [source]=editionSources(r);
-  const key=r.ready&&editionSources(r).length===1&&source.document_sha256
-   ?JSON.stringify([source.document_sha256,source.document_url,r.document_version,r.label_date])
-   :r.revision_id;
-  if(!cards.has(key))cards.set(key,[]);
-  cards.get(key).push(r);
- }
- return [...cards.values()];
+function documentEditionKey(r){
+ const sources=editionSources(r),source=sources[0];
+ if(!r.ready||r.source_type==="manual"||sources.length!==1||!source.document_sha256||!r.document_version)return null;
+ return JSON.stringify([r.number,r.environment,source.document_sha256,source.document_url,r.document_version,r.label_date]);
 }
-function appendSchemaActions(container,r,sharedDocument){
- const controls=node("div","edition-controls");
- if(r.ready)controls.append(anchor("Открыть дерево",route(r.number,r.environment,r.revision_id),"open"));
- else container.append(node("p","",r.status==="document_only"?"DOCX сохранён. Схема XSD не загружена.":"Дерево тегов ожидает проверки"));
- if(r.validation_download)controls.append(anchor('Проверить XML локально',route(r.number,r.environment,r.revision_id)+'&validate=1','open validation-link'));
- const schemaControl=schemaExportControl(r);if(schemaControl)controls.append(schemaControl);
- container.append(controls);
- appendEditionSources(container,r,controls,sharedDocument);
+function latestDocumentEditions(revisions,instants=schemaObservationInstants){
+ // Keep historical schema IDs in the catalog and journal. Hide only a
+ // superseded archive card when a later observation of the same DOCX is known.
+ const entries=revisions.map(r=>({r,key:documentEditionKey(r),instant:instants.get(r.revision_id)}));
+ const latest=new Map();
+ for(const {key,instant} of entries){
+  if(key!==null&&instant!=null&&(!latest.has(key)||instant>latest.get(key)))latest.set(key,instant);
+ }
+ return entries.filter(({r,key,instant})=>r.listed_now!==false||key===null||instant==null||instant===latest.get(key)).map(({r})=>r);
 }
 function renderVersions(m,env){
  const section=$("versions");section.replaceChildren(node("h1","","Сообщение "+m.number),node("p","",title(m,env)));
@@ -503,9 +498,10 @@ function renderVersions(m,env){
  const grid=node("div","versions-grid");section.append(grid);
  for(const e of ["prod","test"]){
   const panel=node("div","version-panel");panel.append(node("h2","",envNames[e]+" контур"));grid.append(panel);
-  const revisions=m.revisions.filter(r=>r.environment===e).sort(newestEditionFirst);
+  const allRevisions=m.revisions.filter(r=>r.environment===e);
+  const revisions=latestDocumentEditions(allRevisions).sort(newestEditionFirst);
   const sourceKey=row=>JSON.stringify([row.document_sha256,row.document_url||row.source,row.listed_now!==false]);
-  const represented=new Set(revisions.flatMap(r=>editionSources(r).map(sourceKey)));
+  const represented=new Set(allRevisions.flatMap(r=>editionSources(r).map(sourceKey)));
   const documents=m.documents.filter(r=>r.environment===e);
   const diagnostics=new Map();
   for(const source of documents){
@@ -525,14 +521,9 @@ function renderVersions(m,env){
   const rows=m.rows.filter(r=>r.environment===e&&!documented.has(sourceKey(r)));
   if(revisions.length){
    const archived=revisions.filter(r=>r.listed_now===false&&r.source_type!=="manual");
-   const history=archiveCards(archived);
    const archive=node("details","edition-archive");
-   const counts=history.length<archived.length&&archived.every(r=>r.ready&&editionSources(r).length===1)
-    ?" · документов: "+history.length+" · схем XSD: "+archived.length:" ("+archived.length+")";
-   archive.append(node("summary","","Архив редакций"+counts));
-   const current=revisions.filter(r=>!archived.includes(r));
-   for(const variants of [...current.map(r=>[r]),...history]){
-    const [r]=variants;
+   archive.append(node("summary","","Архив редакций ("+archived.length+")"));
+   for(const r of revisions){
     const card=node("div","card");
     const heading=node("div","edition-heading");
     const grouped=editionSources(r).length>1;
@@ -540,19 +531,13 @@ function renderVersions(m,env){
     if(!grouped&&r.label_date)heading.append(node("span","meta",date(r.label_date)));
     if(r.source_type==="manual")heading.append(node("span","badge","Ручная загрузка"));
     card.append(heading);
-    if(variants.length===1)appendSchemaActions(card,r,false);
-    else{
-     const download=variants.map(row=>editionSources(row)[0]).find(s=>s.document_download);
-     if(download)heading.append(documentDownload(download));
-     const names=variants.map(row=>window.SedoReviewJournal.sourceFilename(row.archive_url,row.schema_path));
-     variants.forEach((row,index)=>{
-      const variant=node("div","edition-variant");
-      const name=names[index],unique=name&&names.filter(n=>n===name).length===1;
-      variant.append(node("strong","",unique?name:(name||"Схема XSD")+" · "+row.revision_id.slice(0,8)));
-      appendSchemaActions(variant,row,true);
-      card.append(variant);
-     });
-    }
+    const controls=node("div","edition-controls");
+    if(r.ready)controls.append(anchor("Открыть дерево",route(m.number,e,r.revision_id),"open"));
+    else card.append(node("p","",r.status==="document_only"?"DOCX сохранён. Схема XSD не загружена.":"Дерево тегов ожидает проверки"));
+    if(r.validation_download)controls.append(anchor('Проверить XML локально',route(m.number,e,r.revision_id)+'&validate=1','open validation-link'));
+    const schemaControl=schemaExportControl(r);if(schemaControl)controls.append(schemaControl);
+    card.append(controls);
+    appendEditionSources(card,r,controls);
     const issues=editionSources(r).flatMap(source=>diagnostics.get(sourceKey(source))||[]);
     for(const source of new Set(issues))card.append(renderSchemaDiagnostic(source));
     if(archived.includes(r)&&archived.length<revisions.length)archive.append(card);

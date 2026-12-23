@@ -114,9 +114,6 @@
 .version-panel .card {padding:18px 20px;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:transparent}
 .version-panel>.card:last-child {border-bottom:0}
 .edition-heading .meta {margin:0;font-size:13px}
-.edition-heading .source {margin:0;font-size:14px}
-.edition-variant {margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
-.edition-variant .edition-controls {margin:10px 0}
 .edition-controls {margin:14px 0;font-size:14px;gap:10px}
 .edition-controls:empty {display:none}
 .edition-controls .open,.edition-controls .source {margin:0}

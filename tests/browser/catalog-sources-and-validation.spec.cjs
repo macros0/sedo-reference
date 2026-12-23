@@ -7,30 +7,40 @@ const {catalog,pythonFixture}=require('./catalog-fixtures.cjs');
 const {namespaceCandidates}=require('../fixtures/namespace-candidates.cjs');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-test('10010 groups the archived DOCX once and keeps each XSD and its actions distinct',async({page})=>{
+test('10010 shows the latest archived XSD for the same DOCX and preserves the earlier revision in the journal',async({page})=>{
  // Keep the archive count stable as later releases enter the catalog.
  const rows=catalog.revisions.filter(r=>r.number==='10010'&&r.environment==='test');
- const revisions=['XSD_13_08_2026.zip','VNIM_XSD_23_11_2026.zip'].map(name=>
+ const [older,latest]=['XSD_13_08_2026.zip','VNIM_XSD_23_11_2026.zip'].map(name=>
   rows.find(r=>r.document_version==='3.0.4'&&r.archive_url?.endsWith('/'+name)));
  const current=rows.find(r=>r.document_version==='3.1.0');
- const fixture={...catalog,revisions:[...revisions,{...current,listed_now:true}]};
+ const other=catalog.revisions.filter(r=>r.number!=='10010'||r.environment!=='test');
+ const fixture={...catalog,revisions:[...other,latest,older,{...current,listed_now:true}]};
  await page.route('**/catalog-data.js*',route=>route.fulfill({contentType:'application/javascript',body:'window.SEDO_CATALOG='+JSON.stringify(fixture)+';'}));
  await page.goto('/site/#message=10010&env=test');
  const archive=page.locator('.version-panel').filter({hasText:'Тестовый контур'}).locator('.edition-archive');
- await expect(archive.locator('> summary')).toContainText('документов: 1 · схем XSD: 2');
+ await expect(archive.locator('> summary')).toHaveText('Архив редакций (1)');
  await archive.locator('> summary').click();
  const card=archive.locator('.card').filter({hasText:'Версия документа 3.0.4'});
  await expect(card).toHaveCount(1);
- await expect(card.getByRole('link',{name:'Скачать DOCX'})).toHaveAttribute('href',revisions[0].document_download);
- for(const r of revisions){
-  const filename=new URL(r.archive_url).pathname.split('/').pop();
-  const schema=card.locator('.edition-variant').filter({has:page.getByText(filename,{exact:true})});
-  await expect(schema.getByText(filename,{exact:true})).toBeVisible();
-  const hash='#'+new URLSearchParams({message:r.number,env:r.environment,rev:r.revision_id});
-  await expect(schema.getByRole('link',{name:'Открыть дерево'})).toHaveAttribute('href',hash);
-  await expect(schema.getByRole('link',{name:'Проверить XML локально'})).toHaveAttribute('href',hash+'&validate=1');
-  await expect(schema.locator('.schema-download')).toHaveAttribute('href',r.schema_download+'?v='+r.schema_bundle_sha256.slice(0,16));
- }
+ await expect(card.getByRole('link',{name:'Скачать DOCX'})).toHaveAttribute('href',latest.document_download);
+ const hash=r=>'#'+new URLSearchParams({message:r.number,env:r.environment,rev:r.revision_id});
+ await expect(card.getByRole('link',{name:'Открыть дерево'})).toHaveAttribute('href',hash(latest));
+ await expect(card.getByRole('link',{name:'Проверить XML локально'})).toHaveAttribute('href',hash(latest)+'&validate=1');
+ await expect(card.locator('.schema-download')).toHaveAttribute('href',latest.schema_download+'?v='+latest.schema_bundle_sha256.slice(0,16));
+ await card.locator('.edition-details>summary').click();
+ await expect(card.getByRole('link',{name:'Архив VNIM_XSD_23_11_2026.zip'})).toBeVisible();
+ await page.getByRole('link',{name:'Журнал сообщения'}).click();
+ await expect(page.locator('.update-card[data-revision="'+older.revision_id+'"] a[href="'+hash(older)+'"]').first()).toBeVisible();
+ await page.goto('/site/'+hash(older));
+ await expect(page.locator('#frame')).toHaveAttribute('src',new RegExp(older.revision_id));
+});
+
+test('8510 shows the current schema only when its document version is unchanged',async({page})=>{
+ await page.goto('/site/#message=8510&env=test');
+ const panel=page.locator('.version-panel').filter({hasText:'Тестовый контур'});
+ const current=catalog.revisions.find(r=>r.number==='8510'&&r.environment==='test'&&r.listed_now&&r.ready);
+ await expect(panel.locator('.edition-archive')).toHaveCount(0);
+ await expect(panel.getByRole('link',{name:'Открыть дерево'})).toHaveAttribute('href',new RegExp(current.revision_id));
 });
 
 test('a ready module schema keeps the diagnostic for its unresolved declaration',async({page})=>{
