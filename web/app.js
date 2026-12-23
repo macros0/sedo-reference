@@ -158,15 +158,18 @@ function appendRecommendationDescription(container,recommendation){
  for(const paragraph of recommendation.description)container.append(node("p","",paragraph));
  if(recommendation.note)container.append(node("p","meta",recommendation.note));
 }
-function recommendationRoute(recommendation){
- return new URLSearchParams({recommendation:recommendation.id}).toString();
+function recommendationsRoute(number,status){
+ return new URLSearchParams({recommendations:"1",...(number?{message:number}:{}),...(status?{status}:{})}).toString();
 }
-function recommendationLink(recommendation){
- return anchor(recommendation.title,recommendationRoute(recommendation),"recommendation-link");
+function recommendationRoute(recommendation,number,status){
+ return new URLSearchParams({recommendation:recommendation.id,...(number?{message:number}:{}),...(status?{status}:{})}).toString();
 }
-function recommendationCopy(recommendation){
+function recommendationLink(recommendation,number,status){
+ return anchor(recommendation.title,recommendationRoute(recommendation,number,status),"recommendation-link");
+}
+function recommendationCopy(hash,label="Копировать ссылку",inputLabel="Ссылка на рекомендацию"){
  const control=node("div","recommendation-copy");
- const button=node("button","","Копировать ссылку");
+ const button=node("button","",label);
  button.type="button";
  const feedback=node("span");
  feedback.setAttribute("role","status");
@@ -174,7 +177,7 @@ function recommendationCopy(recommendation){
  button.onclick=async()=>{
   const url=new URL(location.href);
   url.search="";
-  url.hash=recommendationRoute(recommendation);
+  url.hash=hash;
   try{
    await navigator.clipboard.writeText(url.href);
    feedback.textContent="Ссылка скопирована";
@@ -182,7 +185,7 @@ function recommendationCopy(recommendation){
    const input=node("input");
    input.readOnly=true;
    input.value=url.href;
-   input.setAttribute("aria-label","Ссылка на рекомендацию");
+   input.setAttribute("aria-label",inputLabel);
    feedback.replaceChildren(node("span","","Скопируйте ссылку вручную"),input);
    input.select();
   }
@@ -196,9 +199,13 @@ function recommendationInfo(recommendation){
  info.append(recommendationStatus(recommendation),date);
  return info;
 }
-function renderRecommendation(section,id){
- const recommendation=catalog.recommendations?.find(item=>item.id===id);
- $("crumbs").append(node("span","","/"),anchor("Журнал рекомендаций","recommendations=1"));
+function renderRecommendation(section,params){
+ const recommendation=catalog.recommendations?.find(item=>item.id===params.get("recommendation"));
+ const number=recommendation?.numbers.includes(params.get("message"))?params.get("message"):null;
+ const status=Object.hasOwn(recommendationStatusNames,params.get("status"))?params.get("status"):"";
+ const listRoute=recommendationsRoute(number,status);
+ if(number)$("crumbs").append(node("span","","/"),anchor("Сообщение "+number,route(number)));
+ $("crumbs").append(node("span","","/"),anchor(number?"Рекомендации сообщения "+number:"Журнал рекомендаций",listRoute));
  if(!recommendation){
   document.title="Рекомендация не найдена · СЭДО";
   section.replaceChildren(node("h1","","Рекомендация не найдена"),anchor("Все рекомендации","recommendations=1"));
@@ -207,7 +214,7 @@ function renderRecommendation(section,id){
  document.title=recommendation.title+" · СЭДО";
  const article=node("article","recommendation-page");
  const info=recommendationInfo(recommendation);
- info.append(recommendationCopy(recommendation));
+ info.append(recommendationCopy(recommendationRoute(recommendation)));
  article.append(info,node("h1","",recommendation.title));
  const messages=node("div","recommendation-messages");
  messages.append(node("span","","Сообщения"));
@@ -217,56 +224,65 @@ function renderRecommendation(section,id){
  article.append(node("h2","","Источники"));
  appendRecommendationSources(article,recommendation);
  article.append(node("p","meta","Ссылки на сообщения Telegram доступны участникам закрытой группы."));
+ article.append(anchor(number?"← К рекомендациям сообщения "+number:"← В журнал рекомендаций",listRoute,"recommendation-back"));
  section.replaceChildren(article);
 }
 function appendRecommendations(container,number){
  const recommendations=(catalog.recommendations||[]).filter(r=>r.numbers.includes(number));
  if(!recommendations.length)return;
- const section=node("section","schema-review message-recommendations");
- const button=node("button","open","Показать рекомендации ("+recommendations.length+")");
- button.type="button";button.setAttribute("aria-expanded","false");
- const details=node("div","schema-review-details");details.hidden=true;
- details.append(node("p","meta","Ссылки на сообщения Telegram доступны участникам закрытой группы."));
+ container.append(anchor("Рекомендации ("+recommendations.length+")",recommendationsRoute(number),"open message-recommendations-link"));
+}
+function appendRecommendationList(container,recommendations,number,status){
  for(const recommendation of recommendations){
   const item=node("article","schema-review-item");
   const title=node("h3");
-  title.append(recommendationLink(recommendation));
+  title.append(recommendationLink(recommendation,number,status));
   const disclosure=node("details","recommendation-text");
   disclosure.append(node("summary","","Текст и источники"));
   appendRecommendationDescription(disclosure,recommendation);
   appendRecommendationSources(disclosure,recommendation);
-  item.append(title,recommendationInfo(recommendation),disclosure,recommendationCopy(recommendation));
-  details.append(item);
+  item.append(title,recommendationInfo(recommendation),disclosure,recommendationCopy(recommendationRoute(recommendation)));
+  container.append(item);
  }
- button.onclick=()=>{
-  details.hidden=!details.hidden;
-  button.setAttribute("aria-expanded",String(!details.hidden));
-  button.textContent=(details.hidden?"Показать рекомендации (":"Скрыть рекомендации (")+recommendations.length+")";
- };
- section.append(button,details);container.append(section);
 }
-function renderRecommendations(section){
- section.replaceChildren(node("h1","","Журнал рекомендаций"));
- const recommendations=catalog.recommendations||[];
+function renderRecommendations(section,params){
+ const number=params.get("message");
+ section.replaceChildren(node("h1","",number?"Рекомендации сообщения "+number:"Журнал рекомендаций"));
+ if(number&&messages.has(number))section.append(anchor("← Карточка сообщения "+number,route(number),"recommendation-back"));
+ const recommendations=(catalog.recommendations||[]).filter(r=>!number||r.numbers.includes(number));
  if(!recommendations.length){section.append(node("p","","Рекомендаций пока нет."));return}
  section.append(node("p","meta","Ссылки на сообщения Telegram доступны участникам закрытой группы."));
  const filter=node("label","recommendation-filter","Статус");
  const statusSelect=node("select");statusSelect.id="recommendation-status-filter";
  statusSelect.add(new Option("Все статусы",""));
  for(const [value,label] of Object.entries(recommendationStatusNames))statusSelect.add(new Option(label,value));
+ statusSelect.value=Object.hasOwn(recommendationStatusNames,params.get("status"))?params.get("status"):"";
  filter.append(statusSelect);
+ const controls=node("div","recommendation-list-controls");
+ controls.append(filter);
+ const copyList=node("div");
+ if(number)controls.append(copyList);
  const count=node("p","meta");count.setAttribute("role","status");
- section.append(filter,count);
- const results=node("div","recommendation-results");
+ section.append(controls,count);
+ const results=node("div",number?"message-recommendations":"recommendation-results");
+ section.append(results);
  const table=node("table"),head=node("thead"),header=node("tr"),body=node("tbody");
  for(const label of ["Сообщения","Статус","Дата разъяснения","Источники","Описание рекомендации"]){
   const cell=node("th","",label);cell.scope="col";header.append(cell);
  }
- head.append(header);table.append(head,body);results.append(table);section.append(results);
+ head.append(header);table.append(head,body);
+ if(!number)results.append(table);
  function renderRows(){
   body.replaceChildren();
-  const visible=recommendations.filter(r=>!statusSelect.value||r.status===statusSelect.value);
+  const selectedStatus=statusSelect.value;
+  const visible=recommendations.filter(r=>!selectedStatus||r.status===selectedStatus);
   count.textContent="Рекомендаций · "+visible.length;
+  if(number){
+   copyList.replaceChildren(recommendationCopy(recommendationsRoute(number,selectedStatus),"Копировать ссылку на список","Ссылка на список рекомендаций"));
+   results.replaceChildren();
+   appendRecommendationList(results,visible,number,selectedStatus);
+   return;
+  }
   for(const recommendation of visible){
    const row=node("tr"),message=node("td"),status=node("td"),dateCell=node("td"),source=node("td"),description=node("td");
    for(const number of recommendation.numbers)message.append(anchor(number,route(number),"recommendation-message-link"));
@@ -274,14 +290,18 @@ function renderRecommendations(section){
    const date=node("time","",recommendationDate(recommendation.date));date.dateTime=recommendation.date;dateCell.append(date);
    appendRecommendationSources(source,recommendation);
    const title=node("h3");
-   title.append(recommendationLink(recommendation));
+   title.append(recommendationLink(recommendation,null,selectedStatus));
    description.append(title);
    appendRecommendationDescription(description,recommendation);
-   description.append(recommendationCopy(recommendation));
+   description.append(recommendationCopy(recommendationRoute(recommendation)));
    row.append(message,status,dateCell,source,description);body.append(row);
   }
  }
- statusSelect.onchange=renderRows;renderRows();
+ statusSelect.onchange=()=>{
+  history.replaceState(null,"","#"+recommendationsRoute(number,statusSelect.value));
+  renderRows();
+ };
+ renderRows();
 }
 function schemaExportControl(r){
  if(r.schema_download){const a=node("a","source schema-download","Скачать XSD (ZIP)");a.href=r.schema_download+(r.schema_bundle_sha256?"?v="+r.schema_bundle_sha256.slice(0,16):"");a.download=r.schema_filename;a.title="XSD сообщения и зависимости для локальной валидации XML";if(r.validation_error){const box=node("span");box.append(a,node("span","meta validation-unavailable",r.validation_error));return box}return a}
@@ -570,9 +590,12 @@ function renderRoute(){
   if(!section){section=node("section");section.id="recommendation-journal";$("versions").after(section)}
   section.hidden=false;
   window.scrollTo?.(0,0);
-  if(p.has("recommendation")){renderRecommendation(section,p.get("recommendation"));return}
-  $("crumbs").append(node("span","","/"),node("span","","Журнал рекомендаций"));
-  document.title="Журнал рекомендаций · СЭДО";renderRecommendations(section);return;
+  if(p.has("recommendation")){renderRecommendation(section,p);return}
+  if(number){
+   if(messages.has(number))$("crumbs").append(node("span","","/"),anchor("Сообщение "+number,route(number)));
+   $("crumbs").append(node("span","","/"),node("span","","Рекомендации"));
+  }else $("crumbs").append(node("span","","/"),node("span","","Журнал рекомендаций"));
+  document.title=(number?"Рекомендации сообщения "+number:"Журнал рекомендаций")+" · СЭДО";renderRecommendations(section,p);return;
  }
  if(p.has("import")){$("import-help").hidden=false;document.title="Ручная загрузка · СЭДО";return}
  if(p.has("updates")){$("updates").hidden=false;$("crumbs").append(node("span","","/"),node("span","","Журнал обновлений"));document.title="Журнал обновлений · СЭДО";renderUpdates(p);return}

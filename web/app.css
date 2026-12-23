@@ -83,6 +83,12 @@
 .recommendation-info .recommendation-copy {margin-left:auto}
 .recommendation-info .recommendation-copy button {padding:7px 12px;border:1px solid #b7cbc2;border-radius:6px;text-decoration:none;font-weight:600}
 .recommendation-link {text-underline-offset:3px}
+.recommendation-list-controls {display:flex;align-items:end;gap:12px 24px;flex-wrap:wrap}
+.recommendation-list-controls .recommendation-copy button {padding:8px 12px;border:1px solid #b7cbc2;border-radius:6px;background:white;text-decoration:none}
+.recommendation-back {display:inline-block;margin-top:12px;font-size:14px}
+.recommendation-page .recommendation-back {margin-top:24px}
+.message-recommendations {padding:0 20px;background:white;border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere}
+.message-recommendations .schema-review-item:first-child {border-top:0}
 .message-recommendations .schema-review-item {display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 20px;margin:0;padding:14px 0}
 .message-recommendations .schema-review-item h3,.message-recommendations .recommendation-info {margin:0}
 .message-recommendations .recommendation-info {justify-self:end}
@@ -94,11 +100,9 @@
 .message-actions,.edition-controls,.edition-heading {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
 .message-actions {margin-top:18px;font-size:14px}
 .message-actions .related-comparisons {display:contents}
-.message-actions a,.message-actions .message-recommendations>button {margin:0;font:inherit}
-.message-actions .message-recommendations {display:contents}
-.message-actions .message-recommendations>button,.message-actions>a.open,.edition-controls .validation-link {background:white;color:var(--green);border:1px solid #b7cbc2;border-radius:6px;padding:7px 12px;text-decoration:none}
-.message-actions .message-recommendations>button {order:-1;font-weight:600}
-.message-actions .schema-review-details {flex-basis:100%;padding:0 20px;background:white;border-radius:9px;border:1px solid var(--line)}
+.message-actions a {margin:0;font:inherit}
+.message-actions>a.open,.edition-controls .validation-link {background:white;color:var(--green);border:1px solid #b7cbc2;border-radius:6px;padding:7px 12px;text-decoration:none}
+.message-actions .message-recommendations-link {order:-1;font-weight:600}
 .message-actions button:hover,.message-actions>a.open:hover,.edition-controls .validation-link:hover,.recommendation-info button:hover {background:#e8f4ee}
 #versions .versions-grid {margin-top:18px;align-items:start}
 .version-panel {padding:0;overflow-wrap:anywhere;min-width:0}
@@ -148,7 +152,7 @@
  .edition-controls .open:not(.validation-link) {padding-inline:9px}
  .edition-controls,.message-actions {column-gap:12px}
  .message-actions {font-size:13px}
- .message-actions .message-recommendations>button,.message-actions>a.open {padding-inline:9px}
+ .message-actions>a.open {padding-inline:9px}
  .edition-details {min-width:145px}
 }
 .header-tools {flex-wrap:wrap}

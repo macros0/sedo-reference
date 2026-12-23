@@ -23,25 +23,27 @@ test('recommendation journal links to the message and its editions', async ({pag
  await row.getByRole('link', {name:'10110', exact:true}).click();
  await expect(journal).toBeHidden();
  const card = page.locator('#versions');
- const recommendations = card.locator('.message-recommendations');
- const show = recommendations.getByRole('button', {name:/^Показать рекомендации/});
- await expect(show).toBeVisible();
- await expect(show).toHaveAttribute('aria-expanded', 'false');
- await expect(sourceLink(recommendations)).toBeHidden();
+ const recommendations = journal.locator('.message-recommendations');
+ const show = card.getByRole('link', {name:/^Рекомендации \(/});
+ await expect(show).toHaveAttribute('href','#recommendations=1&message=10110');
  await show.click();
+ await expect(card).toBeHidden();
+ await expect(sourceLink(recommendations)).toBeHidden();
  await recommendations.locator('article').filter({has:sourceLink(page)}).locator('summary').click();
  await expect(sourceLink(recommendations)).toBeVisible();
  await expect(recommendations).toContainText('предположением');
- await recommendations.getByRole('button', {name:/^Скрыть рекомендации/}).click();
- await expect(show).toHaveAttribute('aria-expanded', 'false');
+ await journal.getByRole('link',{name:'← Карточка сообщения 10110'}).click();
+ await expect(card).toBeVisible();
  await card.getByRole('link', {name:'Открыть дерево'}).first().click();
  const viewer = page.locator('#viewer');
- await viewer.getByRole('button', {name:/^Показать рекомендации/}).click();
- await viewer.locator('.message-recommendations article').filter({has:sourceLink(page)}).locator('summary').click();
- await expect(sourceLink(viewer)).toBeVisible();
+ await viewer.getByRole('link', {name:/^Рекомендации \(/}).click();
+ await recommendations.locator('article').filter({has:sourceLink(page)}).locator('summary').click();
+ await expect(sourceLink(recommendations)).toBeVisible();
+ await page.goBack();
+ await expect(viewer).toBeVisible();
  const other = catalog.revisions.find(r => !catalog.recommendations.some(item => item.numbers.includes(r.number)));
  await page.goto('/site/#message='+other.number);
- await expect(page.locator('#versions .message-recommendations')).toHaveCount(0);
+ await expect(page.locator('#versions .message-recommendations-link')).toHaveCount(0);
 });
 
 test('recommendation journal filters statuses and retains every source and message link', async ({page}) => {
@@ -57,8 +59,8 @@ test('recommendation journal filters statuses and retains every source and messa
  await expect(row.getByRole('link',{name:'10110',exact:true})).toBeVisible();
  await expect(row.locator(`a[href="${editableTable}"]`)).toBeVisible();
  await row.getByRole('link',{name:'10010',exact:true}).click();
- const recommendations = page.locator('#versions .message-recommendations');
- await recommendations.getByRole('button',{name:/^Показать рекомендации/}).click();
+ await page.locator('#versions .message-recommendations-link').click();
+ const recommendations = journal.locator('.message-recommendations');
  const item = recommendations.locator('article').filter({has:page.locator(`a[href="${editableSource}"]`)});
  await item.locator('summary').click();
  await expect(item.locator(`a[href="${editableTable}"]`)).toBeVisible();
@@ -92,10 +94,46 @@ test('individual recommendations have stable links in the journal and message ca
  await expect(tab.locator('.recommendation-page a[href*="t.me/"]')).toHaveCount(1);
  await tab.close();
  await detail.getByRole('link',{name:'10110',exact:true}).click();
- await page.locator('#versions .message-recommendations>button').click();
- await page.locator('#versions').getByRole('link',{name:/editable/}).click();
+ await page.locator('#versions .message-recommendations-link').click();
+ await journal.getByRole('link',{name:/editable/}).click();
  await expect(detail).toBeVisible();
- await expect(page).toHaveURL(/#recommendation=46537$/);
+ await expect(page).toHaveURL(/#recommendation=46537&message=10110$/);
+ await page.goBack();
+ await expect(journal.locator('.message-recommendations')).toBeVisible();
+ await expect(page).toHaveURL(/#recommendations=1&message=10110$/);
+ await page.goForward();
+ await expect(detail).toBeVisible();
+ await detail.getByRole('link',{name:'← К рекомендациям сообщения 10110'}).click();
+ await expect(journal.locator('.message-recommendations')).toBeVisible();
+});
+
+test('message recommendation lists have a shareable address and retain their status filter', async ({page,context}) => {
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>{window.copiedUrl=url}}});
+ });
+ await page.goto('/site/#message=10110');
+ await page.locator('#versions .message-recommendations-link').click();
+ const journal=page.locator('#recommendation-journal');
+ const list=journal.locator('.message-recommendations');
+ const expected=catalog.recommendations.filter(r=>r.numbers.includes('10110'));
+ await expect(list.locator('article')).toHaveCount(expected.length);
+ await journal.locator('#recommendation-status-filter').selectOption('production');
+ await expect(list.locator('article')).toHaveCount(expected.filter(r=>r.status==='production').length);
+ await journal.getByRole('button',{name:'Копировать ссылку на список'}).click();
+ const copied=await page.evaluate(()=>window.copiedUrl);
+ expect(copied).toBe(new URL('/site/#recommendations=1&message=10110&status=production',page.url()).href);
+ const tab=await context.newPage();
+ await tab.goto(copied);
+ await expect(tab.locator('.message-recommendations article')).toHaveCount(expected.filter(r=>r.status==='production').length);
+ await tab.close();
+ await list.getByRole('link',{name:/editable/}).click();
+ await expect(page).toHaveURL(/#recommendation=46537&message=10110&status=production$/);
+ await page.goBack();
+ await expect(journal.locator('#recommendation-status-filter')).toHaveValue('production');
+ await expect(list.locator('article')).toHaveCount(expected.filter(r=>r.status==='production').length);
+ await page.reload();
+ await expect(list).toBeVisible();
+ await expect(journal.locator('#recommendation-status-filter')).toHaveValue('production');
 });
 
 test('manual copy fallback and unavailable recommendation', async ({page}) => {
