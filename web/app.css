@@ -127,6 +127,7 @@
 .edition-details[open]>summary {margin-bottom:12px}
 .edition-details+.source {margin:0}
 .version-panel .schema-review {flex-basis:100%;margin:0}
+.version-panel .edition-source .schema-diagnostic {flex-basis:100%;margin:0;font-size:13px}
 .version-panel .edition-details:not([open])+.schema-review:has(>button[aria-expanded="false"]) {flex-basis:auto}
 .version-panel .schema-review button {margin:0;padding:3px 0;color:#855409;background:none;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .version-panel .schema-review-notes {margin:0;font-size:13px}

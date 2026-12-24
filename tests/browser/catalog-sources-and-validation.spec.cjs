@@ -7,6 +7,34 @@ const {catalog,pythonFixture}=require('./catalog-fixtures.cjs');
 const {namespaceCandidates}=require('../fixtures/namespace-candidates.cjs');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
+test('14 displays the latest shared schema and keeps the previous gateway in the journal',async({page})=>{
+ const rows=catalog.revisions.filter(r=>r.number==='14'&&r.environment==='test'&&r.revision_id===r.display_revision_id);
+ const current=rows.find(r=>r.listed_now),older=rows.find(r=>!r.listed_now&&r.schema_source_url?.includes('SedoGatewaySimple'));
+ await page.goto('/site/#message=14&env=test');
+ const panel=page.locator('.version-panel').filter({hasText:'Тестовый контур'});
+ await expect(panel.getByRole('link',{name:'Открыть дерево'})).toHaveAttribute('href',new RegExp(current.revision_id));
+ await expect(panel.locator('.edition-source')).toHaveCount(3);
+ await expect(panel.locator('.schema-diagnostic')).toHaveCount(3);
+ const registry=panel.locator('.registry-source');
+ await expect(registry).toHaveCount(1);
+ for(const row of catalog.registry.filter(r=>r.number==='14'&&r.environment==='test'))await expect(registry).toContainText(row.module);
+ await expect(panel.getByRole('link',{name:'Скачать DOCX'})).toHaveCount(4);
+ await page.getByRole('link',{name:'Журнал сообщения'}).click();
+ const event=page.locator('.update-card[data-revision="'+older.revision_id+'"]');
+ await event.getByRole('link',{name:'Открыть дерево'}).click();
+ await expect(page.locator('#frame')).toHaveAttribute('src',new RegExp(older.revision_id));
+});
+
+test('a different unresolved root stays visible beside the ready tree for 115',async({page})=>{
+ await page.goto('/site/#message=115');
+ for(const panel of await page.locator('.version-panel').all()){
+  await expect(panel.locator('.schema-diagnostic')).toContainText('NoticeData');
+  await expect(panel.locator('.schema-diagnostic')).toContainText('Архивное наблюдение');
+  await expect(panel.locator('.edition-source')).toHaveCount(1);
+  await expect(panel.getByRole('link',{name:'Открыть дерево'})).toBeVisible();
+ }
+});
+
 test('one DOCX per volume when SFR corrected its link',async({page})=>{
  for(const [number,version] of [['12010','3.4.0'],['12210','3.2.0']]){
   const rows=catalog.revisions.filter(r=>r.number===number&&r.environment==='test'&&r.document_version===version);
@@ -231,7 +259,7 @@ test('local validator discloses incomplete diagnostics',async({page})=>{
 });
 
 test('catalog search finds each module of the shared schema in its contour',async({page})=>{
- const shared=['prod','test'].map(env=>catalog.revisions.find(r=>r.number==='14'&&r.environment===env&&r.revision_id===r.display_revision_id
+ const shared=['prod','test'].map(env=>catalog.revisions.find(r=>r.number==='14'&&r.environment===env&&r.listed_now&&r.revision_id===r.display_revision_id
   &&r.edition_sources?.length>1&&r.edition_sources.some(s=>s.module?.includes('Реестр страхователей'))));
  const additional=shared.map(r=>{
   const id=sha('another independent schema for '+r.environment);

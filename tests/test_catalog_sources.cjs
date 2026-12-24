@@ -38,6 +38,33 @@ function render(number){vm.runInContext('renderVersions(messages.get('+JSON.stri
   {edition_sources:[{...source,document_url:'https://example.test/b.docx'}]}]){
   assert.deepEqual(ids([row,{...newer,...change}]),['first','second']);
  }
+ const sources=[{...source,document_version:'3'},{document_version:'4',document_sha256:'doc2',document_url:'https://example.test/b.docx'}];
+ const grouped={...row,edition_sources:sources};
+ assert.deepEqual(ids([grouped,{...newer,edition_sources:[...sources].reverse()}]),['second']);
+ assert.deepEqual(ids([grouped,{...newer,edition_sources:[sources[0],{...sources[1],document_version:'5'}]}]),['first','second']);
+ assert.deepEqual(ids([grouped,{...newer,edition_sources:[sources[0]]}]),['first','second']);
+}
+{
+ const numbers=new Set([...catalog.revisions,...catalog.registry,...catalog.document_sources].map(r=>r.number));
+ for(const number of numbers){
+  const panels=descendants(render(number)).filter(n=>n.className==='version-panel');
+  for(const [index,panel] of panels.entries()){
+   const environment=index?'test':'prod';
+   const nodes=descendants(panel);
+   const links=nodes.filter(n=>n.textContent==='Скачать DOCX').map(n=>n.href);
+   const rows=[...catalog.revisions,...catalog.registry,...catalog.document_sources].filter(r=>r.number===number&&r.environment===environment);
+   const expected=new Set(rows.flatMap(r=>r.edition_sources||[r]).map(s=>s.document_download).filter(Boolean));
+   assert.equal(links.length,new Set(links).size,number+'/'+environment+' duplicate DOCX');
+   assert.deepEqual(new Set(links),expected,number+'/'+environment+' missing DOCX');
+   for(const source of catalog.registry.filter(r=>r.number===number&&r.environment===environment)){
+    assert.ok(text(panel).includes(source.description||source.title),number+'/'+environment+' missing description');
+    if(source.module)assert.ok(text(panel).includes(source.module),number+'/'+environment+' missing module');
+   }
+   for(const source of catalog.document_sources.filter(r=>r.number===number&&r.environment===environment)){
+    assert.ok(text(panel).includes(source.schema_reason),number+'/'+environment+' missing diagnostic');
+   }
+  }
+ }
 }
 {
  const published='https://lk-test.fss.ru/specs_sedo/tom-v3.4.0';

@@ -54,9 +54,9 @@ assert.equal(documents.length,1);assert.equal(documents[0].download,'older.docx'
 assert.match(ids.get('versions').textContent,/Полный комплект XSD отсутствует/);
 assert.ok(walk(ids.get('versions')).some(n=>n.href?.includes('current-86')));
 location.hash='#message=125&env=prod';ctx.renderRoute();
-const sourceCard=ids.get('versions').querySelector('.document-source');
-assert.ok(sourceCard,'a historical matched edition must not hide the current document without a schema');
-assert.match(sourceCard.textContent,/Полный комплект XSD отсутствует/);
+const sourceCard=ids.get('versions').querySelector('.edition-source');
+assert.match(sourceCard.textContent,/Текущая публикация · Полный комплект XSD отсутствует/);
+assert.equal(walk(ids.get('versions')).filter(n=>n.href==='documents/older.docx').length,1);
 assert.ok(walk(ids.get('versions')).some(n=>n.href?.includes('historical-125')));
 location.hash='#message=14';ids.get('message-query').value='';ids.get('catalog-env').value='';ctx.renderRoute();
 assert.equal(ids.get('catalog-current-only').checked,true,'current-only filter must start enabled');ctx.renderMessages();assert.ok(!visibleNumbers().includes('101'));assert.ok(visibleNumbers().includes('10110'));assert.ok(visibleNumbers().includes('86'));assert.ok(visibleNumbers().includes('125'));assert.ok(visibleNumbers().includes('105'),'test-only successor cannot hide old production type in all-contour view');assert.match(ids.get('count').textContent,/Скрыто заменённых/);

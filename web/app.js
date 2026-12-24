@@ -359,7 +359,7 @@ function appendDocumentHistory(container,source){
  }
  container.append(history);
 }
-function appendEditionSources(container,r,controls=null){
+function appendEditionSources(container,r,controls=null,observations=null){
  const list=node("div","edition-sources");
  const grouped=editionSources(r).length>1;
  for(const source of editionSources(r)){
@@ -386,33 +386,51 @@ function appendEditionSources(container,r,controls=null){
   const revision=catalog.revisions.find(row=>row.revision_id===source.revision_id)||r;
   appendSchemaOrigin(details,source);
   appendSchemaReview(item,revision);
+  if(observations){
+   const key=sourceIdentity(source);
+   const related=observations.get(key);
+   if(related){
+    appendDiagnostics(item,related,source);
+    observations.delete(key);
+   }
+  }
   list.append(item);
  }
  container.append(list);return list;
 }
-function appendRegistrySources(panel,rows){
+function sourceIdentity(row){
+ return JSON.stringify([row.document_sha256,officialDocumentURL(row)||row.source]);
+}
+function appendRegistrySources(panel,rows,represented){
  const sources=new Map();
  for(const row of rows){
   const url=row.source||row.document_url;
   const file=row.document_sha256||row.document_download||[row.document_version,row.label_date];
-  const key=JSON.stringify([row.module,row.description||row.title,row.source_type,url,file]);
+  const key=JSON.stringify([row.description||row.title,row.source_type,url,file]);
   const previous=sources.get(key);
-  if(!previous||(previous.listed_now===false&&row.listed_now!==false))sources.set(key,row);
+  const modules=new Set(previous?.modules);
+  if(row.module)modules.add(row.module);
+  const selected=previous&&previous.listed_now!==false?previous:row;
+  sources.set(key,{...selected,modules});
  }
  const entries=[...sources.values()].sort((a,b)=>Number(a.listed_now===false)-Number(b.listed_now===false));
  for(const r of entries){
   const entry=node('section','card registry-source'),module=r.source_type==='module';
   entry.append(node('strong','',module?'Спецификация модуля СФР':'Описание из перечня СФР'));
-  if(r.module)entry.append(node('p','meta',r.module));
+  if(r.modules.size)entry.append(node('p','meta',[...r.modules].join(' · ')));
   entry.append(node('p','',r.description||r.title));
   const status=r.listed_now===false?'Описание сохранено в истории':'Актуальная запись';
   const details=[status,r.document_version&&'Версия '+r.document_version,r.label_date&&date(r.label_date)];
   entry.append(node('p','meta',details.filter(Boolean).join(' · ')));
   const url=r.source||r.document_url;
   if(entries.length>1&&url)entry.append(node('p','meta',documentName({...r,document_url:url})));
-  if(r.document_download)entry.append(documentDownload(r));
-  if(r.document_download&&url)entry.append(document.createTextNode(' · '));
-  if(url)entry.append(external(module?'Спецификация модуля СФР ↗':'Открыть официальный перечень ↗',url));
+  const key=sourceIdentity(r);
+  if(!represented.has(key)){
+   if(r.document_download)entry.append(documentDownload(r));
+   if(r.document_download&&url)entry.append(document.createTextNode(' · '));
+   if(url)entry.append(external(module?'Спецификация модуля СФР ↗':'Открыть официальный перечень ↗',url));
+   represented.add(key);
+  }
   panel.append(entry);
  }
 }
@@ -471,9 +489,16 @@ function renderMessages(){
  if(!matches.length)$("messages").append(node("p","empty",onlyCurrent&&candidates.length?"Совпадений нет. Снимите флажок «Только актуальные», чтобы показать прежние типы сообщений.":"Совпадений нет. Попробуйте часть номера или названия."));
 }
 function documentEditionKey(r){
- const sources=editionSources(r),source=sources[0];
- if(!r.ready||r.source_type==="manual"||sources.length!==1||!source.document_sha256||!r.document_version)return null;
- return JSON.stringify([r.number,r.environment,source.document_sha256,source.document_url,r.document_version,r.label_date]);
+ const sources=editionSources(r);
+ if(!r.ready||r.source_type==="manual"||!sources.length)return null;
+ const documents=[];
+ for(const source of sources){
+  const version=sources.length===1?r.document_version:source.document_version;
+  const date=sources.length===1?r.label_date:source.label_date;
+  if(!source.document_sha256||!version||source.source_type==="manual")return null;
+  documents.push(JSON.stringify([sourceIdentity(source),version,date]));
+ }
+ return JSON.stringify([r.number,r.environment,documents.sort()]);
 }
 function latestDocumentEditions(revisions,instants=schemaObservationInstants){
  // Keep historical schema IDs in the catalog and journal. Hide only a
@@ -500,25 +525,16 @@ function renderVersions(m,env){
   const panel=node("div","version-panel");panel.append(node("h2","",envNames[e]+" контур"));grid.append(panel);
   const allRevisions=m.revisions.filter(r=>r.environment===e);
   const revisions=latestDocumentEditions(allRevisions).sort(newestEditionFirst);
-  const sourceKey=row=>JSON.stringify([row.document_sha256,row.document_url||row.source,row.listed_now!==false]);
-  const represented=new Set(allRevisions.flatMap(r=>editionSources(r).map(sourceKey)));
+  const represented=new Set(revisions.flatMap(r=>editionSources(r).map(sourceIdentity)));
   const documents=m.documents.filter(r=>r.environment===e);
-  const diagnostics=new Map();
+  const observations=new Map();
   for(const source of documents){
-   if(!source.schema_diagnostic||!represented.has(sourceKey(source)))continue;
-   const key=sourceKey(source);
-   if(!diagnostics.has(key))diagnostics.set(key,[]);
-   diagnostics.get(key).push(source);
+   const key=sourceIdentity(source);
+   if(!observations.has(key))observations.set(key,[]);
+   observations.get(key).push(source);
   }
-  const standalone=new Map();
-  for(const source of documents){
-   if(represented.has(sourceKey(source)))continue;
-   const identity=JSON.stringify([source.document_sha256,source.document_url||source.source]);
-   if(!standalone.has(identity))standalone.set(identity,[]);
-   standalone.get(identity).push(source);
-  }
-  const documented=new Set(documents.map(sourceKey));
-  const rows=m.rows.filter(r=>r.environment===e&&!documented.has(sourceKey(r)));
+  const rows=m.rows.filter(r=>r.environment===e);
+  for(const key of observations.keys())represented.add(key);
   if(revisions.length){
    const archived=revisions.filter(r=>r.listed_now===false&&r.source_type!=="manual");
    const archive=node("details","edition-archive");
@@ -537,9 +553,7 @@ function renderVersions(m,env){
     if(r.validation_download)controls.append(anchor('Проверить XML локально',route(m.number,e,r.revision_id)+'&validate=1','open validation-link'));
     const schemaControl=schemaExportControl(r);if(schemaControl)controls.append(schemaControl);
     card.append(controls);
-    appendEditionSources(card,r,controls);
-    const issues=editionSources(r).flatMap(source=>diagnostics.get(sourceKey(source))||[]);
-    for(const source of new Set(issues))card.append(renderSchemaDiagnostic(source));
+    appendEditionSources(card,r,controls,observations);
     if(archived.includes(r)&&archived.length<revisions.length)archive.append(card);
     else{
      if(archived.includes(r))heading.append(node("span","badge","Архив"));
@@ -550,33 +564,39 @@ function renderVersions(m,env){
   }else{
    if(rows.length||!documents.length)panel.append(node("p","",rows.length?"Доступно описание в перечне сообщений. Дерево схемы пока не сопоставлено.":"В собранных источниках этого контура сообщение не найдено."));
   }
-  appendRegistrySources(panel,rows);
-  for(const observations of standalone.values()){
-   const source=observations.find(row=>row.listed_now!==false)||observations[0];
+  appendRegistrySources(panel,rows,represented);
+  for(const related of observations.values()){
+   const source=related.find(row=>row.listed_now!==false)||related[0];
    const card=node("div","card document-source");
    card.append(node("strong","","Спецификация без дерева XSD"));
-   const rendered=new Set();
-   for(const observation of observations){
-    const detail=observation.schema_diagnostic;
-    const historical=source.listed_now!==false&&observation.listed_now===false;
-    const key=JSON.stringify([observation.schema_reason,detail?.code,detail?.root,detail?.namespace,
-     detail?.declared_namespace,historical]);
-    if(rendered.has(key))continue;
-    rendered.add(key);
-    const diagnostic=detail?renderSchemaDiagnostic(observation):node("p","",observation.schema_reason);
-    if(historical)diagnostic.prepend(document.createTextNode("Архивное наблюдение · "));
-    card.append(diagnostic);
-   }
+   appendDiagnostics(card,related,source);
    appendEditionSources(card,source);panel.append(card);
   }
  }
 }
-function renderSchemaDiagnostic(source){
+function appendDiagnostics(container,observations,source){
+ const rendered=new Set();
+ for(const observation of observations){
+  const detail=observation.schema_diagnostic;
+  const historical=observation.listed_now===false;
+  const key=JSON.stringify([observation.schema_reason,detail?.code,detail?.root,detail?.namespace,
+   detail?.declared_namespace,historical]);
+  if(rendered.has(key))continue;
+  rendered.add(key);
+  let prefix="";
+  if(historical&&source.listed_now!==false)prefix="Архивное наблюдение · ";
+  if(!historical&&source.listed_now===false)prefix="Текущая публикация · ";
+  const diagnostic=detail?renderSchemaDiagnostic(observation,prefix):node("p","",prefix+observation.schema_reason);
+  container.append(diagnostic);
+ }
+}
+function renderSchemaDiagnostic(source,prefix=""){
  const unspecified=source.schema_diagnostic?.code==='module_binding_unmatched'&&
   source.schema_diagnostic.declared_namespace===null;
  const qname=source.namespace?'{' + source.namespace + '}' + source.root:
   source.root+(unspecified?' (пространство имён не указано)':' (без пространства имён)');
  const paragraph=node("p","schema-diagnostic");
+ if(prefix)paragraph.append(document.createTextNode(prefix));
  paragraph.append(node("code","",qname),document.createTextNode(" — "+source.schema_reason));
  return paragraph;
 }
