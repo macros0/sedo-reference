@@ -7,6 +7,30 @@ const {catalog,pythonFixture}=require('./catalog-fixtures.cjs');
 const {namespaceCandidates}=require('../fixtures/namespace-candidates.cjs');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
+test('one DOCX per volume when SFR corrected its link',async({page})=>{
+ for(const [number,version] of [['12010','3.4.0'],['12210','3.2.0']]){
+  const rows=catalog.revisions.filter(r=>r.number===number&&r.environment==='test'&&r.document_version===version);
+  const corrected=rows.find(r=>catalog.source_updates.some(event=>event.revision_id===r.revision_id));
+  const row=rows.find(r=>r.listed_now)||corrected;
+  await page.goto('/site/#message='+number+'&env=test');
+  const panel=page.locator('.version-panel').filter({hasText:'Тестовый контур'});
+  if(!row.listed_now)await panel.locator('.edition-archive>summary').click();
+  const card=panel.locator('.card').filter({hasText:'Версия документа '+version});
+  await expect(card).toHaveCount(1);
+  await expect(card.getByRole('link',{name:'Открыть дерево'})).toHaveAttribute('href',new RegExp(row.revision_id));
+  await expect(card.locator('.edition-heading')).toContainText('Версия документа '+version);
+  await expect(card.getByRole('link',{name:'Скачать DOCX'})).toHaveAttribute('href',row.document_download);
+  await expect(card.locator('.schema-review')).toHaveCount(1);
+  await card.locator('.edition-details>summary').click();
+  await expect(card.locator('a[href$=".docx"][target="_blank"]')).toHaveAttribute('href',row.document_url);
+  await card.getByRole('link',{name:'Открыть дерево'}).click();
+  await expect(page.locator('#doc-download')).toBeVisible();
+  await expect(page.locator('#doc-source')).toHaveAttribute('href',row.document_url);
+  await page.goto('/site/#updates=1&message='+number+'&env=test');
+  await expect(page.locator('.update-card[data-revision="'+corrected.revision_id+'"][data-event-type="source_added"]')).toHaveCount(1);
+ }
+});
+
 test('10010 shows the latest archived XSD for the same DOCX and preserves the earlier revision in the journal',async({page})=>{
  // Keep the archive count stable as later releases enter the catalog.
  const rows=catalog.revisions.filter(r=>r.number==='10010'&&r.environment==='test');

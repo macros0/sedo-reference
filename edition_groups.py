@@ -105,6 +105,26 @@ def group_editions(catalog, load_fields):
     return result
 
 
+def display_document_sources(sources):
+    """Show one download when a corrected link resolves to the same DOCX."""
+    def priority(source, url):
+        return source.get("listed_now", True), source.get("document_url") == url
+
+    displayed = {}
+    for index, source in enumerate(sources):
+        url = source.get("document_official_url") or source.get("document_url")
+        digest = source.get("document_sha256")
+        if not url or not digest:
+            displayed[index] = source
+            continue
+        key = (source.get("revision_id"), digest, url, source.get("document_version"),
+               source.get("label_date"), source.get("module"), source.get("title"))
+        previous = displayed.get(key)
+        if previous is None or priority(source, url) > priority(previous, url):
+            displayed[key] = source
+    return list(displayed.values())
+
+
 def visible_editions(catalog):
     return [r for r in catalog["revisions"] if r.get("display_revision_id", r["revision_id"]) == r["revision_id"]]
 

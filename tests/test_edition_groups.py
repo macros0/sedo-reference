@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from edition_groups import group_editions, visible_editions, display_updates
+from edition_groups import group_editions, visible_editions, display_updates, display_document_sources
 
 
 class EditionGroupsTests(unittest.TestCase):
@@ -17,6 +17,21 @@ class EditionGroupsTests(unittest.TestCase):
         fields = [dict(name="fault", path="fault", parent=-1, children=[1], file="Fault.xsd", doc="Fault"),
                   dict(name="code", path="fault/code", parent=0, children=[], facets=[["length", "10"]], typeFile="Common.xsd")]
         return dict(revisions=[row, second], updates=[]), {"first": fields, "second": copy.deepcopy(fields)}
+
+    def test_corrected_link_shares_one_display_source_only_for_the_same_document(self):
+        catalog, _ = self.fixture()
+        direct = dict(catalog["revisions"][0], listed_now=False)
+        url = direct["document_url"]
+        alias = dict(direct, document_url=url.removesuffix(".docx"), document_official_url=url)
+        for sources in ([direct, alias], [alias, direct]):
+            self.assertEqual(display_document_sources(sources), [direct])
+        current = dict(alias, listed_now=True)
+        self.assertEqual(display_document_sources([direct, current]), [current])
+        for change in (dict(document_sha256="other"), dict(document_sha256=None),
+                       dict(document_official_url=url + "?other"), dict(document_version="3.2"),
+                       dict(label_date="01.01.2026"), dict(module="another"), dict(revision_id="second")):
+            with self.subTest(change=change):
+                self.assertEqual(len(display_document_sources([direct, dict(alias, **change)])), 2)
 
     def test_swapped_dependency_locations_remain_distinct_editions(self):
         catalog, fields = self.fixture()

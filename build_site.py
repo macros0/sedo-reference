@@ -12,7 +12,8 @@ from document_metadata import apply_display_text
 from schema_review import compare_revision
 from review_field_links import review_sources
 from source_provenance import publish_sources
-from edition_groups import group_editions, display_updates, source_updates, prepare_observed_sources
+from edition_groups import (group_editions, display_updates, source_updates, prepare_observed_sources,
+                            display_document_sources)
 from observation_time import observation_clock
 from xsd_bundle import publish_bundles
 HERE=Path(__file__).resolve().parent
@@ -218,6 +219,9 @@ restoreField();
     if catalog.get("checked_at"):
         catalog["checked_at_utc"] = observation_clock(catalog["checked_at"])["observed_at_utc"]
     share_document_histories(catalog)
+    # Journal events keep each observed URL, including links later corrected by SFR.
+    for row in catalog["revisions"]:
+        row["edition_sources"] = display_document_sources(row["edition_sources"])
     recommendations=HERE/"data/recommendations.json"
     catalog["recommendations"]=json.loads(recommendations.read_bytes()) if recommendations.exists() else []
     (site/"catalog-data.js").write_text("window.SEDO_CATALOG="+packed(catalog)+";",encoding="utf8",newline="\n")
