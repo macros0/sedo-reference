@@ -35492,9 +35492,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusRequest.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusRequest.xsd",
       "dependency_digest": "9515cc5d800d7fd972ac2a6f4da9a9ce0b31637c3ee3458e677099de3333000b",
       "dependencies": [
         [
@@ -35850,9 +35850,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/eventLife/EventLifeResult.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/eventLife/EventLifeResult.xsd",
       "dependency_digest": "eba8f67b070e39b3450841a2e012e4ce5576b831b52665315b421120eeb558d6",
       "dependencies": [
         [
@@ -36113,9 +36113,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/proactive/BenefitResponseResult.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/proactive/BenefitResponseResult.xsd",
       "dependency_digest": "1c6f340d8a4d30b63d31199ba93c7cc46e1337c530e7cbe203558f9f03a47b4c",
       "dependencies": [
         [
@@ -36683,9 +36683,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/Notice.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/Notice.xsd",
       "dependency_digest": "82f7ee4cc4bd0de1a109d65bf8dcfc6192a0e44b9df0e0471ecfbc744cf3690b",
       "dependencies": [
         [
@@ -36755,9 +36755,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeRequest/NoticeRequest.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeRequest/NoticeRequest.xsd",
       "dependency_digest": "7cb5cd5038457bcf913b611353cd95ed067fe924aeb6f00ee922731aa93efd70",
       "dependencies": [
         [
@@ -36821,9 +36821,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeRequest/NoticeResponse.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeRequest/NoticeResponse.xsd",
       "dependency_digest": "da6f254bef7dee67816410ae5529e1bf4ac233b4b45b783e116f7c418e588a61",
       "dependencies": [
         [
@@ -36882,9 +36882,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeRequest/NoticeResponseResult.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeRequest/NoticeResponseResult.xsd",
       "dependency_digest": "091c420f236d23e7449556653abb64b12c8535a04c79fd04366fdf640864feb8",
       "dependencies": [
         [
@@ -36943,9 +36943,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/PaymentStatusNotice.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/PaymentStatusNotice.xsd",
       "dependency_digest": "b80df3c2b4c69a4763738da3e683f0bed14e9afdc0d0764b5b71a8c416b0bd61",
       "dependencies": [
         [
@@ -36995,9 +36995,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusResponse.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusResponse.xsd",
       "dependency_digest": "ec88964519e8ba56484ea57826ebb8752c083531722e4c6d124a3e072e14b5ba",
       "dependencies": [
         [
@@ -37052,9 +37052,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/Refusal.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/Refusal.xsd",
       "dependency_digest": "96bf5cce921f3f67e6e9b0a00f14188083065af5b5741fc8df4189d51235342d",
       "dependencies": [
         [
@@ -37151,7 +37151,7 @@
       "resolved_schema_graph": "efe6c64eb9edede113c6b070adc64cb7df486641c506c62f19b55320bd2e8edc",
       "revision_id": "8541d69c98b62df029c19a8b3cac6cbcc7901476c347622fd1b93c556e7f97a0",
       "display_metadata_applied": true,
-      "listed_now": true
+      "listed_now": false
     },
     {
       "number": "10610",
@@ -37174,9 +37174,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeTermination05/NoticeTermination05Response.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeTermination05/NoticeTermination05Response.xsd",
       "dependency_digest": "3022a6054775097643df124282f79931f9617f7e4ff00c11bd193e7b91149a74",
       "dependencies": [
         [
@@ -37241,9 +37241,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/eventLife/EventLife.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/eventLife/EventLife.xsd",
       "dependency_digest": "e06dccff950272a6963b67902292d4a449ea6fc415d229c5c8f1e53620f2e7c6",
       "dependencies": [
         [
@@ -37339,9 +37339,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/proactive/BenefitRequest.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/proactive/BenefitRequest.xsd",
       "dependency_digest": "97fcffaea52b65dd0f694d2515ec67e9217c96000f400ca1a4c27a3f448f0123",
       "dependencies": [
         [
@@ -37449,9 +37449,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/proactive/BenefitResponse.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/proactive/BenefitResponse.xsd",
       "dependency_digest": "ec3d097e0f38ba8848b180a3173c0e0990f6f9180c995afd6244f60ed27fffa7",
       "dependencies": [
         [
@@ -37543,9 +37543,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryProactive.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryProactive.xsd",
       "dependency_digest": "b65cc58795477f5f24a01f431f27f8186102fcb4ef0e049655f3d8fc5c98eed1",
       "dependencies": [
         [
@@ -37616,9 +37616,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryRequest.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryRequest.xsd",
       "dependency_digest": "05f7f3fb348b8fefddb3262eb5b8b33ea057083d267fdd404b14f299d73b7564",
       "dependencies": [
         [
@@ -37694,9 +37694,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryResponse.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryResponse.xsd",
       "dependency_digest": "ac378447dcc36bc84fb1e35cfc9b4966a823befa84cf71fa98fb8afb4a9125e0",
       "dependencies": [
         [
@@ -37762,9 +37762,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/proactiveNotice/ProactiveExpireNotice.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/proactiveNotice/ProactiveExpireNotice.xsd",
       "dependency_digest": "28cdf90ddf860bf17a8634969abbfa90d2e9933296670075ca671e5d8ed2fe66",
       "dependencies": [
         [
@@ -37819,9 +37819,9 @@
       ],
       "status": "matched",
       "module": "ВНиМ, ССВ",
-      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
-      "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
-      "schema_path": "XSD_07_12_2026/v3.0/vnim/proactiveNotice/proactiveNotification.xsd",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/proactiveNotice/proactiveNotification.xsd",
       "dependency_digest": "583dfb44df96784b43089d2069bbf90110789dd621cb8e7f66b92176ab654a05",
       "dependencies": [
         [
@@ -38385,6 +38385,73 @@
       ],
       "resolved_schema_graph": "352f132898406f7950ac93a490a7ed7b5f7e3ec1f507be2ccf783cf8466d1416",
       "revision_id": "1869cab5d4cda638fd31ccd10178e68d56fe06d98bb8f21896120294ee7ab1ae",
+      "display_metadata_applied": true,
+      "listed_now": true
+    },
+    {
+      "number": "10410",
+      "environment": "test",
+      "title": "Уведомление о прекращении права застрахованного лица на получение ежемесячного пособия по уходу за ребенком",
+      "document_version": "3.1.1",
+      "label_date": "23.12.2026",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_11_Тип_сообщения_10410_v3.1.1_тест_23.12.26.docx",
+      "document_sha256": "b38a95123c64a5c3bdbc4cb5318691ca65e7054874ebfb433e227362deaa661d",
+      "root": "noticeTermination05Request",
+      "namespace": "urn:ru:ecp:integration:vnim:noticeTermination05:request:v3.0",
+      "namespace_declared": true,
+      "version_tables": [],
+      "document_history": [
+        {
+          "version": "3.0.0",
+          "date": "06.02.2026",
+          "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР."
+        },
+        {
+          "version": "3.0.1",
+          "date": "30.03.2026",
+          "description": "Изменен список доступных значений для заполнения поля «Причина прекращения». Код «6» (замена на отпуск по БиР) изменен на код «8»."
+        },
+        {
+          "version": "3.1.0",
+          "date": "23.11.2026",
+          "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочник добавлено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. В блоке «Сведения о прекращении права» изменен формат поля «batchNo» - «Номер последнего первичного/перерасчетного документа в СФР» (добавлена возможность указания батч номера с префиксом «K_»). 3. В сообщение добавлен блок «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+        },
+        {
+          "version": "3.1.1",
+          "date": "23.12.2026",
+          "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочнике исключено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. Изменено описание блока «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+        }
+      ],
+      "status": "matched",
+      "module": "ВНиМ, ССВ",
+      "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+      "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+      "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeTermination05/NoticeTermination05Request.xsd",
+      "dependency_digest": "87934cf9cdceec6011be51198ffb834fe83601fefce9b7431bf3886a1b40bb10",
+      "dependencies": [
+        [
+          "../../dic/OKSM.xsd",
+          "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+        ],
+        [
+          "../../type/Common.xsd",
+          "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+        ],
+        [
+          "../../type/Organization.xsd",
+          "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+        ],
+        [
+          "../../type/Person.xsd",
+          "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+        ],
+        [
+          "NoticeTermination05Request.xsd",
+          "e017746713b2f6974ad110a587a779130f6f7e7e3cc09b119e17ac83839b680b"
+        ]
+      ],
+      "resolved_schema_graph": "a637bed0c4f85666f9c3c596dc6c8eb508d05254533736556a0a2fdd7a3e32ac",
+      "revision_id": "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4",
       "display_metadata_applied": true,
       "listed_now": true
     }
@@ -43431,7 +43498,7 @@
         "root": "subscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43467,7 +43534,7 @@
         "root": "unsubscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43503,7 +43570,7 @@
         "root": "confirmMessageReadRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43539,7 +43606,7 @@
         "root": "subscriptionResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43575,7 +43642,7 @@
         "root": "confirmMessageReadResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43611,7 +43678,7 @@
         "root": "dicMessageTypeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43647,7 +43714,7 @@
         "root": "dicMessageTypeResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43683,7 +43750,7 @@
         "root": "requestRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43719,7 +43786,7 @@
         "root": "responseRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43755,7 +43822,7 @@
         "root": "getCountMessageRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43791,7 +43858,7 @@
         "root": "getCountMessageOperatorRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43827,7 +43894,7 @@
         "root": "countMessageResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43863,7 +43930,7 @@
         "root": "sedoAppealResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43899,7 +43966,7 @@
         "root": "sedoAppealRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -43935,7 +44002,7 @@
         "root": "sedoAppealNotification",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "3464bfeabdc83f707117de09208468c199f1016ea0fd80a414230fe55adc06ad",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45193,7 +45260,7 @@
         "root": "subscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45229,7 +45296,7 @@
         "root": "unsubscribeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45265,7 +45332,7 @@
         "root": "confirmMessageReadRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45301,7 +45368,7 @@
         "root": "subscriptionResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45337,7 +45404,7 @@
         "root": "confirmMessageReadResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45373,7 +45440,7 @@
         "root": "dicMessageTypeRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45409,7 +45476,7 @@
         "root": "dicMessageTypeResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45445,7 +45512,7 @@
         "root": "requestRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45481,7 +45548,7 @@
         "root": "responseRegNum",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45517,7 +45584,7 @@
         "root": "getCountMessageRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45553,7 +45620,7 @@
         "root": "getCountMessageOperatorRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45589,7 +45656,7 @@
         "root": "countMessageResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45625,7 +45692,7 @@
         "root": "sedoAppealResponse",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45661,7 +45728,7 @@
         "root": "sedoAppealRequest",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -45697,7 +45764,7 @@
         "root": "sedoAppealNotification",
         "declared_namespace": "http://www.fss.ru/integration/types/sedo/arm/v01",
         "document_sha256": "098130a5b4e10f32467311323483f48cc20f6edb6c5fc7fbd9573c83fca3b7df",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47305,7 +47372,7 @@
         "root": "AppResult",
         "declared_namespace": "http://www.fss.ru/integration/types/ls/v01",
         "document_sha256": "987d87743ee6bb7c13aede75cc2993d72e5fb22347c24b36d21a96f4c8d038d2",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47336,7 +47403,7 @@
         "root": "Inquiry",
         "declared_namespace": "http://www.fss.ru/integration/types/ls/v01",
         "document_sha256": "987d87743ee6bb7c13aede75cc2993d72e5fb22347c24b36d21a96f4c8d038d2",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47650,7 +47717,7 @@
         "root": "DecisionSurchargeRust",
         "declared_namespace": "http://www.fss.ru/integration/rust/RustDocumentsAsv/v01",
         "document_sha256": "d048abee7679f5deddd69b07478859bb6d3ab3cd5dfd5fae2cad94fc8952fef7",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47786,7 +47853,7 @@
         "root": "Application",
         "declared_namespace": "",
         "document_sha256": "6e53dbd41f7241b0bb9011692f0cd6e8a71cb4a42df5e4dd5cc81d5ffae4da8d",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47817,7 +47884,7 @@
         "root": "Application",
         "declared_namespace": "",
         "document_sha256": "987d87743ee6bb7c13aede75cc2993d72e5fb22347c24b36d21a96f4c8d038d2",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -47888,7 +47955,7 @@
         "root": "DecisionSurchargeRust",
         "declared_namespace": "http://www.fss.ru/integration/rust/RustDocumentsAsv/v01",
         "document_sha256": "c02d1153d3bdd128ac9138af8bcf64bb6aacc9f172e7e211944d8632bc2df554",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -48024,7 +48091,7 @@
         "root": "Application",
         "declared_namespace": "",
         "document_sha256": "29eb6c023e82123d3670bc915c55081e12487b749cf57ccdebcc02959f44a435",
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       },
       "display_metadata_applied": true,
       "listed_now": true
@@ -50229,6 +50296,13 @@
       "observed_at": "2026-12-10T17:58:23.477600+00:00",
       "initial_import": false,
       "previous_revision_id": "ca171570170bd8ec700521228ed868c46c61190e23ee68a885c0e2023ba3ba81"
+    },
+    {
+      "revision_id": "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4",
+      "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2",
+      "observed_at": "2026-12-24T11:52:55.782472+00:00",
+      "initial_import": false,
+      "previous_revision_id": "8541d69c98b62df029c19a8b3cac6cbcc7901476c347622fd1b93c556e7f97a0"
     }
   ],
   "update_sources": {
@@ -73179,6 +73253,39 @@
           "version": "2.22",
           "date": "09.02.2026",
           "description": "В базовой схеме DocumentType, в необязательный элемент addInfo, добавлен элемент – overDcResultId «Резолюция Решения о возврате излишне уплаченных/взысканных (Возврат/Отказ)». Является обязательным для сообщений с типом overDcResultId 335: Решение о зачете суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд зпенсионного и социального страхования и 336: Решение о возврате суммы излишне уплаченных (взысканных) страховых взносов, пеней и штрафов в Фонд пенсионного и социального страхования Российской Федерации."
+        }
+      ]
+    },
+    "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4": {
+      "revision_id": "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4",
+      "number": "10410",
+      "environment": "test",
+      "title": "Уведомление о прекращении права застрахованного лица на получение ежемесячного пособия по уходу за ребенком",
+      "document_version": "3.1.1",
+      "label_date": "23.12.2026",
+      "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_11_Тип_сообщения_10410_v3.1.1_тест_23.12.26.docx",
+      "document_sha256": "b38a95123c64a5c3bdbc4cb5318691ca65e7054874ebfb433e227362deaa661d",
+      "module": "ВНиМ, ССВ",
+      "document_history": [
+        {
+          "version": "3.0.0",
+          "date": "06.02.2026",
+          "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР."
+        },
+        {
+          "version": "3.0.1",
+          "date": "30.03.2026",
+          "description": "Изменен список доступных значений для заполнения поля «Причина прекращения». Код «6» (замена на отпуск по БиР) изменен на код «8»."
+        },
+        {
+          "version": "3.1.0",
+          "date": "23.11.2026",
+          "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочник добавлено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. В блоке «Сведения о прекращении права» изменен формат поля «batchNo» - «Номер последнего первичного/перерасчетного документа в СФР» (добавлена возможность указания батч номера с префиксом «K_»). 3. В сообщение добавлен блок «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+        },
+        {
+          "version": "3.1.1",
+          "date": "23.12.2026",
+          "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочнике исключено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. Изменено описание блока «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
         }
       ]
     }
@@ -98100,6 +98207,45 @@
           }
         ]
       }
+    },
+    {
+      "revision_id": "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4",
+      "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2",
+      "observed_at": "2026-12-24T11:52:55.782472+00:00",
+      "initial_import": false,
+      "source": {
+        "revision_id": "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4",
+        "number": "10410",
+        "environment": "test",
+        "title": "Уведомление о прекращении права застрахованного лица на получение ежемесячного пособия по уходу за ребенком",
+        "document_version": "3.1.1",
+        "label_date": "23.12.2026",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_11_Тип_сообщения_10410_v3.1.1_тест_23.12.26.docx",
+        "document_sha256": "b38a95123c64a5c3bdbc4cb5318691ca65e7054874ebfb433e227362deaa661d",
+        "module": "ВНиМ, ССВ",
+        "document_history": [
+          {
+            "version": "3.0.0",
+            "date": "06.02.2026",
+            "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР."
+          },
+          {
+            "version": "3.0.1",
+            "date": "30.03.2026",
+            "description": "Изменен список доступных значений для заполнения поля «Причина прекращения». Код «6» (замена на отпуск по БиР) изменен на код «8»."
+          },
+          {
+            "version": "3.1.0",
+            "date": "23.11.2026",
+            "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочник добавлено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. В блоке «Сведения о прекращении права» изменен формат поля «batchNo» - «Номер последнего первичного/перерасчетного документа в СФР» (добавлена возможность указания батч номера с префиксом «K_»). 3. В сообщение добавлен блок «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+          },
+          {
+            "version": "3.1.1",
+            "date": "23.12.2026",
+            "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочнике исключено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. Изменено описание блока «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+          }
+        ]
+      }
     }
   ],
   "schema_source_observations": {
@@ -98148,7 +98294,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "bf8b73ced84609142e11520ec244a8e822c1071f61521ccbbd4bacd3a317be6a": [
@@ -98196,7 +98342,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "5c84dc74a62652dd26176fe57be06656b43a2076d356ecfad591354865067043": [
@@ -98292,7 +98438,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "3a439568c2611ad1e4a5ea2743ea6def0c7a206115be01c85edfbd7e486ad1b1": [
@@ -98388,7 +98534,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "48e8c9aaa40a0f7fb9bb55c43ecfd02b5eabce84b85e15eb8e1250e762569f0c": [
@@ -98580,7 +98726,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "994f593589eab6c9b1e129706a662898c4750a9334ff091bc8ed5f966ce5c259": [
@@ -98676,7 +98822,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "b8ddb7e3c38e6895dad6e7935061e1757454fc158783d6b66fcca868fea508c7": [
@@ -98772,7 +98918,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "6ab9c2e9234a8fddd53170d6becd33f5b40813c6bb351c33fbad0d137b8f652e": [
@@ -98868,7 +99014,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "5e297219cd2e991b6e4e301264cc2e4de79c45509d464778c5bf06b7f7c1e39e": [
@@ -98964,7 +99110,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "cbd7a0d29f9e6262afb5e8eb00cfa6bf75f465a9e80cb953c4a8ecb077aa5a8f": [
@@ -99060,7 +99206,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "ca374aa9557af2cbde36044fbc87f71aaa4502d8de345a9029c607a943dc3a7f": [
@@ -99156,7 +99302,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "120b4b6897078df2532d9267b9f773f36140c241b43930c421643be2aa9d6eff": [
@@ -99252,7 +99398,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "34358cb8bd6372529bb768ccab39a9b01f53c4f5f330cc643963a13686180ad8": [
@@ -99348,7 +99494,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "909656b9fd5642729d17bc547ccac028a53b9c8e5e0e34c5434d41639b1ab040": [
@@ -99444,7 +99590,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "73e6059bc73d806b022e8e6bfa493587a30cca203b44e51d057de9083c7a1607": [
@@ -99540,7 +99686,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "097aee6b2eb2ebb9d0feb160f2c582349e58086b587c5a28e50c075782624674": [
@@ -99636,7 +99782,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "eb1f214a933bbd554298a5d3de5e98420f6ba71353544563addefbda6a76a865": [
@@ -99732,7 +99878,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "c1074170c72ba52e081bedd3f6a14451887f713bac8fb85f34b6659876cbece1": [
@@ -99820,7 +99966,7 @@
             "9684a5dd09f3626292b0eeb8d33a40d3ee20170cbb38822099ce51219354bbd4"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "bb8d09abfec9e0b648e8ca1031537f152203c60466743d7918a711052893c5e4": [
@@ -99908,7 +100054,7 @@
             "028fa84d1e386fa98d69afd4b3bbad28b3a42069b5e591d904cd94da97b7d130"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "a85fd7a962d01a11332858ab2a9650b6d9fd2f24818ed72eed9e2bbbf5032ff0": [
@@ -100004,7 +100150,7 @@
             "017e14aa1a15c438e310c1f2dafda625f7a3b35f4b8e8a21bcccccbbe92ec57b"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "f25868c4357270133c4fb75db88137e3896e859283e24c39bd29292bcf205a73": [
@@ -100100,7 +100246,7 @@
             "0390f8241aaa1c2f7d48bb71195368811f3654ee51d1a07ccb4828b24e2ab3ee"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "78e186ed159499929048e9b7a995157e1903b914626304211e558397cb3c38fc": [
@@ -100244,7 +100390,7 @@
             "5e10a795bc87c3fb44d4216a5f4a7106eab133f1b74ef5b03b94ed09e8baa11f"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "b85c06fa97ca7f8330cd7b683ce5be1341c3423eb0dd5bbb834edabd05c23414": [
@@ -100316,7 +100462,7 @@
             "99a5c58c800cc773580fe6e4558f760de4858b419c2e8780a0fbbbcc323f00eb"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "ec38d95864ce569006810c4f22307f8de0360a3d4cc8c12fe65099332fe2c4e3": [
@@ -100412,7 +100558,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "2964ef8cc01b8c33a07d3e32eaa6680c500ced1c4722800e226bef00d8d87c9a": [
@@ -100508,7 +100654,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "15976874f14fab823fe8cab78b1b32e5cb42de961f14b3081f88aa07c706391b": [
@@ -100604,7 +100750,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "0927e870c003b4dd55a099025908e7155afc575f94225e104c1556a96a154954": [
@@ -100700,7 +100846,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "2a30d868fb16f8a3bad005badee350223bf5c37c31dd46247a333234b194b9ec": [
@@ -100796,7 +100942,7 @@
             "fddd175aa25fb2590123a686aea8da58f948959a512501f7819c44b3c795c55e"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "ac82584cff60ee5b5e860285db38b79e3c51889bd10dbc8ee93d44e26f6eb112": [
@@ -100884,7 +101030,7 @@
             "4782fd49d4a7998140c964efaf76fbe505bbe58413035f2773510fb7640cd13b"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8a75077fce190ab35ef1c0e7ceb8082f6c5293fc2e4c50f90b9027877fe1209d": [
@@ -100980,7 +101126,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "5e95d37c9ac71ab8d55240154afc36edeb469462301dd6af3d12194d9060f341": [
@@ -101076,7 +101222,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "38fa98da257a186293455fd16a8206d428ac9a8bdf98e7dec32aa1dd46040da9": [
@@ -101172,7 +101318,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "07c77f282d8c530ee4db7fe536ffe21ff7d77d0fc91cb6d9fb66f99953216fee": [
@@ -101268,7 +101414,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "ec4c9fdedd554bf0c06de18574401cb440165738266a0990117c7163bf92f9f4": [
@@ -101364,7 +101510,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "241f002a1c6dcd9cdeff24decaab23c34f4a01cd5c943ec53681cc0765e3b3af": [
@@ -101460,7 +101606,7 @@
             "37eb94efc7abb0d341025a0528ad8aabec137e29fa327faaaf9993dce2738d93"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "a65ea410313c70fd9b01f1451c3f76dfc8f8fda10b46012440bf8b9788c82c4d": [
@@ -101556,7 +101702,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "590f0173a7eaad846760c6bab2bce493024608e3680f3897c0d8d71965026766": [
@@ -101652,7 +101798,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "1fb1d8d78c21db446a8df6104016b49153e82cf1cb5196937049c6f839d84048": [
@@ -101700,7 +101846,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "2106c44547348ca58ede654d110c81632f43fcee0e5ceb7a851d4d35a67c9534": [
@@ -101748,7 +101894,7 @@
             "5a9db8f11cbf9f8d2d2d179fac025be195fac662796ede481f592760427f8d0a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "3de9048efafa64190deb2e59908880cb4519d083cf0d3fee319a620338188ca7": [
@@ -101844,7 +101990,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "c649590d7dbf25b15ec6df7d99068100c1df97dbbd680aafc310134c12aa02c9": [
@@ -101940,7 +102086,7 @@
             "53b1e86613e9a8883bbcd3b7311932c0afee2bb6b336a19404f1e6d1b422ad79"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "d265fecf23e855212f268fe6bcbdc9dbc356d7039bd1c836befd47bb8510bb8b": [
@@ -102132,7 +102278,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "25649d6c151bc475b90f1ad5d385bce6f7e4dd78ef56c123e61bb2ac8f7fab6b": [
@@ -102228,7 +102374,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "03a1e4cc373f9215b0ea00d3701b7fb33289641a1d622717c0d911faf29f1468": [
@@ -102324,7 +102470,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "13ea19094748f431441b0585fcc9026e710874a82ce680b4797f08bdce470d34": [
@@ -102420,7 +102566,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "f248fa09f737d09fca5d6a1cf6ed0c6f421081190e4ef0dcdc07377a83193f1b": [
@@ -102516,7 +102662,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "fbf2e82a2c23adfe5188e50abba14a57c703d4ced7f637e7c354575cfa28ef2a": [
@@ -102612,7 +102758,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "ae89dd5e180a1449f1492d8d6ef0960a9ec233186700749770b5e13a165bbb90": [
@@ -102708,7 +102854,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "40d578fa7572b0215f2116a0e1579111f3e5d95405be4403af50c944616e6dbb": [
@@ -102804,7 +102950,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "dd2d40be7fc6f96701dd3381800e6d228e222e495579b74c70e0bece0a0b7580": [
@@ -102900,7 +103046,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8084b26fecf646228133a4a215f10988135822b9ca689c0c4ff4d62a4cd4355c": [
@@ -102996,7 +103142,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "7e84d0e951ff89d4b60ebe145b9209427122e5f53d5f63772f03fd4ccd29ee72": [
@@ -103092,7 +103238,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "7929a69c2978ff4b7e21984f548f3458a1f796025f26cfce58bef44346a46900": [
@@ -103188,7 +103334,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "1eb2d966819da572ee4eca6395b7fcf5dadb66caa3a1ab5e3da323d54d1bbb88": [
@@ -103284,7 +103430,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "238ca3ef37659185f7831cc840aac86601b20a1fa6608566f0f9543a3bf7f003": [
@@ -103372,7 +103518,7 @@
             "9684a5dd09f3626292b0eeb8d33a40d3ee20170cbb38822099ce51219354bbd4"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "90431b6ba5de748e57a5d0b55e3241efa65bd6f3d4c5a78d64b2fd3802ed8c77": [
@@ -103460,7 +103606,7 @@
             "028fa84d1e386fa98d69afd4b3bbad28b3a42069b5e591d904cd94da97b7d130"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8912cdde0f15361ba92213c7aad069fc412199e4309821524207a9fbda6e9f09": [
@@ -103556,7 +103702,7 @@
             "017e14aa1a15c438e310c1f2dafda625f7a3b35f4b8e8a21bcccccbbe92ec57b"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "f31881a003e30cf1640cfc710a398a374ee85128adbc5ec4955d4f616e5ccd1c": [
@@ -103652,7 +103798,7 @@
             "0390f8241aaa1c2f7d48bb71195368811f3654ee51d1a07ccb4828b24e2ab3ee"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "483811f98e123523eea498aa287722843aa7189d9e2656efba64667bfcbaa7ac": [
@@ -103796,7 +103942,7 @@
             "5e10a795bc87c3fb44d4216a5f4a7106eab133f1b74ef5b03b94ed09e8baa11f"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "f1369fe71cea6c5a2aa8ed23888d367388abf807582c4b6b245f455bf03a7e2d": [
@@ -103868,7 +104014,7 @@
             "99a5c58c800cc773580fe6e4558f760de4858b419c2e8780a0fbbbcc323f00eb"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8b5fa1f8099beeef479d173e4c88f4b5de82de818257a0e919ce62afd6c9c0d9": [
@@ -103964,7 +104110,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "cbfa373487a9e66cf1b19df845f59bf5d1b1d26509ab80dbd33858ca1512bdab": [
@@ -104060,7 +104206,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "9978e2027f1f00da21c3c2fc3e96d1de30def0b9a2e8c2b07c9b4a6314bafbac": [
@@ -104156,7 +104302,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "a854b85ef42b19763d7af9e991ed77c8c8735fb2aab9d72c020e60b9cbb5fcc9": [
@@ -104252,7 +104398,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8b7b2226199de6887e6d4042177c9f058a200b7764b067d2218ad7a54cd021cd": [
@@ -104348,7 +104494,7 @@
             "fddd175aa25fb2590123a686aea8da58f948959a512501f7819c44b3c795c55e"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "25151b547933609966266fcf7f1c69aafa23eb807b4dc3132fce17f138907f1a": [
@@ -104436,7 +104582,7 @@
             "4782fd49d4a7998140c964efaf76fbe505bbe58413035f2773510fb7640cd13b"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "fac804c3c826f107b34b7ca344c6910ff37f5de80250811c6b932432c4f16f45": [
@@ -104532,7 +104678,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "fef3af5b7a19a2dc6672369492b9e54aab0c37319bae07126dec79655150ebff": [
@@ -104628,7 +104774,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "0f17b3b1a47c9be4163a59c00340f050a0d2223c3cfc75bc1c4768dc3cc3e0d4": [
@@ -104724,7 +104870,7 @@
             "bfdf01056a392ae70a894db67e34a2987ab040eb4d9b08cd9d1a741887bbf08c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "554f34e7711a0dd97ba30f04f127d4af750f2e63cf14a4e222e977113a4f2c2d": [
@@ -104820,7 +104966,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "a12d3a48542d5e81695cb36761188904c5852af809293398806e878128a033d8": [
@@ -104916,7 +105062,7 @@
             "062957ab8557a56693bb988a943f62eb7732ad23b202f243c785e4c504eadade"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "7e3ee0b7013e3c1ea185c52f00baecc09350d5bfa5d47b344c50f1fa5d92955b": [
@@ -105012,7 +105158,7 @@
             "37eb94efc7abb0d341025a0528ad8aabec137e29fa327faaaf9993dce2738d93"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "e8b417cbda1f144bf24d257d9c7b1b23c010f43ac6c211249a183b1a72a979b7": [
@@ -105108,7 +105254,7 @@
             "420b3ff7962aa0a4f2bb915f2cb4c01dbf85bf06cb9295b23813f081ebbcbb25"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "b0a7ff7502d82517d74e7320911d0a97038df8d9ddf31fbc08c896de3ba2a39e": [
@@ -105204,7 +105350,7 @@
             "93d24eb617b22ec8b6d03b1eeaf09f6157ea10b5565dca821928d3630d8f015c"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "da26c812d0ca671eb7dfa12e04964867fbd68b8b90da86252c71ccfffbba2563": [
@@ -105276,7 +105422,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "c2e46d1d56915a52c5940594ef5b6099af68932d7c2900c41c19bf0e2047459b": [
@@ -105348,7 +105494,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "e144364a7f5824250b1a74c329a819e5bb3d3fc74ebd9d05a1ef9b453e42e504": [
@@ -105420,7 +105566,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "03b300e9fd1ee44aba24b71c14b9b21b5ee707fbc6feccb2c709e4a6cb38e237": [
@@ -105532,7 +105678,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "0bd20c74167c1b1d487dfe9ef26967da860f75cb3f69408c9b1863b8fb0d8989": [
@@ -105644,7 +105790,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "c5b39c53c2baef277557f112d13e810fa44fc2cb36b18f9e1799702726fd05d1": [
@@ -105756,7 +105902,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "784bedc6dab98350cc6ad8d33a75c1ef9d5bb8a2af0bd992a345a8eec8c3e0a6": [
@@ -105868,7 +106014,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "f19097fb0b88622f9eb8133531c50c146a82619ee90eb6857cb1b437ed629357": [
@@ -105916,7 +106062,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "2defcc2cc95bdbe6439ddd32dc94095b2667a0724b4763aed5e985f8b3996424": [
@@ -105964,7 +106110,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "35d2c142a53d12bfe99bbb7199d5f441579380f44e67ce3f36e9a0f4e2541c17": [
@@ -106012,7 +106158,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "5a6b5a3e7cbaf0087b2504fce53a9ce77c0e7e649c9fb38f977fe897bf03d35a": [
@@ -106060,7 +106206,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "c19484d7a514e86a3e081b95924e627a8298cdad7629de3fb208a4ae13641cca": [
@@ -106132,7 +106278,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "2bec967668efb96a11d26d1f501251ea8a54de4689d1beb0b4272c2e39a9fa30": [
@@ -106204,7 +106350,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "0b59ff7e1092ea368f7e226692007a5b4773b0433c5368ddff2de29c85df4478": [
@@ -106276,7 +106422,7 @@
             "38dccc3d1e7f89b7bdd439e63a684c0605357719f1be7c127a2f862fac12ebec"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "912d36349ff07c4f58145d1058d2877bc8bf219ada5053620fda69e4bcd52b51": [
@@ -106388,7 +106534,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "576522e279aacb2a6f79638d86cf52a58b6fa678a566aa8ed404e18c73b36908": [
@@ -106500,7 +106646,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "9c1819b62e07fdbe320bab8a4d6d95c2c0c6eef89ef2f251929408948256f02b": [
@@ -106612,7 +106758,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8cfdfc3224b1aa14ce6a31fe7d4e8746249f2612e8d97126f4ca7b4fa74954e5": [
@@ -106724,7 +106870,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "fda9888ca96167555344dea8a0ddb99202c416d0da75110e6d29c6fb8e8835b2": [
@@ -106772,7 +106918,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "b91902ff245f558977f596de48ddbd77829599c3b63533952628ed6b8ac15c36": [
@@ -106820,7 +106966,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "5ba3272af375cc378313ee39e59e2a6dab3ae52a9ed3bf447099f006c9b5e921": [
@@ -106868,7 +107014,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "a15f5ced161525b938ec67baa49b7d542a5c0b769318a9355ed327c936a1e9b7": [
@@ -106916,7 +107062,7 @@
             "e2104ddc4c878c93ac5e4aeda0665cc145df49776a7cabcc28591f95f0573689"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "8744f3bff2100c957a82516ffe0b24e4d7c6827677f432a57fde1643703a6dd1": [
@@ -106964,7 +107110,7 @@
             "8290caad35a3b0683efbfce99e8af0b90fc6a81071a74a463af6579d69e3bfa2"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "def41714d016fad5783765db91f0d5e9d9509847e665aa8df7e1c21cc96451c3": [
@@ -107076,7 +107222,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "9608f15d761169d0854824198e87a53abb6c33ddb3d4ee96d2249c8ae23dfb43": [
@@ -107188,7 +107334,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "c64e170493118910cf5f05d2dfb96dcf83cf9381e9753ae2c013962b1fa44aa2": [
@@ -107236,7 +107382,7 @@
             "8290caad35a3b0683efbfce99e8af0b90fc6a81071a74a463af6579d69e3bfa2"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "2f25383fd691a2c4e898941bbb8965278ae0d98220508e2ed735f3a1f0576ff5": [
@@ -107348,7 +107494,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "5dba78da05ddce5b469bf56aa32d07456335ac0d0eb6e8a7b77cec6dd848f553": [
@@ -107460,7 +107606,7 @@
             "a4913e369413f4b806566a540737bc020d5fa1aa54894b2303e6b4f5e27f91a9"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "3bc8f140e2a9e2b207e2b4daa41252d8d37c9ab050a94e4cfdb59315f40e79db": [
@@ -114020,7 +114166,7 @@
             "de0254e1eb6f99e16cd3378d483590be53e3af34be089f9633f2ed829d5691e4"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "a457cfc410adcb6d38d5f1b188e9f42b2e735067e620ac242f5bd6b05e6cc314": [
@@ -114176,7 +114322,7 @@
             "989f1764d0f1d9f9920bdf3c84a61d6fb4e50a0ef73c29259714ae0f04a884cf"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "3b8b82ba0584d6120157b7b748eca7107ff0c22f61ecd95e72cdfb6159d826f1": [
@@ -114262,7 +114408,7 @@
             "bdab16d7b706a8b33a2d0444bbc30d3e521589a0d3de22e1fb1f76f23040697a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "b25e3f4215a934c701671689ec13e0dca760f29eeb3cf5c81e413c5845d14401": [
@@ -114324,7 +114470,7 @@
             "bdab16d7b706a8b33a2d0444bbc30d3e521589a0d3de22e1fb1f76f23040697a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "cfbdfaf09a9d292fb4f60970e283705492dd1e24c9a8abab44bc5acc219e2783": [
@@ -114418,7 +114564,7 @@
             "bdab16d7b706a8b33a2d0444bbc30d3e521589a0d3de22e1fb1f76f23040697a"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "121494c5b8a57f4e5300ac1f3ae4a246044c8d5cf16f6fb18319862af27ac231": [
@@ -114480,7 +114626,7 @@
             "efae10eddd966f8ed8c27743f14b32218b863fed0bd93cc29c3e132e7dd99c21"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "950e3e84ded18c8dcb3595427709980732046f9b4d63bae9385bf116683dbb61": [
@@ -114542,7 +114688,37 @@
             "bbc902838d7b9133468c4f67f172655f78d75bf7d0228cc5d9fe69850db63656"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "950e3e84ded18c8dcb3595427709980732046f9b4d63bae9385bf116683dbb61",
+        "number": "8410",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_8_Тип_сообщения_8410_v3.0.0_тест_16.09.25.docx",
+        "document_sha256": "21c9645ad076b5633fcc1100287ee6c9114290f969eb04e245f88a6901372332",
+        "document_version": "3.0.0",
+        "label_date": "16.09.2025",
+        "root": "paymentStatusRequest",
+        "namespace": "urn:ru:ecp:integration:vnim:paymentStatus:request:v3.0",
+        "resolved_schema_graph": "4685392a4137e54f6b73608ab5fc6a0ef3fa05df0e303b6f6b44cdf62b92b1bc",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusRequest.xsd",
+        "dependencies": [
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "PaymentStatusRequest.xsd",
+            "bbc902838d7b9133468c4f67f172655f78d75bf7d0228cc5d9fe69850db63656"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "775a97c1b7fa921551888b0b268972df764ad70d181f82e70689eb03304b77f8": [
@@ -114604,7 +114780,37 @@
             "f39cf1c29dfaddf6299788b2d39144a2d847f09719c8fd8533bc53fa2031c127"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "775a97c1b7fa921551888b0b268972df764ad70d181f82e70689eb03304b77f8",
+        "number": "11210",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_14_Тип_сообщения_11210_v3_0_0_тест_16.02.2026.docx",
+        "document_sha256": "bd9fe9e477a51c87869fc4628796ddeda855172771d275b5f8ab7fe02d4e76f8",
+        "document_version": "3.0.0",
+        "label_date": "16.02.2026",
+        "root": "eventLifeResult",
+        "namespace": "urn:ru:ecp:integration:proactive:eventLifeResult:v3.0",
+        "resolved_schema_graph": "798865a334b73740d9247515adcd02570385e8eadf68419c10b94868dc03343a",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/eventLife/EventLifeResult.xsd",
+        "dependencies": [
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "EventLifeResult.xsd",
+            "f39cf1c29dfaddf6299788b2d39144a2d847f09719c8fd8533bc53fa2031c127"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ],
     "918940371aec793bf431c2edc92db073b5b86513a7288f91b48b378040aee575": [
@@ -114666,7 +114872,1605 @@
             "197321d1ca54fa491c6afa5f83abc166637a900d97a15d0cf32b0c08c8f3f3d4"
           ]
         ],
-        "snapshot": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183"
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "918940371aec793bf431c2edc92db073b5b86513a7288f91b48b378040aee575",
+        "number": "10510",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_17_Тип_сообщения_10510_v3_0_0_тест_16.02.2026.docx",
+        "document_sha256": "2fcdd6b7164606d7fa74ab3e416203c66e6f414596d05c3ffebeeefbdcdaf04d",
+        "document_version": "3.0.0",
+        "label_date": "16.02.2026",
+        "root": "benefitResponseResult",
+        "namespace": "urn:ru:ecp:integration:proactive:responseResult:v3.0",
+        "resolved_schema_graph": "b2b92d0effa8729e480ef1d76ace7519101b23743cd815eb04b335f60923f700",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/proactive/BenefitResponseResult.xsd",
+        "dependencies": [
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "BenefitResponseResult.xsd",
+            "197321d1ca54fa491c6afa5f83abc166637a900d97a15d0cf32b0c08c8f3f3d4"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "c309841433aa07d06a6a753a05ae7ef3047937d092fd155f2a42d36085576de2": [
+      {
+        "revision_id": "c309841433aa07d06a6a753a05ae7ef3047937d092fd155f2a42d36085576de2",
+        "number": "1010",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_3_Тип_сообщения_1010_v3.1.1_тест_23.11.26.docx",
+        "document_sha256": "9003fd57b7d935e5d089ba6d18a1aec37429b0259debc104ec6fce34ed0d55c1",
+        "document_version": "3.1.1",
+        "label_date": "23.11.2026",
+        "root": "notice",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:v3.0",
+        "resolved_schema_graph": "7b83932e3a426c187b0ba698ca1a23eaa3c233faea1135c3c67dd25289799a4c",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/Notice.xsd",
+        "dependencies": [
+          [
+            "../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "c309841433aa07d06a6a753a05ae7ef3047937d092fd155f2a42d36085576de2",
+        "number": "1010",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_3_Тип_сообщения_1010_v3.1.1_тест_23.11.26.docx",
+        "document_sha256": "9003fd57b7d935e5d089ba6d18a1aec37429b0259debc104ec6fce34ed0d55c1",
+        "document_version": "3.1.1",
+        "label_date": "23.11.2026",
+        "root": "notice",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:v3.0",
+        "resolved_schema_graph": "7b83932e3a426c187b0ba698ca1a23eaa3c233faea1135c3c67dd25289799a4c",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/Notice.xsd",
+        "dependencies": [
+          [
+            "../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "b670a564844218835791b7bff1017e68c470777862b55afa3ebc74c7d318062c": [
+      {
+        "revision_id": "b670a564844218835791b7bff1017e68c470777862b55afa3ebc74c7d318062c",
+        "number": "32",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_4_Тип_сообщения_32_v3.1.1_тест_23.11.26.docx",
+        "document_sha256": "df0abd1e8ca6718c5ed9993f05c6ec8eab779e5a919181b51320a65278ebbb0b",
+        "document_version": "3.1.1",
+        "label_date": "23.11.2026",
+        "root": "noticeRequest",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:request:v3.0",
+        "resolved_schema_graph": "4b7028b81e7629b4f847927955670cd72d4ab7c18ca54e607e4ec7d7bdc72e5c",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeRequest/NoticeRequest.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "NoticeRequest.xsd",
+            "98b121b4e0457cdf27291e1b1ceb0b7af03938ca39a855b92ccd5551b61b2a3f"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "b670a564844218835791b7bff1017e68c470777862b55afa3ebc74c7d318062c",
+        "number": "32",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_4_Тип_сообщения_32_v3.1.1_тест_23.11.26.docx",
+        "document_sha256": "df0abd1e8ca6718c5ed9993f05c6ec8eab779e5a919181b51320a65278ebbb0b",
+        "document_version": "3.1.1",
+        "label_date": "23.11.2026",
+        "root": "noticeRequest",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:request:v3.0",
+        "resolved_schema_graph": "4b7028b81e7629b4f847927955670cd72d4ab7c18ca54e607e4ec7d7bdc72e5c",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeRequest/NoticeRequest.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "NoticeRequest.xsd",
+            "98b121b4e0457cdf27291e1b1ceb0b7af03938ca39a855b92ccd5551b61b2a3f"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "91bd8dd7ab7d22ad5de49ef7df666ee274b2e29a7ac77a82360c2d69183a072d": [
+      {
+        "revision_id": "91bd8dd7ab7d22ad5de49ef7df666ee274b2e29a7ac77a82360c2d69183a072d",
+        "number": "33",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_5_Тип_сообщения_33_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "9ae3f77be1715e01c2b376e5c46b08ab9299d02986fc4308aa364abc20c83e17",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "noticeResponse",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:response:v3.0",
+        "resolved_schema_graph": "e35726a581d8c7c1c37c24a0537fc433256734df3299807bbc3cf7f08fc8818b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeRequest/NoticeResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "NoticeResponse.xsd",
+            "7b6d96698496d675f02dc61028eae6b306c098838efb3ea923dc531e068d9f79"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "91bd8dd7ab7d22ad5de49ef7df666ee274b2e29a7ac77a82360c2d69183a072d",
+        "number": "33",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_5_Тип_сообщения_33_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "9ae3f77be1715e01c2b376e5c46b08ab9299d02986fc4308aa364abc20c83e17",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "noticeResponse",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:response:v3.0",
+        "resolved_schema_graph": "e35726a581d8c7c1c37c24a0537fc433256734df3299807bbc3cf7f08fc8818b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeRequest/NoticeResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "NoticeResponse.xsd",
+            "7b6d96698496d675f02dc61028eae6b306c098838efb3ea923dc531e068d9f79"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "1b3f7f79dfbae7bfecf523f27a98e4f2a940471776d8eba995293dd831c8425c": [
+      {
+        "revision_id": "1b3f7f79dfbae7bfecf523f27a98e4f2a940471776d8eba995293dd831c8425c",
+        "number": "34",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_6_Тип_сообщения_34_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "abb6d9a621a87eee4f13b7cda77cdfae88572254ef66c5b17f9d622ee479dc10",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "noticeResponseResult",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:responseResult:v3.0",
+        "resolved_schema_graph": "1683bf00a1429b4ecafa095a45120bab0617918d8a4dfbf513c9779db55a58c0",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeRequest/NoticeResponseResult.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "NoticeResponseResult.xsd",
+            "aff61fc9b4136ec2ddee3d06e079a0c4827564c148ad70e1726053bba0eb6a89"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "1b3f7f79dfbae7bfecf523f27a98e4f2a940471776d8eba995293dd831c8425c",
+        "number": "34",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_6_Тип_сообщения_34_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "abb6d9a621a87eee4f13b7cda77cdfae88572254ef66c5b17f9d622ee479dc10",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "noticeResponseResult",
+        "namespace": "urn:ru:ecp:integration:vnim:notice:responseResult:v3.0",
+        "resolved_schema_graph": "1683bf00a1429b4ecafa095a45120bab0617918d8a4dfbf513c9779db55a58c0",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeRequest/NoticeResponseResult.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "NoticeResponseResult.xsd",
+            "aff61fc9b4136ec2ddee3d06e079a0c4827564c148ad70e1726053bba0eb6a89"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "aa2a7e878fea61cf287da8762012e2effda7d1c0692cc165b3f6a52b8713fb37": [
+      {
+        "revision_id": "aa2a7e878fea61cf287da8762012e2effda7d1c0692cc165b3f6a52b8713fb37",
+        "number": "11000",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_7_Тип_сообщения_11000_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "4ab34b901de93504b77b86fbd794ba5653fc3c8156e4094a0d34e1f0453698bb",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "paymentStatusNotice",
+        "namespace": "urn:ru:ecp:integration:vnim:paymentStatusNotice:v3.0",
+        "resolved_schema_graph": "1e3b775e9d3b9d3f0c292b7d0304b2c0463f99dd68a92356a7ed935cd04b49f2",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/PaymentStatusNotice.xsd",
+        "dependencies": [
+          [
+            "../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "PaymentStatusNotice.xsd",
+            "c2703c1dd8aedfe379f54d56a42f999cce0fe98f10e73e7767445f4c036ef8a4"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "aa2a7e878fea61cf287da8762012e2effda7d1c0692cc165b3f6a52b8713fb37",
+        "number": "11000",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_7_Тип_сообщения_11000_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "4ab34b901de93504b77b86fbd794ba5653fc3c8156e4094a0d34e1f0453698bb",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "paymentStatusNotice",
+        "namespace": "urn:ru:ecp:integration:vnim:paymentStatusNotice:v3.0",
+        "resolved_schema_graph": "1e3b775e9d3b9d3f0c292b7d0304b2c0463f99dd68a92356a7ed935cd04b49f2",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/PaymentStatusNotice.xsd",
+        "dependencies": [
+          [
+            "../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "PaymentStatusNotice.xsd",
+            "c2703c1dd8aedfe379f54d56a42f999cce0fe98f10e73e7767445f4c036ef8a4"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "0c96d3615905da74e76073d7b70f76d35ffd286260b3dda8ca1a7d8e1ea37dc0": [
+      {
+        "revision_id": "0c96d3615905da74e76073d7b70f76d35ffd286260b3dda8ca1a7d8e1ea37dc0",
+        "number": "8510",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_9_Тип_сообщения_8510_v3.0.0_тест_16.09.25.docx",
+        "document_sha256": "3c7479b4f89acf8f1f66e548661c24dbfbc67ca058518dda3d2639b834e9f88f",
+        "document_version": "3.0.0",
+        "label_date": "16.09.2025",
+        "root": "paymentStatusResponse",
+        "namespace": "urn:ru:ecp:integration:vnim:paymentStatus:response:v3.0",
+        "resolved_schema_graph": "7938bac0753f3b023e634274cb560862e7cc3326d322db32ff3563170a0d5fac",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "PaymentStatusResponse.xsd",
+            "e744df5c6a41b92b03e022359302ff430632045a9f99bbc74e6fd14d9385be3c"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "0c96d3615905da74e76073d7b70f76d35ffd286260b3dda8ca1a7d8e1ea37dc0",
+        "number": "8510",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_9_Тип_сообщения_8510_v3.0.0_тест_16.09.25.docx",
+        "document_sha256": "3c7479b4f89acf8f1f66e548661c24dbfbc67ca058518dda3d2639b834e9f88f",
+        "document_version": "3.0.0",
+        "label_date": "16.09.2025",
+        "root": "paymentStatusResponse",
+        "namespace": "urn:ru:ecp:integration:vnim:paymentStatus:response:v3.0",
+        "resolved_schema_graph": "7938bac0753f3b023e634274cb560862e7cc3326d322db32ff3563170a0d5fac",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/paymentStatusRequest/PaymentStatusResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "PaymentStatusResponse.xsd",
+            "e744df5c6a41b92b03e022359302ff430632045a9f99bbc74e6fd14d9385be3c"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "e408ec7b71006888ad76455c6d3967182e48ba20fcfe1c31367ef248d1c81482": [
+      {
+        "revision_id": "e408ec7b71006888ad76455c6d3967182e48ba20fcfe1c31367ef248d1c81482",
+        "number": "125",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_10_Тип_сообщения_125_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "39011c6d293879908d8e0764788988a1032de68b15a0a871bd6a7f2edfa80703",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "refusal",
+        "namespace": "urn:ru:ecp:integration:vnim:refusal:v3.0",
+        "resolved_schema_graph": "4096142bffdaf401511cb6b2e9abf1a7ac45fc41222f07cd2cbc1727d6975574",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/Refusal.xsd",
+        "dependencies": [
+          [
+            "../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../type/Attachment.xsd",
+            "5aecac6847d85f9de20fa650df96bcc8277ab82c88e4d6ee8a6a14df2ca0a933"
+          ],
+          [
+            "../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "Refusal.xsd",
+            "54c35db30d4d247ffadcf0eb73eaa365334deb55d6d017db75c7a1bf3640d97d"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "e408ec7b71006888ad76455c6d3967182e48ba20fcfe1c31367ef248d1c81482",
+        "number": "125",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_10_Тип_сообщения_125_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "39011c6d293879908d8e0764788988a1032de68b15a0a871bd6a7f2edfa80703",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "refusal",
+        "namespace": "urn:ru:ecp:integration:vnim:refusal:v3.0",
+        "resolved_schema_graph": "4096142bffdaf401511cb6b2e9abf1a7ac45fc41222f07cd2cbc1727d6975574",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/Refusal.xsd",
+        "dependencies": [
+          [
+            "../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../type/Attachment.xsd",
+            "5aecac6847d85f9de20fa650df96bcc8277ab82c88e4d6ee8a6a14df2ca0a933"
+          ],
+          [
+            "../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "Notice.xsd",
+            "1fbba436e88de09c9dbeb3d8a4fa328e8ea01853152285d1fe651665909481db"
+          ],
+          [
+            "Refusal.xsd",
+            "54c35db30d4d247ffadcf0eb73eaa365334deb55d6d017db75c7a1bf3640d97d"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "99572d85a0ae6c57dcfa7a97f596feaf1386a84458907035ab33ab216933e560": [
+      {
+        "revision_id": "99572d85a0ae6c57dcfa7a97f596feaf1386a84458907035ab33ab216933e560",
+        "number": "10610",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_12_Тип_сообщения_10610_v3_0_0_тест_06.02.2026.docx",
+        "document_sha256": "41f787291f94ec86b0b18f0e69a20a58d6411d10651057e90c4ca9041edb8c46",
+        "document_version": "3.0.0",
+        "label_date": "06.02.2026",
+        "root": "noticeTermination05Response",
+        "namespace": "urn:ru:ecp:integration:vnim:noticeTermination05:response:v3.0",
+        "resolved_schema_graph": "cb5edfa82386e6411a3f1d41dc007e86a3ec6494fe17869b297a02055605702f",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/noticeTermination05/NoticeTermination05Response.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "NoticeTermination05Response.xsd",
+            "d89c4a1d012345c004c21459df0da39bac1870604d695de3ff2afe36cd59a04c"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "99572d85a0ae6c57dcfa7a97f596feaf1386a84458907035ab33ab216933e560",
+        "number": "10610",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_12_Тип_сообщения_10610_v3_0_0_тест_06.02.2026.docx",
+        "document_sha256": "41f787291f94ec86b0b18f0e69a20a58d6411d10651057e90c4ca9041edb8c46",
+        "document_version": "3.0.0",
+        "label_date": "06.02.2026",
+        "root": "noticeTermination05Response",
+        "namespace": "urn:ru:ecp:integration:vnim:noticeTermination05:response:v3.0",
+        "resolved_schema_graph": "cb5edfa82386e6411a3f1d41dc007e86a3ec6494fe17869b297a02055605702f",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeTermination05/NoticeTermination05Response.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "NoticeTermination05Response.xsd",
+            "d89c4a1d012345c004c21459df0da39bac1870604d695de3ff2afe36cd59a04c"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "c0fc61bbf350da26e3eed62d2e9ba80710499028fed2326c26e6c5a4bbf632e8": [
+      {
+        "revision_id": "c0fc61bbf350da26e3eed62d2e9ba80710499028fed2326c26e6c5a4bbf632e8",
+        "number": "10910",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_13_Тип_сообщения_10910_v3_0_3_тест_30.06.2026.docx",
+        "document_sha256": "8acaf87daf42fbc517e0da33344138b7c79239d5c86cd2fdff38903693b1315e",
+        "document_version": "3.0.3",
+        "label_date": "30.06.2026",
+        "root": "eventLife",
+        "namespace": "urn:ru:ecp:integration:proactive:eventLife:v3.0",
+        "resolved_schema_graph": "ea525833ac90cb3b4ef30f08f5d1a89c6487566fe8b34ebd1cafd8b435f7f54b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/eventLife/EventLife.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "EventLife.xsd",
+            "2a4285888b8d91ee0b21047f618c5da598fbae76a1fc5441ca63e81c98b32568"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "c0fc61bbf350da26e3eed62d2e9ba80710499028fed2326c26e6c5a4bbf632e8",
+        "number": "10910",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_13_Тип_сообщения_10910_v3_0_3_тест_30.06.2026.docx",
+        "document_sha256": "8acaf87daf42fbc517e0da33344138b7c79239d5c86cd2fdff38903693b1315e",
+        "document_version": "3.0.3",
+        "label_date": "30.06.2026",
+        "root": "eventLife",
+        "namespace": "urn:ru:ecp:integration:proactive:eventLife:v3.0",
+        "resolved_schema_graph": "ea525833ac90cb3b4ef30f08f5d1a89c6487566fe8b34ebd1cafd8b435f7f54b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/eventLife/EventLife.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "EventLife.xsd",
+            "2a4285888b8d91ee0b21047f618c5da598fbae76a1fc5441ca63e81c98b32568"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "0ad18af6774a2de92f2da4977655b3169776f32327bd44a858db7dcab7c7f2b2": [
+      {
+        "revision_id": "0ad18af6774a2de92f2da4977655b3169776f32327bd44a858db7dcab7c7f2b2",
+        "number": "10010",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_15_Тип_сообщения_10010_v3.1.0_тест_07.12.26.docx",
+        "document_sha256": "d676ff368bba96825e15e7af395de5fcd36e1e47d3a23dcfc47cb26f88ca0111",
+        "document_version": "3.1.0",
+        "label_date": "07.12.2026",
+        "root": "benefitRequest",
+        "namespace": "urn:ru:ecp:integration:proactive:benefitRequest:v3.0",
+        "resolved_schema_graph": "59cb266572d9e70ea5f8ff8bd6bf0e7a4bcf63dedb8770f834931b3bd214270c",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/proactive/BenefitRequest.xsd",
+        "dependencies": [
+          [
+            "../../dic/CauseRadiationExposure.xsd",
+            "17f469207defbac017c5b2b135eaa3109b1264373d8e7df1e69b7a4ff53f7303"
+          ],
+          [
+            "../../dic/ConditionsCalc.xsd",
+            "6fe405a627ce7f5326bc1f6daa0f437e69a52edd61e835c2f757b995f0156579"
+          ],
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/RegionRate.xsd",
+            "6e9cf11d0a5a9649d0c3a6955a650620131391ee2885bebca183930c3cb89a1c"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "BenefitRequest.xsd",
+            "af256e5cb84e7706cfc1002f404c7eeba74cb054b1e881b67fbcc1f392e7573c"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "0ad18af6774a2de92f2da4977655b3169776f32327bd44a858db7dcab7c7f2b2",
+        "number": "10010",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_15_Тип_сообщения_10010_v3.1.0_тест_07.12.26.docx",
+        "document_sha256": "d676ff368bba96825e15e7af395de5fcd36e1e47d3a23dcfc47cb26f88ca0111",
+        "document_version": "3.1.0",
+        "label_date": "07.12.2026",
+        "root": "benefitRequest",
+        "namespace": "urn:ru:ecp:integration:proactive:benefitRequest:v3.0",
+        "resolved_schema_graph": "59cb266572d9e70ea5f8ff8bd6bf0e7a4bcf63dedb8770f834931b3bd214270c",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/proactive/BenefitRequest.xsd",
+        "dependencies": [
+          [
+            "../../dic/CauseRadiationExposure.xsd",
+            "17f469207defbac017c5b2b135eaa3109b1264373d8e7df1e69b7a4ff53f7303"
+          ],
+          [
+            "../../dic/ConditionsCalc.xsd",
+            "6fe405a627ce7f5326bc1f6daa0f437e69a52edd61e835c2f757b995f0156579"
+          ],
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/RegionRate.xsd",
+            "6e9cf11d0a5a9649d0c3a6955a650620131391ee2885bebca183930c3cb89a1c"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "BenefitRequest.xsd",
+            "af256e5cb84e7706cfc1002f404c7eeba74cb054b1e881b67fbcc1f392e7573c"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "c300ea234898de617ef33f8cd677f83381164706c213cf492ac133e80b061c26": [
+      {
+        "revision_id": "c300ea234898de617ef33f8cd677f83381164706c213cf492ac133e80b061c26",
+        "number": "10110",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_16_Тип_сообщения_10110_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "4da2623168d9649214d8b12fdb5e9252971067a92cd5a9de9d73b05092f26a29",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "benefitResponse",
+        "namespace": "urn:ru:ecp:integration:proactive:benefitResponse:v3.0",
+        "resolved_schema_graph": "834a79b03af68db38280f7df1e5f09531d48d56037b314dedda0c5b7cf159e94",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/proactive/BenefitResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/CauseRadiationExposure.xsd",
+            "17f469207defbac017c5b2b135eaa3109b1264373d8e7df1e69b7a4ff53f7303"
+          ],
+          [
+            "../../dic/ChangeReasons.xsd",
+            "69aa361d1432271a8ed3f2889d29189f83449d9900a3f9d967892ecec1332b32"
+          ],
+          [
+            "../../dic/ConditionsCalc.xsd",
+            "6fe405a627ce7f5326bc1f6daa0f437e69a52edd61e835c2f757b995f0156579"
+          ],
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/RegionRate.xsd",
+            "6e9cf11d0a5a9649d0c3a6955a650620131391ee2885bebca183930c3cb89a1c"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "BenefitResponse.xsd",
+            "9c69cc40225d14a6728d5ad4d9d7192a78899ce922e88aa5e67c3c0d9d252f9e"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "c300ea234898de617ef33f8cd677f83381164706c213cf492ac133e80b061c26",
+        "number": "10110",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_16_Тип_сообщения_10110_v3.1.0_тест_23.11.26.docx",
+        "document_sha256": "4da2623168d9649214d8b12fdb5e9252971067a92cd5a9de9d73b05092f26a29",
+        "document_version": "3.1.0",
+        "label_date": "23.11.2026",
+        "root": "benefitResponse",
+        "namespace": "urn:ru:ecp:integration:proactive:benefitResponse:v3.0",
+        "resolved_schema_graph": "834a79b03af68db38280f7df1e5f09531d48d56037b314dedda0c5b7cf159e94",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/proactive/BenefitResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/CauseRadiationExposure.xsd",
+            "17f469207defbac017c5b2b135eaa3109b1264373d8e7df1e69b7a4ff53f7303"
+          ],
+          [
+            "../../dic/ChangeReasons.xsd",
+            "69aa361d1432271a8ed3f2889d29189f83449d9900a3f9d967892ecec1332b32"
+          ],
+          [
+            "../../dic/ConditionsCalc.xsd",
+            "6fe405a627ce7f5326bc1f6daa0f437e69a52edd61e835c2f757b995f0156579"
+          ],
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/RegionRate.xsd",
+            "6e9cf11d0a5a9649d0c3a6955a650620131391ee2885bebca183930c3cb89a1c"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "BenefitResponse.xsd",
+            "9c69cc40225d14a6728d5ad4d9d7192a78899ce922e88aa5e67c3c0d9d252f9e"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "5ffd7f17b078466f7e2a98ee615d79b3d2d17bc9a2c97a3dd3832e9bfa889b5c": [
+      {
+        "revision_id": "5ffd7f17b078466f7e2a98ee615d79b3d2d17bc9a2c97a3dd3832e9bfa889b5c",
+        "number": "32210",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_18_Тип_сообщения_32210_v3_0_1_тест_13.08.2026.docx",
+        "document_sha256": "0b338901c3a976822e4d3365ba25c2531dd0cb48788e4eb5b4f05f94f6ef02a2",
+        "document_version": "3.0.1",
+        "label_date": "13.08.2026",
+        "root": "insuredPersonSalaryProactive",
+        "namespace": "urn:ru:ecp:integration:proactive:salary:proactive:v3.0",
+        "resolved_schema_graph": "9233203c75f3edc258eaf60f6dcc4e69c10fee5fae25a065c3a608c71f9a8a53",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryProactive.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "InsuredPersonSalaryProactive.xsd",
+            "454319145666506173f460a2bc1cb03b458cfae58671c303aa5ea4a411259f36"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "5ffd7f17b078466f7e2a98ee615d79b3d2d17bc9a2c97a3dd3832e9bfa889b5c",
+        "number": "32210",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_18_Тип_сообщения_32210_v3_0_1_тест_13.08.2026.docx",
+        "document_sha256": "0b338901c3a976822e4d3365ba25c2531dd0cb48788e4eb5b4f05f94f6ef02a2",
+        "document_version": "3.0.1",
+        "label_date": "13.08.2026",
+        "root": "insuredPersonSalaryProactive",
+        "namespace": "urn:ru:ecp:integration:proactive:salary:proactive:v3.0",
+        "resolved_schema_graph": "9233203c75f3edc258eaf60f6dcc4e69c10fee5fae25a065c3a608c71f9a8a53",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryProactive.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "InsuredPersonSalaryProactive.xsd",
+            "454319145666506173f460a2bc1cb03b458cfae58671c303aa5ea4a411259f36"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "f2e1ff21aff0b6f57f6e9e0cad75f81489af172d0a7853388ff7708103a3c8dc": [
+      {
+        "revision_id": "f2e1ff21aff0b6f57f6e9e0cad75f81489af172d0a7853388ff7708103a3c8dc",
+        "number": "32010",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_19_Тип_сообщения_32010_v3_0_1_тест_30.06.2026.docx",
+        "document_sha256": "5af13af18d1e2500ffa188a51d8589490585f77b142541dc65338ed9e5c935e8",
+        "document_version": "3.0.1",
+        "label_date": "30.06.2026",
+        "root": "insuredPersonSalaryRequest",
+        "namespace": "urn:ru:ecp:integration:proactive:salary:request:v3.0",
+        "resolved_schema_graph": "3dac88bb49e17175e01d6910b4f8ff1a4756f14669e5c442060a4dbfd3f9014b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryRequest.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "InsuredPersonSalaryRequest.xsd",
+            "0d6b15952b7686001234d6cec30ef2d48f7469d20208d9651f8188c285ba7e2b"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "f2e1ff21aff0b6f57f6e9e0cad75f81489af172d0a7853388ff7708103a3c8dc",
+        "number": "32010",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_19_Тип_сообщения_32010_v3_0_1_тест_30.06.2026.docx",
+        "document_sha256": "5af13af18d1e2500ffa188a51d8589490585f77b142541dc65338ed9e5c935e8",
+        "document_version": "3.0.1",
+        "label_date": "30.06.2026",
+        "root": "insuredPersonSalaryRequest",
+        "namespace": "urn:ru:ecp:integration:proactive:salary:request:v3.0",
+        "resolved_schema_graph": "3dac88bb49e17175e01d6910b4f8ff1a4756f14669e5c442060a4dbfd3f9014b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryRequest.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "InsuredPersonSalaryRequest.xsd",
+            "0d6b15952b7686001234d6cec30ef2d48f7469d20208d9651f8188c285ba7e2b"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "2b5ec039ba2f63b99dd0d350da3422041eaa04ee7d4a78ab78d19aef466a4506": [
+      {
+        "revision_id": "2b5ec039ba2f63b99dd0d350da3422041eaa04ee7d4a78ab78d19aef466a4506",
+        "number": "32110",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_20_Тип_сообщения_32110_v3_0_1_тест_13.08.2026.docx",
+        "document_sha256": "fa5d9b5ba1bb1a32300feb99e35bff4f9850677d3811e3ff9a606d7eda63053d",
+        "document_version": "3.0.1",
+        "label_date": "13.08.2026",
+        "root": "insuredPersonSalaryResponse",
+        "namespace": "urn:ru:ecp:integration:proactive:salary:response:v3.0",
+        "resolved_schema_graph": "c99d6349faf4661ad1c0422412a82b63347c7bd5329d397aeadfe45466e85a8b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "InsuredPersonSalaryResponse.xsd",
+            "784c7bc8053dbd6678a620060e272803cab8e74547c7984a8e473e2419b5d176"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "2b5ec039ba2f63b99dd0d350da3422041eaa04ee7d4a78ab78d19aef466a4506",
+        "number": "32110",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_20_Тип_сообщения_32110_v3_0_1_тест_13.08.2026.docx",
+        "document_sha256": "fa5d9b5ba1bb1a32300feb99e35bff4f9850677d3811e3ff9a606d7eda63053d",
+        "document_version": "3.0.1",
+        "label_date": "13.08.2026",
+        "root": "insuredPersonSalaryResponse",
+        "namespace": "urn:ru:ecp:integration:proactive:salary:response:v3.0",
+        "resolved_schema_graph": "c99d6349faf4661ad1c0422412a82b63347c7bd5329d397aeadfe45466e85a8b",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/insuredPersonSalary/InsuredPersonSalaryResponse.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "InsuredPersonSalaryResponse.xsd",
+            "784c7bc8053dbd6678a620060e272803cab8e74547c7984a8e473e2419b5d176"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "531d5d7e233d845ce8a44b18cb88ac6d1961708719e3719e6bc13e49a464551c": [
+      {
+        "revision_id": "531d5d7e233d845ce8a44b18cb88ac6d1961708719e3719e6bc13e49a464551c",
+        "number": "12410",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_21_Тип_сообщения_12410_v3_0_0_тест_01.06.2026.docx",
+        "document_sha256": "db2f4e81809486be4148a17d14debffa27a080c06fddbc47caf1425279d1b492",
+        "document_version": "3.0.0",
+        "label_date": "01.06.2026",
+        "root": "proactiveExpireNotice",
+        "namespace": "urn:ru:ecp:integration:proactive:notice:proactiveExpireNotice:v3.0",
+        "resolved_schema_graph": "86529682229db6d4f8dc927ea11021b0de5d305ff84da99bba7deae38ae9440d",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/proactiveNotice/ProactiveExpireNotice.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "ProactiveExpireNotice.xsd",
+            "4a8978e69f8d025a4c7e52cda97a10f9c4861e29c321b33c52cbc822aaec56eb"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "531d5d7e233d845ce8a44b18cb88ac6d1961708719e3719e6bc13e49a464551c",
+        "number": "12410",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_21_Тип_сообщения_12410_v3_0_0_тест_01.06.2026.docx",
+        "document_sha256": "db2f4e81809486be4148a17d14debffa27a080c06fddbc47caf1425279d1b492",
+        "document_version": "3.0.0",
+        "label_date": "01.06.2026",
+        "root": "proactiveExpireNotice",
+        "namespace": "urn:ru:ecp:integration:proactive:notice:proactiveExpireNotice:v3.0",
+        "resolved_schema_graph": "86529682229db6d4f8dc927ea11021b0de5d305ff84da99bba7deae38ae9440d",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/proactiveNotice/ProactiveExpireNotice.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "ProactiveExpireNotice.xsd",
+            "4a8978e69f8d025a4c7e52cda97a10f9c4861e29c321b33c52cbc822aaec56eb"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
+      }
+    ],
+    "0a9e48a88ad8540aae37c376ee664490aecd594b74b524309a859bd315ee8545": [
+      {
+        "revision_id": "0a9e48a88ad8540aae37c376ee664490aecd594b74b524309a859bd315ee8545",
+        "number": "10710",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_22_Тип_сообщения_10710_v3_0_1_тест_22.07.2026.docx",
+        "document_sha256": "3b2c10a0c634324f2be7b846a781d20c3722113b50201e75dabd05e754d8bb99",
+        "document_version": "3.0.1",
+        "label_date": "22.07.2026",
+        "root": "proactiveNotification",
+        "namespace": "urn:ru:ecp:integration:proactive:notice:proactiveNotification:v3.0",
+        "resolved_schema_graph": "edffae5efd1fc564a3e6ce7941b6b3c8ad8c6b15a71d3df5ed0f62919d38c1ae",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip",
+        "archive_sha256": "1eb65c0184e9092b67e53b0ee2fe919bbc2e0de67669f7e2d30fb74e4917d8d8",
+        "schema_path": "XSD_07_12_2026/v3.0/vnim/proactiveNotice/proactiveNotification.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "proactiveNotification.xsd",
+            "30d9bd02a0dd67d7e7fb02aaf13e924ead150604e9284669cc7bbf760b568bda"
+          ]
+        ],
+        "snapshot": "a8f8e687afa4d629dcd53921990f44301e2ff3eee3d73213006e000267c9d602"
+      },
+      {
+        "revision_id": "0a9e48a88ad8540aae37c376ee664490aecd594b74b524309a859bd315ee8545",
+        "number": "10710",
+        "environment": "test",
+        "document_url": "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_22_Тип_сообщения_10710_v3_0_1_тест_22.07.2026.docx",
+        "document_sha256": "3b2c10a0c634324f2be7b846a781d20c3722113b50201e75dabd05e754d8bb99",
+        "document_version": "3.0.1",
+        "label_date": "22.07.2026",
+        "root": "proactiveNotification",
+        "namespace": "urn:ru:ecp:integration:proactive:notice:proactiveNotification:v3.0",
+        "resolved_schema_graph": "edffae5efd1fc564a3e6ce7941b6b3c8ad8c6b15a71d3df5ed0f62919d38c1ae",
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/proactiveNotice/proactiveNotification.xsd",
+        "dependencies": [
+          [
+            "../../dic/ExcludePeriodsType.xsd",
+            "00f9c51d0f2dba4e815fa02db510a533c03dcf9326c2b299733cd5cc2e61eff3"
+          ],
+          [
+            "../../dic/InsuredCategories.xsd",
+            "c5a2d5640638d097bc110091aff739e643dab4805f042929338f18d3a685e4a9"
+          ],
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../dic/TaxpayerStatusType.xsd",
+            "3905bcb7ec75e891174fb78472a1533d30eae27802173bfcb4baa8ff4d8598fd"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "../../type/Proactive.xsd",
+            "a0d79c9348152aef1c4fd8be4e608cf026b0316e80b0e5b4f67361e7a0fa5855"
+          ],
+          [
+            "proactiveNotification.xsd",
+            "30d9bd02a0dd67d7e7fb02aaf13e924ead150604e9284669cc7bbf760b568bda"
+          ]
+        ],
+        "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2"
       }
     ]
   },
@@ -128340,6 +130144,35 @@
           ]
         ]
       }
+    },
+    "b0771cba5af8839ad9e378ac156dcaeb5006a8a6abf787972b15ec929de60ca4": {
+      "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_11_Тип_сообщения_10410_v3.1.1_тест_23.12.26.docx": {
+        "archive_url": "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip",
+        "archive_sha256": "65869ef18049dfb363b983e60960ac74511b5296b2ac01db1c40d6a6fc75fd0d",
+        "schema_path": "XSD_23_12_2026/v3.0/vnim/noticeTermination05/NoticeTermination05Request.xsd",
+        "dependencies": [
+          [
+            "../../dic/OKSM.xsd",
+            "e18719ce2677e247a400213899012096039363f5addb54415d52ee72d4a824d0"
+          ],
+          [
+            "../../type/Common.xsd",
+            "b1245f2adcb8ee99cafedceabdef070c7097306eee544de124dd66005e627082"
+          ],
+          [
+            "../../type/Organization.xsd",
+            "7819f072d44b55914579fdd02019b598c90da67f9144426c257af715415da483"
+          ],
+          [
+            "../../type/Person.xsd",
+            "fb1466ec21759721101bebbc572a13918857a1a6907b9de609941a89c2639d94"
+          ],
+          [
+            "NoticeTermination05Request.xsd",
+            "e017746713b2f6974ad110a587a779130f6f7e7e3cc09b119e17ac83839b680b"
+          ]
+        ]
+      }
     }
   },
   "document_display": {
@@ -131016,7 +132849,32 @@
         }
       ],
       "text_replacements": {}
+    },
+    "b38a95123c64a5c3bdbc4cb5318691ca65e7054874ebfb433e227362deaa661d": {
+      "document_history": [
+        {
+          "version": "3.0.0",
+          "date": "06.02.2026",
+          "description": "Сформирована новая версия спецификации при переходе на Единую цифровую платформу СФР."
+        },
+        {
+          "version": "3.0.1",
+          "date": "30.03.2026",
+          "description": "Изменен список доступных значений для заполнения поля «Причина прекращения». Код «6» (замена на отпуск по БиР) изменен на код «8»."
+        },
+        {
+          "version": "3.1.0",
+          "date": "23.11.2026",
+          "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочник добавлено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. В блоке «Сведения о прекращении права» изменен формат поля «batchNo» - «Номер последнего первичного/перерасчетного документа в СФР» (добавлена возможность указания батч номера с префиксом «K_»). 3. В сообщение добавлен блок «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+        },
+        {
+          "version": "3.1.1",
+          "date": "23.12.2026",
+          "description": "1. В блоке «Сведения о прекращении права» изменен формат поля «holidType» - «Причина прекращения» (в справочнике исключено значение «9 - преждевременный выход на работу, при уходе за ребенком менее двух месяцев»). 2. Изменено описание блока «Сведения о реорганизации: для прекращения выплаты по правопредшественнику и продолжения выплаты по правопреемнику»."
+        }
+      ],
+      "text_replacements": {}
     }
   },
-  "checked_at": "2026-12-23T11:53:23.508721+00:00"
+  "checked_at": "2026-12-24T11:52:55.782472+00:00"
 }
