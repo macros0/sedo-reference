@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "generated_at": "2026-12-24T11:29:45.319556+00:00",
+  "generated_at": "2026-12-24T11:40:28.371971+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
     "state": "success",
@@ -31,30 +31,20 @@
   },
   "github": {
     "check": {
-      "state": "success",
-      "run_id": 51322659325,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/51322659325",
+      "state": "processing",
+      "run_id": 51577320213,
+      "url": "https://github.com/macros0/sedo-reference/actions/runs/51577320213",
       "run_attempt": 1,
-      "started_at": "2026-12-23T11:37:17Z",
-      "finished_at": "2026-12-23T12:51:42Z",
-      "started_at_utc": "2026-12-23T11:37:17.000000Z",
-      "finished_at_utc": "2026-12-23T12:51:42.000000Z"
+      "started_at": "2026-12-24T11:40:05Z",
+      "finished_at": null,
+      "started_at_utc": "2026-12-24T11:40:05.000000Z"
     },
     "versions": {
-      "count": 0,
-      "checked_at": "2026-12-23T11:53:23.508721+00:00",
-      "checked_at_utc": "2026-12-23T11:53:23.508721Z"
+      "count": null,
+      "checked_at": null
     },
     "publication": {
-      "state": "success",
-      "run_id": 51336703132,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/51336703132",
-      "run_attempt": 1,
-      "started_at": "2026-12-23T12:51:36Z",
-      "finished_at": "2026-12-23T14:16:42Z",
-      "started_at_utc": "2026-12-23T12:51:36.000000Z",
-      "finished_at_utc": "2026-12-23T14:16:42.000000Z",
-      "candidate_sha": "95935e97d1b33b73dad470abd0692dfd94ca8f56"
+      "state": "waiting"
     },
     "independent_publication": {
       "state": "success",
@@ -77,6 +67,6 @@
       "finished_at_utc": "2026-12-24T11:29:10.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-24T11:29:45.319556Z",
+  "generated_at_utc": "2026-12-24T11:40:28.371971Z",
   "errors": []
 }
