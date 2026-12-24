@@ -48,6 +48,69 @@
  // .github/workflows/check-sfr.yml. Moscow is UTC+3; visitor time zones do not apply.
  const dailyRuns={sourcecraft:{hour:4,minute:0},github:{hour:4,minute:17}};
  function nextRun(kind,now){const {hour,minute}=dailyRuns[kind],next=new Date(now);next.setUTCHours(hour,minute,0,0);if(next.getTime()<=now)next.setUTCDate(next.getUTCDate()+1);return date(next.getTime())}
+
+ // SourceCraft Raw requires a commit hash. The branch archive contains only status.json.
+ async function readSourcecraft(response){
+  const reader=response.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+  const archive=new Uint8Array(64*1024);
+  let length=0;
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   if(length+value.length>archive.length){
+    await reader.cancel();
+    throw new Error('SourceCraft status archive too large');
+   }
+   archive.set(value,length);
+   length+=value.length;
+  }
+  const decoder=new TextDecoder('utf-8',{fatal:true});
+  const field=(start,end)=>decoder.decode(archive.subarray(start,end)).split('\0')[0];
+  const directory=field(0,100);
+  const size=field(512+124,512+136).trim();
+  const end=1024+parseInt(size,8);
+  if(!/^[^/]+\/$/.test(directory)||archive[156]!==53||
+     field(512,612)!==directory+'status.json'||archive[512+156]!==48||
+     !/^[0-7]+$/.test(size)||end>length)throw new Error('Invalid SourceCraft status archive');
+  const {format,latest,last_success}=JSON.parse(decoder.decode(archive.subarray(1024,end)));
+  if(format!==1||!latest||!['success','processing','failure'].includes(latest.state)||
+     !/^\d+$/.test(latest.run_id)||!Number.isFinite(parseTimestamp(latest.started_at))||
+     latest.complete!==(latest.state==='success'))throw new Error('Invalid SourceCraft status');
+  const {state,run_id,started_at,finished_at,contours}=latest;
+  if(state!=='processing'&&!Number.isFinite(parseTimestamp(finished_at)))throw new Error('Invalid SourceCraft finish time');
+  if(!contours||typeof contours!=='object'||Array.isArray(contours)||
+     ['prod','test'].some(env=>{
+      const contour=contours[env];
+      if(!contour)return state==='success';
+      return !Number.isFinite(parseTimestamp(contour.observed_at))||!/^[0-9a-f]{64}$/.test(contour.content_id)||
+       ![true,false,null].includes(contour.changed);
+     }))throw new Error('Invalid SourceCraft contours');
+  return {state,run_id,started_at,finished_at,contours,last_success_at:last_success?.finished_at,
+   error:typeof latest.error==='string'?latest.error.slice(0,500):undefined,
+   url:'https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector'};
+ }
+
+ function newerSourcecraft(current,candidate){
+  if(!candidate)return current;
+  if(!current)return candidate;
+  const previous=Number(current.run_id),next=Number(candidate.run_id);
+  if(previous&&next&&previous!==next)return next>previous?candidate:current;
+  if(previous&&previous===next&&current.state!=='processing'&&current.state!=='unknown')return current;
+  const started=timestamp(current,'started_at');
+  return !Number.isFinite(started)||timestamp(candidate,'started_at')>=started?candidate:current;
+ }
+ function withSourcecraft(report,source){
+  if(report?.collector_source==='home'||!source)return report;
+  if(!report)return {format:1,sourcecraft:source,github:{}};
+  if(source===report.sourcecraft)return report;
+  const previous=report.sourcecraft.contours||{};
+  const pending=source.state==='success'&&report.github.check?.state==='success'&&
+   ['prod','test'].some(env=>previous[env]?.content_id?
+    previous[env].content_id!==source.contours?.[env]?.content_id:source.contours?.[env]?.changed===true);
+  const github=pending?{...report.github,check:{...report.github.check,state:'waiting'},versions:{}}:report.github;
+  return {...report,sourcecraft:source,github};
+ }
+
  function sourcecraftCard(sc,now){
   const contours=['prod','test'].map(env=>({env,...(sc.contours?.[env]||{})}));
   let sourceState=sc.state||'unknown';
@@ -123,7 +186,8 @@
    processing:'проверка или публикация ожидается',
    unknown:superseded?'опубликована другая версия справочника':'не все этапы подтверждены'
   }[tone];
-  return {tone,summary,updated:'Статус получен '+date(generated)+'. Фактический запуск может задержаться относительно расписания.',cards:[
+  const updated=Number.isFinite(generated)?'Отчёт GitHub от '+date(generated)+'.':'Отчёт GitHub временно недоступен.';
+  return {tone,summary,updated:updated+' Фактический запуск может задержаться относительно расписания.',cards:[
    sourceCard,
    {title:'Новые редакции · '+(labels[checkState]||labels.unknown),state:checkState,lines:[versionsText,...(versions.checked_at?['Проверено '+date(timestamp(versions,'checked_at'))]:[]),'Следующий забор по расписанию: '+nextRun('github',now)],url:check.url,link:'Открыть проверку GitHub'},
    {title:'GitHub Pages · '+(labels[pub.state]||labels.unknown),state:pub.state,lines:publicationLines,url:publicationURL,
@@ -157,12 +221,30 @@
     cards.append(box)
    }
   }
-  let busy=false,pollTimer;
+  let busy=false,pollTimer,latestSource;
   async function refresh(){
    if(busy||document.visibilityState==='hidden')return;
    clearTimeout(pollTimer);busy=true;button.disabled=true;
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-   try{const response=await fetcher('https://raw.githubusercontent.com/macros0/sedo-reference/automation-status/status.json?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!response.ok)throw new Error('status unavailable');render(model(await response.json()))}
+   try{
+    const options={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal};
+    const fetchStatus=async url=>{
+     const response=await fetcher(url+'?t='+Date.now(),options);
+     if(!response.ok)throw new Error('status unavailable');
+     return response;
+    };
+    const github=fetchStatus('https://raw.githubusercontent.com/macros0/sedo-reference/automation-status/status.json')
+     .then(response=>response.json());
+    const source=typeof DecompressionStream==='function'?
+     fetchStatus('https://codeload.sourcecraft.tech/alexey-sagitov/sedo-xsd-collector/tarball/refs/heads/status').then(readSourcecraft):null;
+    const [reportResult,sourceResult]=await Promise.allSettled([github,source]);
+    const report=reportResult.value;
+    if(!report&&!sourceResult.value)throw new Error('status unavailable');
+    const current=report?.sourcecraft;
+    const sourcecraft=newerSourcecraft(newerSourcecraft(current,latestSource),sourceResult.value);
+    latestSource=report?.collector_source!=='home'&&sourcecraft?.run_id?sourcecraft:undefined;
+    render(model(withSourcecraft(report,sourcecraft)));
+   }
    catch(_){render({tone:'unknown',summary:'Автообновление · статус временно недоступен',cards:[],updated:'Не удалось получить свежий статус. Данные справочника доступны; попробуйте обновить статус позже.'})}
    finally{
     clearTimeout(timer);busy=false;button.disabled=false;

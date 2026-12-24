@@ -1,6 +1,74 @@
 const {test,expect}=require('@playwright/test');
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
+const {gzipSync}=require('node:zlib');
+
+const sourceURL='https://codeload.sourcecraft.tech/alexey-sagitov/sedo-xsd-collector/tarball/refs/heads/status*';
+test.beforeEach(async({page})=>{
+ await page.route(sourceURL,route=>route.abort());
+});
+
+function statusArchive(latest){
+ const payload=Buffer.from(JSON.stringify({format:1,latest}));
+ const tar=Buffer.alloc(1024+Math.ceil(payload.length/512)*512+1024);
+ const directory='alexey-sagitov-sedo-xsd-collector-83b4dfa/';
+ tar.write(directory);
+ tar.write('5',156);
+ tar.write(directory+'status.json',512);
+ tar.write(payload.length.toString(8).padStart(11,'0'),512+124);
+ tar.write('0',512+156);
+ payload.copy(tar,1024);
+ return gzipSync(tar);
+}
+
+test('SourceCraft finishes between GitHub reports and the open tab updates automatically',async({page})=>{
+ const now=new Date('2026-12-24T04:03:00Z');
+ await page.clock.install({time:now});
+ await page.clock.pauseAt(new Date(+now+1000));
+ const start='2026-12-24T04:01:12Z',finish='2026-12-24T04:02:50Z';
+ const contour=key=>({observed_at:finish,content_id:key.repeat(64),changed:false});
+ const failed={run_id:'47',state:'failure',complete:false,started_at:'2026-12-23T04:01:13Z',
+  finished_at:'2026-12-23T04:02:41Z',error:'TimeoutError',contours:{prod:contour('a')}};
+ const report={format:1,generated_at:'2026-12-23T21:07:21Z',collector_source:'sourcecraft',sourcecraft:failed,
+  github:{check:{state:'success',finished_at:'2026-12-23T12:51:42Z'},versions:{count:0},publication:{state:'success'}}};
+ const success={run_id:'48',state:'success',complete:true,started_at:start,finished_at:finish,
+  contours:{prod:contour('a'),test:contour('b')}};
+ let archive=statusArchive({...success,contours:{prod:contour('a')}});
+ let githubOffline=false;
+ const headers={'access-control-allow-origin':'*'};
+ await page.route('https://raw.githubusercontent.com/macros0/sedo-reference/automation-status/status.json*',
+  route=>githubOffline?route.abort():route.fulfill({json:report,headers}));
+ await page.route(sourceURL,route=>route.fulfill({body:archive,headers}));
+ await page.goto('/site/');
+ const cards=page.locator('.automation-card');
+ const button=page.locator('#automation-refresh');
+ await expect(cards.first()).toContainText('TimeoutError');
+ await page.locator('#automation-summary').click();
+ archive=statusArchive({run_id:'48',started_at:start,state:'processing',complete:false,contours:{}});
+ await page.clock.runFor(60000);
+ await expect(cards.first()).toContainText('Выполняется');
+ archive=statusArchive(success);
+ await page.clock.runFor(60000);
+ await expect(cards.first()).toContainText('запуск № 48');
+ await expect(cards.first()).toContainText('Тестовый: 24.12.2026, 07:02 МСК · XSD без изменений');
+ await expect(page.locator('#automation-summary')).toContainText('успешно');
+ await expect(cards.nth(1)).toContainText('Новых редакций нет');
+ archive=statusArchive(failed);
+ await page.clock.runFor(60000);
+ await expect(button).toBeEnabled();
+ await expect(cards.first()).toContainText('запуск № 48');
+ archive=statusArchive({...success,run_id:'49',contours:{...success.contours,test:{...contour('c'),changed:true}}});
+ await page.clock.runFor(60000);
+ await expect(cards.nth(1)).toContainText('Ожидается обработка новых снимков SourceCraft');
+ githubOffline=true;
+ await page.clock.runFor(60000);
+ await expect(page.locator('#automation-note')).toContainText('Отчёт GitHub временно недоступен');
+ await expect(cards.first()).toContainText('запуск № 49');
+ githubOffline=false;
+ report.collector_source='home';
+ await page.clock.runFor(60000);
+ await expect(cards.first()).toContainText('Домашний сборщик');
+});
 
 test('published status uses the same instant in every card',async({page})=>{
  const reports=JSON.parse(execFileSync(process.env.SEDO_PYTHON||'python',
