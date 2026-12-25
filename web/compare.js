@@ -46,6 +46,19 @@ function loadComparisonData(revision){
 }
 function comparisonRoute(number,left,right){return new URLSearchParams({message:number,compare:"1",left,right}).toString()}
 function comparisonLabel(r){return "№ "+r.number+" · "+label(r)+" · "+r.revision_id.slice(0,8)}
+function setRevisionOptions(select,choices,selected,format){
+ for(const row of choices)select.add(new Option(format(row),row.revision_id));
+ const id=selected.display_revision_id||selected.revision_id;
+ if(choices.some(row=>row.revision_id===id)){
+  select.value=id;
+  return;
+ }
+ // A saved comparison or a journal link can refer to a superseded schema.
+ const historical=new Option("Из истории · "+comparisonLabel(selected),selected.revision_id);
+ historical.disabled=true;
+ select.add(historical);
+ select.value=selected.revision_id;
+}
 function canCompareTypes(a,b){return a===b||(catalog.message_transitions?.pairs||[]).some(p=>p.previous===a&&p.current===b||p.previous===b&&p.current===a)}
 function comparisonPool(m){
  const numbers=new Set([m.number]);
@@ -107,8 +120,8 @@ async function renderComparison(m,params,applied=false,view=null){
  const controls=node("div","compare-controls"),selectors=[];
  for(const [caption,selected] of [["Было",left],["Стало",right]]){
   const wrap=node("label","",caption),select=node("select");
-  for(const r of ready)select.add(new Option(comparisonLabel(r),r.revision_id));
-  select.value=selected.display_revision_id||selected.revision_id;wrap.append(select);controls.append(wrap);selectors.push(select);
+  setRevisionOptions(select,ready,selected,comparisonLabel);
+  wrap.append(select);controls.append(wrap);selectors.push(select);
  }
  const switchSides=node("button","swap","Поменять местами");switchSides.type="button";
  switchSides.onclick=()=>{location.hash=comparisonRoute(m.number,rightId,leftId)};controls.append(switchSides);section.append(controls);

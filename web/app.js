@@ -19,6 +19,9 @@ for(const r of [...catalog.revisions,...catalog.registry,...documentSourceRows])
  else if(documentSourceRows.has(r))m.documents.push(r);
  else m.rows.push(r);
 }
+// Cards, selectors and comparison defaults use the same editions.
+// Direct links and journal events resolve against the complete catalog.
+for(const m of messages.values())m.revisions=latestDocumentEditions(m.revisions);
 const route=(number,env,rev,field)=>new URLSearchParams(Object.fromEntries(Object.entries({message:number,env,rev,field}).filter(([,v])=>v))).toString();
 const go=(number,env,rev,field)=>{location.hash=route(number,env,rev,field)};
 function anchor(text,hash,cls){const a=node("a",cls,text);a.href="#"+hash;return a}
@@ -482,7 +485,7 @@ function renderMessages(){
   if(modules.length)a.append(node("span","meta",modules.join(" · ")));
   const badges=node("div","badges");
   for(const e of ["prod","test"])if(catalogRows(m,e).length)badges.append(node("span","badge "+e,envNames[e]));
-  const readyCount=latestDocumentEditions(m.revisions.filter(r=>r.ready&&(!env||r.environment===env))).length;
+  const readyCount=m.revisions.filter(r=>r.ready&&(!env||r.environment===env)).length;
   a.append(badges,node("span","meta",readyCount?"Редакций с деревом · "+readyCount:"Документация"));
   card.append(a);const replacement=replacementNotice(m,env,true);if(replacement)card.append(replacement);$("messages").append(card)
  }
@@ -523,8 +526,7 @@ function renderVersions(m,env){
  const grid=node("div","versions-grid");section.append(grid);
  for(const e of ["prod","test"]){
   const panel=node("div","version-panel");panel.append(node("h2","",envNames[e]+" контур"));grid.append(panel);
-  const allRevisions=m.revisions.filter(r=>r.environment===e);
-  const revisions=latestDocumentEditions(allRevisions).sort(newestEditionFirst);
+  const revisions=m.revisions.filter(r=>r.environment===e).sort(newestEditionFirst);
   const represented=new Set(revisions.flatMap(r=>editionSources(r).map(sourceIdentity)));
   const documents=m.documents.filter(r=>r.environment===e);
   const observations=new Map();
@@ -674,11 +676,12 @@ function renderRoute(){
  const pair=comparisonDefaults(m),other=m.revisions.find(x=>x.ready&&x.revision_id!==(r.display_revision_id||rev));
  if(other){const link=anchor("Сравнить с другой редакцией",comparisonRoute(number,rev,pair.right===(r.display_revision_id||rev)?other.revision_id:pair.right),"source");link.id="compare-from-viewer";$("doc-source").after(link)}
  const select=$("revision-switch");select.replaceChildren();
- for(const x of m.revisions.filter(r=>r.ready)){
-  const duplicates=m.revisions.filter(y=>y.ready&&label(y)===label(x)).length>1;
-  select.add(new Option(label(x)+(duplicates?' · '+x.revision_id.slice(0,8):''),x.revision_id));
- }
- select.value=r.display_revision_id||rev;select.onchange=()=>{const x=m.revisions.find(r=>r.revision_id===select.value);go(number,x.environment,x.revision_id)};
+ const choices=m.revisions.filter(row=>row.ready);
+ setRevisionOptions(select,choices,r,x=>{
+  const duplicates=choices.filter(y=>label(y)===label(x)).length>1;
+  return label(x)+(duplicates?' · '+x.revision_id.slice(0,8):'');
+ });
+ select.onchange=()=>{const x=choices.find(row=>row.revision_id===select.value);if(x)go(number,x.environment,x.revision_id)};
  const src=editionUrl(r,field);
  if(loadedRevision!==rev||$("frame").getAttribute("src")!==src){$("frame").src=src;loadedRevision=rev}
  document.title="СЭДО "+number+" · "+label(r);

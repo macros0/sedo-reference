@@ -38,10 +38,41 @@ test('a renamed source of the same schema remains searchable in its own contour'
  }
 });
 
+test('10010 lists the latest schema in both selectors and keeps historical links exact',async({page})=>{
+ const rows=catalog.revisions.filter(r=>r.number==='10010'&&r.environment==='test'&&r.document_version==='3.0.4');
+ const older=rows.find(r=>r.archive_url.endsWith('/XSD_13_08_2026.zip'));
+ const latest=rows.find(r=>r.archive_url.endsWith('/VNIM_XSD_23_11_2026.zip'));
+ const choices=page.locator('.compare-controls select');
+ const viewer=page.locator('#revision-switch');
+ const check=async select=>{
+  await expect(select.locator('option[value="'+latest.revision_id+'"]')).toHaveCount(1);
+  await expect(select.locator('option[value="'+older.revision_id+'"]')).toHaveCount(0);
+ };
+ await page.goto('/site/#message=10010&compare=1');
+ await expect(choices).toHaveCount(2);
+ for(const select of await choices.all()){
+  await check(select);
+  await expect(select.locator('option').filter({hasText:'№ 100 ·'})).toHaveCount(2);
+ }
+ await page.goto('/site/#message=10010&env=test&rev='+latest.revision_id);
+ await check(viewer);
+ await page.goto('/site/#message=10010&env=test&rev='+older.revision_id);
+ await expect(viewer).toHaveValue(older.revision_id);
+ await expect(viewer.locator('option:checked')).toContainText('Из истории');
+ await expect(page.locator('#frame')).toHaveAttribute('src',new RegExp(older.revision_id));
+ await page.goto('/site/#message=10010&compare=1&left='+older.revision_id+'&right='+latest.revision_id);
+ await expect(choices.first()).toHaveValue(older.revision_id);
+ await expect(choices.first().locator('option:checked')).toBeDisabled();
+ await check(choices.last());
+ await expect(page.locator('.compare-sources a[href*="rev='+older.revision_id+'"]')).toHaveCount(1);
+ await choices.first().selectOption(latest.revision_id);
+ await check(choices.first());
+});
+
 test('comparison selectors preserve historical workbook IDs and saved mappings on return',async({page})=>{
  const {Workbook}=require('../../web/vendor/exceljs.min.js');
  const editions=catalog.revisions.filter(r=>r.number==='14');
- const canonical=env=>editions.find(r=>r.environment===env&&r.revision_id===r.display_revision_id);
+ const canonical=env=>editions.find(r=>r.environment===env&&r.listed_now&&r.revision_id===r.display_revision_id);
  const historical=env=>editions.find(r=>r.environment===env&&r.revision_id!==r.display_revision_id);
  await page.goto('/site/');
  for(const side of [0,1]){
