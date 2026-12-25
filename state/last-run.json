@@ -1,38 +1,15 @@
 {
   "status": "ok",
-  "started_at": "2026-12-24T11:40:56.615774+00:00",
-  "observed_at": "2026-12-24T11:52:55.782472+00:00",
+  "started_at": "2026-12-25T11:38:33.282069+00:00",
+  "observed_at": "2026-12-25T11:50:49.952484+00:00",
   "errors": [],
   "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2",
-  "previous": "9f4c4bee36be7b9a62284339419ee0c7c0e1d554a04538fcbd65f3686c6fd183",
+  "previous": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2",
   "files": 107,
   "diff": {
-    "added": [
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_23_12_2026.zip"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_11_Тип_сообщения_10410_v3.1.1_тест_23.12.26.docx"
-      ]
-    ],
-    "removed": [
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/VNIM_XSD_07_12_2026.zip"
-      ],
-      [
-        "test",
-        "https://lk-test.fss.ru/specs_sedo/Приложение_10_ВНиМ_ССВ_Том_11_Тип_сообщения_10410_v3.1.0_тест_23.11.26.docx"
-      ]
-    ],
-    "changed": [
-      [
-        "prod",
-        "https://lk.sfr.gov.ru/mchd.html"
-      ]
-    ]
+    "added": [],
+    "removed": [],
+    "changed": []
   },
   "collector_replay": [
     {
