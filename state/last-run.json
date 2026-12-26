@@ -1,15 +1,24 @@
 {
   "status": "ok",
-  "started_at": "2026-12-25T11:38:33.282069+00:00",
-  "observed_at": "2026-12-25T11:50:49.952484+00:00",
+  "started_at": "2026-12-26T11:05:14.031675+00:00",
+  "observed_at": "2026-12-26T11:17:01.575439+00:00",
   "errors": [],
-  "snapshot": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2",
+  "snapshot": "8c5e09f9144acaf8522f3e2622b31aa065ee4dc89db8d82641938078dd634e77",
   "previous": "d06f7ee8113a8e98ab2aff1d617e8fb1a55a4d36199d10819668125ad71c98c2",
   "files": 107,
   "diff": {
     "added": [],
     "removed": [],
-    "changed": []
+    "changed": [
+      [
+        "prod",
+        "https://lk.sfr.gov.ru/eln.html"
+      ],
+      [
+        "prod",
+        "https://lk.sfr.gov.ru/mchd.html"
+      ]
+    ]
   },
   "collector_replay": [
     {
