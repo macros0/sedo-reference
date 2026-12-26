@@ -1,32 +1,17 @@
 {
   "format": 1,
-  "generated_at": "2026-12-25T19:15:30.408070+00:00",
+  "generated_at": "2026-12-26T10:51:59.510421+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
-    "state": "success",
-    "started_at": "2026-12-25T04:01:25.391167+00:00",
-    "finished_at": "2026-12-25T04:04:11.880477+00:00",
-    "contours": {
-      "prod": {
-        "content_id": "9b194ccd99775c37a0f925ce0436a44101040de33820daac069b945e54f38e68",
-        "source_count": 9,
-        "observed_at": "2026-12-25T04:03:20.997325+00:00",
-        "changed": false,
-        "observed_at_utc": "2026-12-25T04:03:20.997325Z"
-      },
-      "test": {
-        "content_id": "ac0456e88bfc66e4fb9cfe973a9b663de8c4dba2de67e6ade7f981f7385a7f6f",
-        "source_count": 9,
-        "observed_at": "2026-12-25T04:04:11.815181+00:00",
-        "changed": false,
-        "observed_at_utc": "2026-12-25T04:04:11.815181Z"
-      }
-    },
-    "run_id": "49",
+    "state": "failure",
+    "started_at": null,
+    "finished_at": "2026-12-26T04:01:25.493830+00:00",
+    "contours": {},
+    "run_id": "50",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
     "last_success_at": "2026-12-25T04:04:11.880477+00:00",
-    "started_at_utc": "2026-12-25T04:01:25.391167Z",
-    "finished_at_utc": "2026-12-25T04:04:11.880477Z",
+    "error": "Сбор не завершён успешно: skipped",
+    "finished_at_utc": "2026-12-26T04:01:25.493830Z",
     "last_success_at_utc": "2026-12-25T04:04:11.880477Z"
   },
   "github": {
@@ -77,6 +62,6 @@
       "finished_at_utc": "2026-12-25T19:14:49.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-25T19:15:30.408070Z",
+  "generated_at_utc": "2026-12-26T10:51:59.510421Z",
   "errors": []
 }
