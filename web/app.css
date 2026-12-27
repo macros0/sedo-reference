@@ -157,6 +157,72 @@
  .edition-details {min-width:145px}
 }
 .header-tools {flex-wrap:wrap}
+.flow-links,.flow-actions,.flow-source {
+ display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap
+}
+.flow-links {margin:16px 0;font-size:14px}
+.flow-preview {display:inline-block;margin-left:10px;color:var(--muted)}
+.flow-controls {display:grid;grid-template-columns:1fr 2fr 2fr;gap:14px}
+.flow-controls label {min-width:0}
+.flow-actions {margin:14px 0;align-items:center}
+.flow-actions .journal-toggle,.flow-actions .recommendation-copy,.flow-actions .open {margin:0}
+#flows {max-width:1060px;margin:auto;overflow-wrap:anywhere}
+#flows summary {cursor:pointer;color:var(--green);font-weight:600}
+.flow-results a,.flow-review>a {display:block;padding:7px 0}
+.flow-results:not(:empty) {padding:12px 18px;margin:12px 0;background:white;border-radius:8px}
+.flow-scenario {background:white;border:1px solid var(--line);border-radius:12px;padding:20px 30px;margin:18px 0}
+.flow-scenario h2 {margin:0}
+.flow-env {font-size:13px}
+.flow-branch {margin:22px 0}
+.flow-branch h3 {font-size:17px;margin:0 0 8px}
+.flow-actors {display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted)}
+.flow-step {--arrow:#006b60;text-align:center;border-inline:1px solid var(--line);margin:0 8px;padding:8px 0 6px}
+.flow-step.outgoing {--arrow:#185e9d}
+.flow-caption {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:0 12px}
+.flow-caption .meta,.flow-caption .source {margin:0}
+.flow-number {font:600 16px Consolas,monospace;color:var(--arrow);padding:4px 8px;border-radius:5px;background:color-mix(in srgb,var(--arrow) 9%,white)}
+.flow-old {font-size:13px}
+.flow-caption [aria-current] {background:#ffe5a0;color:#603f00;outline:2px solid #c28303;padding:5px 8px;border-radius:5px}
+.flow-note {font-size:13px;padding:0 10px}
+.flow-arrow {position:relative;height:2px;background:var(--arrow);margin:10px 0}
+.flow-arrow::after {content:"";position:absolute;left:1px;top:-4px;width:8px;height:8px;border:solid var(--arrow);border-width:0 0 2px 2px;transform:rotate(45deg)}
+.outgoing .flow-arrow::after {left:auto;right:1px;transform:rotate(225deg)}
+.flow-step details {font-size:13px;margin:0 14px;text-align:left}
+.flow-step summary {width:fit-content;margin:auto}
+.flow-source {padding:6px 0;border-bottom:1px solid var(--line)}
+.flow-source .meta {width:100%;margin:0}
+.flow-source .source {margin:0}
+.flow-notes {border-left:3px solid var(--line);padding-left:14px;font-size:14px}
+.flow-review {background:#fff8e8;color:#714f0b;padding:12px 16px;margin:12px 0;border-radius:6px}
+.flow-print {display:none}
+@media(max-width:720px){
+ .flow-controls {grid-template-columns:1fr}
+ .flow-scenario {padding:14px 10px}
+ .flow-caption {font-size:14px}
+ .flow-actions {gap:8px 12px}
+ .flow-actions button {max-width:100%}
+}
+@media print {
+ @page {size:A4;margin:12mm}
+ body:has(.flow-print) main {padding:0}
+ body:has(.flow-print) {background:white}
+ body:has(.flow-print) header,body:has(.flow-print) footer,body:has(.flow-print) main>:not(#flows),
+ #flows:has(.flow-print)>:not(.flow-print),.flow-print details,.flow-print .source {display:none}
+ .flow-print {display:block;print-color-adjust:exact}
+ .flow-print .flow-scenario {border:0;padding:0;margin:0;break-before:page;font-size:12px}
+ .flow-print .flow-scenario:first-child {break-before:auto}
+ .flow-print .flow-branch,.flow-print .flow-notes {break-inside:avoid}
+ .flow-print .flow-branch {margin:8px 0}
+ .flow-print .flow-branch h3 {margin:0 0 3px;font-size:14px}
+ .flow-print .flow-actors {font-size:11px}
+ .flow-print .flow-caption {font-size:12px}
+ .flow-print .flow-note {margin:2px 0}
+ .flow-print .flow-step {padding:3px 0}
+ .flow-print .flow-note,.flow-print .flow-notes {font-size:12px}
+ .flow-print .flow-number {font-size:13px}
+ .flow-print .flow-arrow {margin:6px 0}
+ .flow-print a {text-decoration:none}
+}
 .version-panel .source {overflow-wrap:anywhere; max-width:100%}
 .document-change-history,.schema-review-notes{margin:8px 0}
 :is(.document-change-history,.schema-review-notes)>summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--green)}

@@ -15,9 +15,10 @@ from source_provenance import publish_sources
 from edition_groups import (group_editions, display_updates, source_updates, prepare_observed_sources,
                             display_document_sources)
 from observation_time import observation_clock
+from message_flows import load_flows
 from xsd_bundle import publish_bundles
 HERE=Path(__file__).resolve().parent
-SITE_ASSETS=("review-journal.js","app.js","app.css","automation-status.js","compare-core.js","compare.js","comparison-export.js","mapping-draft.js","mapping-editor.js","comparison-mapping.js","vendor/exceljs.min.js","vendor/exceljs-LICENSE","vendor/README.md","journal.js","message-transitions.js","favicon.svg","validation.js","validation-core.js","validation-frame.js","validation-worker.js","validation-paths.js","validation-source.js","validation-messages.js","vendor/xmllint/xmllint-browser.mjs","vendor/xmllint/xmllint.wasm","vendor/xmllint/COPYING","vendor/xmllint/README.md")
+SITE_ASSETS=("message-flows.js","review-journal.js","app.js","app.css","automation-status.js","compare-core.js","compare.js","comparison-export.js","mapping-draft.js","mapping-editor.js","comparison-mapping.js","vendor/exceljs.min.js","vendor/exceljs-LICENSE","vendor/README.md","journal.js","message-transitions.js","favicon.svg","validation.js","validation-core.js","validation-frame.js","validation-worker.js","validation-paths.js","validation-source.js","validation-messages.js","vendor/xmllint/xmllint-browser.mjs","vendor/xmllint/xmllint.wasm","vendor/xmllint/COPYING","vendor/xmllint/README.md")
 def packed(value):
     return json.dumps(value,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
 
@@ -177,6 +178,7 @@ restoreField();
         rid=r["revision_id"];r["ready"]=statuses.get(rid,{}).get("status")=="ready"
         if r["ready"]:
             r["schema_review"]=compare_revision(r,field_cache[rid],HERE/"state"/"objects")
+    load_flows(HERE, catalog, field_cache)
     catalog=group_editions(catalog,field_cache.__getitem__)
     for row in catalog.get('revoked_revisions', []):
         if not re.fullmatch(r'[0-9a-f]{64}', row['revision_id']):

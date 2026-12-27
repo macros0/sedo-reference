@@ -16,7 +16,7 @@ class Element{
  get childNodes(){return this.children}
 }
 const walk=e=>[e,...e.children.flatMap(walk)],node=(tag,cls='',text='')=>new Element(tag,cls,text);
-const shell=node('root');for(const id of ['catalog','versions','viewer','comparison','updates','import-help','error','crumbs','message-query','catalog-env','catalog-current-only','count','messages','viewer-replacement','view-title','view-desc','doc-source','doc-download','manual-source','revision-switch','frame']){const e=node(id==='frame'?'iframe':'div');e.id=id;shell.append(e)}
+const shell=node('root');for(const id of ['flows','flows-link','catalog','versions','viewer','comparison','updates','import-help','error','crumbs','message-query','catalog-env','catalog-current-only','count','messages','viewer-replacement','view-title','view-desc','doc-source','doc-download','manual-source','revision-switch','frame']){const e=node(id==='frame'?'iframe':'div');e.id=id;shell.append(e)}
 const revision=(id,environment)=>({revision_id:id,display_revision_id:id,number:'14',environment,title:'Найдены ошибки',ready:true,status:'matched',listed_now:true,document_version:'3.1',label_date:'12.12.2024',document_url:'https://example.test/service.docx',document_download:'documents/service.docx',document_filename:'service.docx',schema_download:'schemas/'+id+'.zip',schema_filename:'sedo-'+id+'-xsd.zip',validation_download:'schemas/'+id+'.validation.json.gz',validation_sha256:'2'.repeat(64)});
 const p=revision('prod-first','prod'),t=revision('test-first','test');
 for(const r of [p,t])r.edition_sources=['3.1','5.5','2.22'].map((v,i)=>({...r,document_version:v,document_url:'https://example.test/source-'+i+'.docx',document_download:'documents/source-'+i+'.docx'}));

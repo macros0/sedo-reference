@@ -523,6 +523,7 @@ function renderVersions(m,env){
  actions.append(anchor("Журнал сообщения",updatesRoute(m.number,env),"message-updates"));
  section.append(actions);
  appendRecommendations(actions,m.number);
+ if(catalog.message_flows)SedoFlows.appendLinks(section,m.number,env);
  const grid=node("div","versions-grid");section.append(grid);
  for(const e of ["prod","test"]){
   const panel=node("div","version-panel");panel.append(node("h2","",envNames[e]+" контур"));grid.append(panel);
@@ -613,12 +614,21 @@ function openValidationField(revision,path){
 }
 let loadedRevision=null;
 function renderRoute(){
+ $("flows").hidden=true;
+ $("flows-link").hidden=!catalog.message_flows;
  window.SedoValidator?.dispose();
  const journal=document.getElementById("review-journal");if(journal)journal.hidden=true;
  const recommendations=document.getElementById("recommendation-journal");if(recommendations)recommendations.hidden=true;
  const p=new URLSearchParams(location.hash.slice(1)),number=p.get("message"),env=p.get("env"),rev=p.get("rev"),field=p.get("field");
  for(const id of ["catalog","versions","viewer","comparison","updates","import-help","error"])$(id).hidden=true;
  $("crumbs").replaceChildren(anchor("Все сообщения",""));
+ if(p.has("flows")&&catalog.message_flows){
+  $("flows").hidden=false;
+  $("crumbs").append(node("span","","/"),node("span","","Схема взаимодействия"));
+  document.title="Схема взаимодействия · СЭДО";
+  SedoFlows.mount($("flows"),p);
+  return;
+ }
  if(p.has("remarks")){
   let section=document.getElementById("review-journal");
   if(!section){section=node("section");section.id="review-journal";$("versions").after(section)}
@@ -655,7 +665,7 @@ function renderRoute(){
  const r=catalog.revisions.find(r=>r.number===number&&r.revision_id===rev&&r.environment===env);
  if(!r||!r.ready){document.title="Редакция недоступна · СЭДО";$("error").hidden=false;$("error").replaceChildren(node("h1","","Редакция недоступна"),anchor("Посмотреть доступные редакции",route(number,env)));return}
  $("viewer").hidden=false;$("crumbs").append(node("span","","/"),node("span","",label(r)));
- const warning=$("viewer-replacement");if(warning){warning.replaceChildren();const replacement=replacementNotice(m,env);if(replacement)warning.append(replacement);appendRelatedComparisons(warning,m,env)}
+ const warning=$("viewer-replacement");if(warning){warning.replaceChildren();if(catalog.message_flows)SedoFlows.appendLinks(warning,number,env,true);const replacement=replacementNotice(m,env);if(replacement)warning.append(replacement);appendRelatedComparisons(warning,m,env)}
  $("view-title").textContent="Сообщение "+number;$("view-desc").textContent=r.title;
  const grouped=editionSources(r).length>1;
  const documentURL=officialDocumentURL(r);
