@@ -219,7 +219,7 @@ class PublicationGuardTests(unittest.TestCase):
         self.assertIn('timeout-minutes: 120', daily)
         for prerequisite in ('python auto_update.py', 'python verify.py'):
             self.assertLess(daily.index(prerequisite), daily.index(gate))
-        for gated in ('npm run test:browser', 'git push origin HEAD:main', 'gh workflow run pages.yml'):
+        for gated in ('npm run test:browser', 'python save_checked_catalog.py', 'gh workflow run pages.yml'):
             self.assertLess(daily.index(gate), daily.index(gated))
         pr = (root / 'validate-incoming.yml').read_text('utf8')
         self.assertEqual(pr.count('timeout-minutes: 120'), 2)

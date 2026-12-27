@@ -464,6 +464,18 @@ class AutomationStatusTests(unittest.TestCase):
                  'sourcecraft-report.json':dict(latest={'prod':'a'*64,'test':'a'*64}),
                  'publication-target.json':target}, legacy or {}, now='2026-11-13T09:00:00Z')
 
+    def test_superseded_check_does_not_claim_a_publication_or_count(self):
+        for state in ('retry_requested', 'superseded'):
+            with self.subTest(state=state):
+                result = self.result(report=dict(status='ok', save_status=state,
+                    checked_at='2026-11-13T08:09:00Z', new_schema_revisions=[]),
+                    pages=[run(2, created='2026-11-13T08:15:00Z')],
+                    legacy={'a'*40: '2026-11-13T08:09:00Z'})['github']
+                self.assertEqual(result['check']['state'], 'waiting')
+                self.assertEqual(result['check']['save_status'], state)
+                self.assertIsNone(result['versions']['count'])
+                self.assertEqual(result['publication'], {'state': 'waiting'})
+
     def test_previous_publication_does_not_prove_new_update_published(self):
         result=self.result(pages=[run(2,'b'*40,created='2026-11-13T06:00:00Z')],
                            target=dict(update_run_id='1', head_sha='a'*40))

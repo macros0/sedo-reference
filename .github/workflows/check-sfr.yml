@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 4 * * *'
   workflow_dispatch:
+    inputs:
+      retry_of:
+        description: Original check ID when main changed during validation
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -99,18 +104,40 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Commit validated data and deploy
+        env:
+          RETRY_OF: ${{ inputs.retry_of }}
         run: |
+          base=$(git rev-parse HEAD)
           git add -- state data
           if ! git diff --cached --quiet; then
             git commit -m "Update SFR specifications and check status"
-            git push origin HEAD:main
+          fi
+          # A normal git push may lose a race with a user push to main.
+          SAVED_SHA=$(python save_checked_catalog.py "$base")
+          export SAVED_SHA
+          if [ -z "$SAVED_SHA" ]; then
+            export SAVE_STATUS=superseded
+            if [ -z "$RETRY_OF" ]; then
+              gh workflow run check-sfr.yml --repo "$GITHUB_REPOSITORY" --ref main -f retry_of="$GITHUB_RUN_ID"
+              export SAVE_STATUS=retry_requested
+            fi
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = Path('update-report.json')
+          data = json.loads(report.read_bytes())
+          data['save_status'] = os.environ['SAVE_STATUS']
+          report.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
+          PY
+            echo "main changed during validation. Candidate superseded. Status: $SAVE_STATUS"
+            exit 0
           fi
           # GITHUB_TOKEN pushes do not trigger the Pages push workflow.
           # Explicit dispatch also retries deployment after a previous Pages failure.
           python - <<'PY'
-          import hashlib, json, os, subprocess
+          import hashlib, json, os
           from pathlib import Path
-          head = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+          head = os.environ['SAVED_SHA']
           catalog = hashlib.sha256(Path('site/catalog-data.js').read_bytes()).hexdigest()
           target = dict(update_run_id=os.environ['GITHUB_RUN_ID'], update_run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                         head_sha=head, catalog_sha256=catalog)

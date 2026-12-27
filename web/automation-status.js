@@ -141,7 +141,11 @@
   const checkState=['success','waiting'].includes(check.state)&&now-timestamp(check,'finished_at')>STALE?'stale':check.state;
   const sourceCard=data.collector_source==='home'?homeCard(check,checkState,versions):sourcecraftCard(sc,now);
   const count=Number.isInteger(versions.count)&&versions.count>=0?versions.count:null;
-  const versionsText=check.state==='success'&&count!==null?(count?'Добавлено редакций: '+count:'Новых редакций нет'):check.state==='processing'?'Проверка справочника выполняется':check.state==='waiting'?'Ожидается обработка новых снимков SourceCraft':'Число новых редакций пока неизвестно';
+  const versionsText=check.save_status==='retry_requested'?'Ветка main изменилась. Запрошена повторная проверка.':
+   check.save_status==='superseded'?'Ветка main снова изменилась. Ожидается следующая проверка.':
+   check.state==='success'&&count!==null?(count?'Добавлено редакций: '+count:'Новых редакций нет'):
+   check.state==='processing'?'Проверка справочника выполняется':
+   check.state==='waiting'?'Ожидается обработка новых снимков SourceCraft':'Число новых редакций пока неизвестно';
   const publicationURL=pagesRunURL(pub),lastRun=gh.last_successful_publication;
   // Older reports could put an independent Pages run in the check's slot.
   const ambiguousPublication=!Object.hasOwn(gh,'independent_publication')&&['failure','cancelled'].includes(check.state)

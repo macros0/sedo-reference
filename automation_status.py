@@ -114,6 +114,8 @@ def build_status(source, checks, pages, reports, legacy_catalogs, now=None, conf
     check = checks[0] if checks else None
     check_info = run_info(check)
     report = reports.get('update-report.json') or {}
+    if check_info['state'] == 'success' and report.get('save_status') in ('superseded', 'retry_requested'):
+        check_info.update(state='waiting', save_status=report['save_status'])
     complete = check_info['state'] == 'success' and report.get('status') == 'ok'
     imported = (reports.get('sourcecraft-report.json') or {}).get('latest', {})
     collector_source = report.get('collector_source') or ('sourcecraft' if imported else configured_source)
@@ -163,7 +165,9 @@ def build_status(source, checks, pages, reports, legacy_catalogs, now=None, conf
                 (expected and p.get('head_sha') == expected) or
                 (not target and report.get('checked_at') and
                  legacy_catalogs.get(p.get('head_sha')) == report['checked_at'])), None)
-        if matched:
+        if check_info.get('save_status'):
+            publication = dict(state='waiting')
+        elif matched:
             publication = run_info(matched)
             if 'catalog_sha256' in target:
                 if publication_receipt_matches(matched, target):

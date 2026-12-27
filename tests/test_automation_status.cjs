@@ -35,6 +35,15 @@ for(const [utc,offset] of Object.values(clockReports)){
  }
 }
 const working=structuredClone(clockReports.sourcecraft[1]);
+for(const save_status of ['retry_requested','superseded']){
+ const report=structuredClone(clockReports.sourcecraft[1]);
+ report.github.check={...report.github.check,state:'waiting',save_status};
+ report.github.versions={count:null};
+ report.github.publication={state:'waiting'};
+ const view=model(report,clockAt);
+ assert.equal(view.tone,'processing');
+ assert.match(view.cards[1].lines[0],/Ветка main/);
+}
 working.sourcecraft.state='processing';
 for(const delta of [-1,0,1]){
  const after30Minutes=clockAt+30*60*1000+delta;

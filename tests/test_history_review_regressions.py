@@ -20,7 +20,8 @@ class OfflineIntegrityTests(unittest.TestCase):
             with self.subTest(workflow=name):
                 self.assertIn(command,workflow)
                 self.assertLess(workflow.index(builder),workflow.index(command))
-                self.assertLess(workflow.index(command),workflow.index('git push'))
+                save = 'git push' if name == 'pages.yml' else 'python save_checked_catalog.py'
+                self.assertLess(workflow.index(command),workflow.index(save))
 
     def test_replay_uses_captured_libraries_without_published_wsdl_links(self):
         import os
@@ -44,10 +45,10 @@ class OfflineIntegrityTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/check-sfr.yml").read_text("utf8")
         for command in ("python verify.py", "npm run test:browser"):
             self.assertIn(command, workflow)
-            self.assertLess(workflow.index(command), workflow.index("git push"))
+            self.assertLess(workflow.index(command), workflow.index("python save_checked_catalog.py"))
         candidate_tests=workflow.index('name: Test generated candidate invariants')
         self.assertLess(workflow.index('python auto_update.py'),candidate_tests)
-        self.assertLess(candidate_tests,workflow.index('git push'))
+        self.assertLess(candidate_tests,workflow.index('python save_checked_catalog.py'))
 
 
     def fixture(self, root):
