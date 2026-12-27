@@ -37,6 +37,12 @@ class MessageFlowTests(unittest.TestCase):
         self.assertEqual(result["prod"]["missing"], ["10110"])
         self.assertEqual(result["prod"]["unassigned"], ["101"])
 
+    def test_only_confirmed_transitions_are_serialized(self):
+        result = self.build()
+        self.assertEqual(result["prod"]["previous"], {"10110": ["101"]})
+        self.assertEqual(result["test"]["previous"], {})
+        self.assertEqual(result["test"]["covered"], ["10110"])
+
     def test_revision_and_relationship_changes(self):
         self.fields["two"] = self.fields["one"] + [dict(name="extra", path="result/extra")]
         self.row.update(revision_id="two", document_version="4.0")

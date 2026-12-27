@@ -99,7 +99,9 @@ def build_flows(catalog, rules, fields, objects):
             if pair["current"] in active and pair["previous"] in active:
                 previous[pair["current"]].append(pair["previous"])
         old = {n for group in previous.values() for n in group}
-        covered = (numbers & active) | {n for target in numbers for n in previous[target]}
+        # Looking up absent keys on a defaultdict would add empty entries in
+        # hash-dependent set order and change the published catalog digest.
+        covered = (numbers & active) | {n for target in numbers for n in previous.get(target, ())}
         reviewed = rules.get("reviewed", {}).get(env, {})
         changes = {}
         snapshots = {}
