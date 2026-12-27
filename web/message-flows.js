@@ -150,13 +150,13 @@ const SedoFlows = (() => {
     const line = node("div", "flow-caption")
     const link = anchor(number, route(number, env), "flow-number")
     link.setAttribute("aria-label", number + " · " + direction)
-    if (selected === number) link.setAttribute("aria-current", "true")
+    if (selected.has(number)) link.setAttribute("aria-current", "true")
     const name = title(messages.get(number), env)
     line.append(link, node("span", "", name))
     if (!onlyCurrent) {
      for (const old of contour.previous[number] || []) {
       const previous = anchor("Ранее " + old, route(old, env), "flow-old")
-      if (selected === old) previous.setAttribute("aria-current", "true")
+      if (selected.has(old)) previous.setAttribute("aria-current", "true")
       line.append(previous)
       const pair = SedoTransitions.replacements(old, catalog, env).find(p => p.current === number)
       if (pair?.production_retired_at && env === "prod") {
@@ -217,9 +217,11 @@ const SedoFlows = (() => {
   const query = node("input")
   query.type = "search"
   query.placeholder = "Номер или название"
+  query.value = params.get("q") || ""
   controls.append(chooseEnv, chooseScenario, control("Поиск по всем сценариям", query))
   const envInput = chooseEnv.querySelector("select")
   const scenarioInput = chooseScenario.querySelector("select")
+  const allScenarios = new Option("Все сценарии", "")
   envInput.value = env
   scenarioInput.value = scenario.id
   const flags = node("div", "flow-actions")
@@ -235,35 +237,55 @@ const SedoFlows = (() => {
    if (!showNotes.checked) p.set("brief", "1")
    return p.toString()
   }
-  function search() {
-   results.replaceChildren()
-   const term = normalize(query.value.trim())
-   if (!term) return
-   const ordered = [...contour.active].sort((a,b) => Number(b === term) - Number(a === term))
-   for (const n of ordered) {
+  const names = new Map(contour.active.map(n => [n, title(messages.get(n), env)]))
+  let visibleScenarios = []
+  function search(term) {
+   const matches = new Set()
+   for (const [n, name] of names) {
     if (onlyCurrent.checked && contour.old.includes(n)) continue
-    const name = title(messages.get(n), env)
-    if (!normalize(n + " " + name).includes(term)) continue
-    const matches = scenarios.filter(s => includes(s, n, contour))
-    for (const match of matches) {
-     results.append(anchor(n + " · " + name + " · " + match.title, hash(match.id, env, n)))
-    }
-    if (!matches.length) results.append(anchor(n + " · " + name, route(n, env)))
+    if (normalize(n + " " + name).includes(term)) matches.add(n)
    }
-   if (!results.childNodes.length) results.append(node("p", "", "Совпадений нет"))
+   if (matches.has(term)) return new Set([term])
+   return matches
+  }
+  function matchingBranches(matches) {
+   return scenarios.map(item => ({
+    ...item,
+    branches: item.branches.filter(branch => branch.steps.some(step =>
+     matches.has(step.message) || contour.previous[step.message]?.some(n => matches.has(n))))
+   })).filter(item => item.branches.length)
   }
   function render() {
+   const term = normalize(query.value.trim())
    const focus = onlyCurrent.checked && contour.old.includes(selected) ? null : selected
-   content.replaceChildren(draw(scenario, env, focus, onlyCurrent.checked, showNotes.checked, findings))
-   history.replaceState(null, "", "#" + hash(scenario.id, env, focus))
+   const matches = term ? search(term) : new Set([focus])
+   visibleScenarios = term ? matchingBranches(matches) : [scenario]
+   results.replaceChildren()
+   allScenarios.remove()
+   if (visibleScenarios.length === 1) {
+    scenarioInput.value = visibleScenarios[0].id
+   } else {
+    scenarioInput.add(allScenarios, 0)
+    scenarioInput.value = ""
+   }
+   if (term) {
+    for (const n of contour.unassigned) {
+     if (matches.has(n)) results.append(anchor(n + " · " + names.get(n), route(n, env)))
+    }
+    if (!matches.size) results.append(node("p", "", "Совпадений нет"))
+   }
+   content.replaceChildren(...visibleScenarios.map(item =>
+    draw(item, env, matches, onlyCurrent.checked, showNotes.checked, findings)))
+   const address = new URLSearchParams(hash(scenario.id, env, focus))
+   if (term) address.set("q", query.value.trim())
+   history.replaceState(null, "", "#" + address)
    flags.querySelector(".recommendation-copy")?.remove()
    flags.append(recommendationCopy(location.hash.slice(1), "Копировать ссылку", "Ссылка на схему"))
-   search()
   }
   function print(all) {
    const pages = node("div", "flow-print")
-   for (const item of all ? scenarios : [scenario]) {
-    pages.append(draw(item, env, null, onlyCurrent.checked, showNotes.checked, findings))
+   for (const item of all ? scenarios : visibleScenarios) {
+    pages.append(draw(item, env, new Set(), onlyCurrent.checked, showNotes.checked, findings))
    }
    parent.append(pages)
    window.addEventListener("afterprint", () => pages.remove(), {once: true})
@@ -278,18 +300,15 @@ const SedoFlows = (() => {
    content.before(pending)
   }
   scenarioInput.onchange = () => { location.hash = hash(scenarioInput.value, env) }
-  envInput.onchange = () => { location.hash = hash(scenario.id, envInput.value, selected) }
-  onlyCurrent.onchange = showNotes.onchange = render
-  query.oninput = search
-  results.onclick = event => {
-   if (event.target.hash === location.hash) {
-    query.value = ""
-    search()
-    content.querySelector('[aria-current="true"]')?.scrollIntoView({block: "center"})
-   }
+  envInput.onchange = () => {
+   const address = new URLSearchParams(hash(scenario.id, envInput.value, selected))
+   if (query.value.trim()) address.set("q", query.value.trim())
+   location.hash = address.toString()
   }
+  onlyCurrent.onchange = showNotes.onchange = render
+  query.oninput = render
   render()
-  const target = content.querySelector('[aria-current="true"]')
+  const target = !query.value && content.querySelector('[aria-current="true"]')
   if (target) target.scrollIntoView({block: "center"})
   else window.scrollTo(0, 0)
  }

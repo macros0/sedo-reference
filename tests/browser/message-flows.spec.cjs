@@ -13,9 +13,37 @@ test('a message opens its scenario with the selected contour and returns to the 
  await page.goBack()
  await expect(flows.locator('[aria-current]')).toHaveText('10110')
  await flows.getByLabel('Поиск по всем сценариям').fill('115')
- await flows.locator('.flow-results a').first().click()
  await expect(flows.locator('[aria-current]')).toHaveText('115')
  await expect(flows.locator('.flow-branch').filter({has:page.locator('[aria-current]')})).toContainText('Медорганизация')
+})
+
+test('search shows the matching branches immediately across scenarios', async ({page}) => {
+ await page.goto('/site/#flows=1')
+ const flows = page.locator('#flows')
+ const query = flows.getByLabel('Поиск по всем сценариям')
+ for (const env of ['prod', 'test']) {
+  await flows.locator('select').first().selectOption(env)
+  await expect(flows.locator('.flow-env')).toContainText(env === 'prod' ? 'Продуктивный' : 'Тестовый')
+  await query.fill('32010')
+  await expect(query).toBeFocused()
+  await expect(flows.locator('[aria-current]')).toHaveText('32010')
+  await expect(flows.locator('.flow-number')).toHaveText(['32010', '32110'])
+  await expect(flows.locator('h2')).toHaveText('Застрахованное лицо и ЭЛН')
+  await expect(flows.locator('select').last()).toHaveValue('insured')
+  await page.reload()
+  await expect(query).toHaveValue('32010')
+  await expect(flows.locator('[aria-current]')).toHaveText('32010')
+  await query.fill('нет такого сообщения')
+  await expect(flows.locator('.flow-scenario')).toHaveCount(0)
+  await expect(flows.locator('.flow-results')).toHaveText('Совпадений нет')
+  await query.fill('')
+  await expect(flows.locator('h2')).toHaveText('Проактивная выплата')
+ }
+ await query.fill('14')
+ await expect(flows.locator('[aria-current]')).toHaveCount(2)
+ await expect(flows.locator('select').last()).toHaveValue('')
+ await query.fill('заработной плате')
+ await expect(flows.locator('[aria-current]')).toHaveText(['32010', '32110', '32210'])
 })
 
 test('old 110 opens two destinations, with the old number selected', async ({page}) => {
