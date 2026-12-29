@@ -34,6 +34,24 @@ class AutomationStatusTests(unittest.TestCase):
                        checked_catalog_sha256='c'*64, catalog_sha256='c'*64)
         return check, pages, reports, receipt
 
+    def test_public_status_includes_only_usable_tls_deadlines_and_pending_root(self):
+        source = {'latest': {'state': 'failure', 'tls': {
+            'certificates': {
+                'lk.sfr.gov.ru': {'expires_at': '2027-01-06T11:57:53+00:00', 'sha256': 'a' * 64},
+                'invalid': {'expires_at': '2027-01-06'},
+                'missing': None,
+            },
+            'pending_root_sha256': 'b' * 64,
+            'warnings': ['internal details'],
+        }}}
+        status = build_status(source, [], [], {}, {})['sourcecraft']
+        self.assertEqual(status['tls'], {
+            'certificates': {'lk.sfr.gov.ru': {'expires_at_utc': '2027-01-06T11:57:53.000000Z'}},
+            'pending_root_sha256': 'b' * 64,
+        })
+        source['latest']['tls'] = {'pending_root_sha256': 'bad', 'certificates': []}
+        self.assertNotIn('tls', build_status(source, [], [], {}, {})['sourcecraft'])
+
     def test_final_status_preserves_raw_dates_and_publishes_browser_utc(self):
         from tests.status_clock_fixture import OFFSET, UTC, collect
 

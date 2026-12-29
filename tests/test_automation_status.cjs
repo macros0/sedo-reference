@@ -94,6 +94,32 @@ for(const env of ['prod','test']){const old=structuredClone(data);old.sourcecraf
 
 assert.match(model(data,now).cards[0].lines[0],/10:01.*МСК/);
 assert.match(model(data,now).summary,/новых редакций нет/);
+{
+ const report=structuredClone(data);
+ const expires=now+30*24*3600*1000;
+ const certificate={expires_at_utc:new Date(expires).toISOString()};
+ report.sourcecraft.tls={certificates:{
+  'lk.sfr.gov.ru':certificate,'Russian_Trusted_Sub_CA_2024.cer':certificate,
+  'ecp.sfr.gov.ru':{expires_at:'invalid'},'<script>':certificate
+ }};
+ const before=model(report,now-1);
+ assert.deepEqual(before.cards[0].warnings,[]);
+ const view=model(report,now);
+ assert.equal(view.tone,'success');
+ assert.match(view.summary,/предупреждение о сертификатах/);
+ assert.equal(view.cards[0].warnings.length,2);
+ assert.match(view.cards[0].warnings[0].title,/lk\.sfr\.gov\.ru/);
+ assert.match(view.cards[0].warnings[1].action,/автоматически/);
+ assert.match(model(report,expires).cards[0].warnings[0].action,/поддержку СФР/);
+ report.collector_source='home';
+ assert.doesNotMatch(model(report,now).summary,/сертификат/);
+ report.collector_source='sourcecraft';
+ report.sourcecraft.state='failure';
+ report.sourcecraft.tls={pending_root_sha256:'a'.repeat(64)};
+ const pending=model(report,now).cards[0].warnings[0];
+ assert.match(pending.action,/APPROVED_ROOT_SHA256/);
+ assert.equal(pending.urgent,true);
+}
 let d=structuredClone(data);d.github.publication.state='failure';assert.equal(model(d,now).tone,'failure');assert.doesNotMatch(model(d,now).summary,/успешно/);
 d=structuredClone(data);d.github.publication.state='waiting';d.github.versions.count=4;assert.equal(model(d,now).tone,'processing');assert.match(model(d,now).cards[1].lines[0],/4/);
 d=structuredClone(data);d.github.publication.state='superseded';d.github.last_successful_publication={finished_at:'2026-11-13T09:00:00Z'};

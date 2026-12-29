@@ -85,7 +85,7 @@
       return !Number.isFinite(parseTimestamp(contour.observed_at))||!/^[0-9a-f]{64}$/.test(contour.content_id)||
        ![true,false,null].includes(contour.changed);
      }))throw new Error('Invalid SourceCraft contours');
-  return {state,run_id,started_at,finished_at,contours,last_success_at:last_success?.finished_at,
+  return {state,run_id,started_at,finished_at,contours,tls:latest.tls,last_success_at:last_success?.finished_at,
    error:typeof latest.error==='string'?latest.error.slice(0,500):undefined,
    url:'https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector'};
  }
@@ -95,6 +95,8 @@
   if(!current)return candidate;
   const previous=Number(current.run_id),next=Number(candidate.run_id);
   if(previous&&next&&previous!==next)return next>previous?candidate:current;
+  if(previous&&previous===next&&current.state===candidate.state&&!current.tls&&candidate.tls)
+   return {...current,tls:candidate.tls};
   if(previous&&previous===next&&current.state!=='processing'&&current.state!=='unknown')return current;
   const started=timestamp(current,'started_at');
   return !Number.isFinite(started)||timestamp(candidate,'started_at')>=started?candidate:current;
@@ -111,6 +113,39 @@
   return {...report,sourcecraft:source,github};
  }
 
+ const certificateNames={
+  'lk.sfr.gov.ru':'lk.sfr.gov.ru','lk-test.fss.ru':'lk-test.fss.ru',
+  'ecp.sfr.gov.ru':'ecp.sfr.gov.ru','ecp-test.sfr.gov.ru':'ecp-test.sfr.gov.ru',
+  'Russian_Trusted_Root_CA.cer':'Russian Trusted Root CA',
+  'Russian_Trusted_Sub_CA.cer':'Russian Trusted Sub CA',
+  'Russian_Trusted_Sub_CA_2024.cer':'Russian Trusted Sub CA 2024',
+  bundled:'Промежуточный сертификат из комплекта сборщика'
+ };
+ function certificateWarnings(tls,now,pendingRoot){
+  if(!tls)return [];
+  const warnings=[];
+  if(pendingRoot){
+   warnings.push({title:'Новый корневой сертификат требует подтверждения',deadline:'SHA-256 '+pendingRoot,
+    action:'Сверьте отпечаток с Госуслугами. Владелец сборщика должен обновить APPROVED_ROOT_SHA256 в sfr_tls.py и повторить сбор.',urgent:true});
+  }
+  for(const [key,name] of Object.entries(certificateNames)){
+   const cert=tls.certificates?.[key];
+   if(!cert||typeof cert!=='object')continue;
+   const expires=timestamp(cert,'expires_at');
+   if(!Number.isFinite(expires)||expires-now>30*DAY)continue;
+   const expired=expires<=now;
+   let action=expired?'Сообщите в поддержку СФР. После продления повторите сбор.':
+    'Сертификат продлевает СФР. Пока сбор успешен, ничего делать не нужно.';
+   if(key==='Russian_Trusted_Root_CA.cer'){
+    action='Сверьте новый корневой сертификат с Госуслугами и подтвердите его отпечаток в SourceCraft.';
+   }else if(key==='bundled'||key.startsWith('Russian_Trusted_Sub_CA')){
+    action='Сборщик проверяет обновления автоматически. Если сбор остановится, проверьте цепочку на Госуслугах.';
+   }
+   warnings.push({title:(expired?'Истёк сертификат ':'Истекает сертификат ')+name,
+    deadline:(expired?'Дата окончания действия · ':'Действует до ')+date(expires),action,urgent:expired});
+  }
+  return warnings;
+ }
  function sourcecraftCard(sc,now){
   const contours=['prod','test'].map(env=>({env,...(sc.contours?.[env]||{})}));
   let sourceState=sc.state||'unknown';
@@ -122,10 +157,13 @@
   const changed=c=>c.changed===true?' · XSD изменились':c.changed===false?' · XSD без изменений':c.observed_at?' · первый снимок':'';
   const sourceLines=contours.map(c=>(c.env==='prod'?'Продуктивный':'Тестовый')+': '+(c.observed_at?date(timestamp(c,'observed_at'))+changed(c):'не проверен в последнем запуске'));
   if(sourceState==='stale'&&sc.state==='processing')sourceLines.push('Сбор не завершился за 30 минут. Проверьте журнал SourceCraft.');
-  if(sc.state==='failure'&&sc.error)sourceLines.push(sc.error);
+  const fingerprint=sc.tls?.pending_root_sha256;
+  const pendingRoot=typeof fingerprint==='string'&&/^[0-9a-f]{64}$/.test(fingerprint)?fingerprint:null;
+  const warnings=certificateWarnings(sc.tls,now,pendingRoot);
+  if(sc.state==='failure'&&sc.error&&!pendingRoot)sourceLines.push(sc.error);
   if(sc.state!=='success'&&sc.last_success_at)sourceLines.push('Последний успешный сбор: '+date(timestamp(sc,'last_success_at')));
   sourceLines.push('Следующая проверка по расписанию: '+nextRun('sourcecraft',now));
-  return {title:'SourceCraft · '+(labels[sourceState]||labels.unknown),state:sourceState,lines:sourceLines,url:sc.url,link:sc.run_id?'SourceCraft · запуск № '+sc.run_id:'Открыть SourceCraft'};
+  return {title:'SourceCraft · '+(labels[sourceState]||labels.unknown),state:sourceState,lines:sourceLines,warnings,url:sc.url,link:sc.run_id?'SourceCraft · запуск № '+sc.run_id:'Открыть SourceCraft'};
  }
  function homeCard(check,checkState,versions){
   const checkedAt=timestamp(versions,'checked_at');
@@ -189,7 +227,7 @@
    stale:staleText,
    processing:'проверка или публикация ожидается',
    unknown:superseded?'опубликована другая версия справочника':'не все этапы подтверждены'
-  }[tone];
+  }[tone]+(sourceCard.warnings?.length?' · предупреждение о сертификатах':'');
   const updated=Number.isFinite(generated)?'Отчёт GitHub от '+date(generated)+'.':'Отчёт GitHub временно недоступен.';
   return {tone,summary,updated:updated+' Фактический запуск может задержаться относительно расписания.',cards:[
    sourceCard,
@@ -216,6 +254,14 @@
    host.dataset.tone=view.tone;summary.textContent=view.summary;note.textContent=view.updated;cards.replaceChildren();
    for(const card of view.cards){const box=document.createElement('article');box.className='automation-card';box.dataset.state=card.state||'unknown';const title=document.createElement('h2');title.textContent=card.title;box.append(title);
     for(const text of card.lines){const p=document.createElement('p');p.textContent=text;box.append(p)}
+    for(const warning of card.warnings||[]){
+     const notice=document.createElement('div');notice.className='automation-certificate';
+     notice.dataset.urgent=String(warning.urgent);
+     const title=document.createElement('strong');title.textContent=warning.title;
+     const deadline=document.createElement('p');deadline.textContent=warning.deadline;
+     const action=document.createElement('p');action.textContent=warning.action;
+     notice.append(title,deadline,action);box.append(notice);
+    }
     appendLink(box,card.url,card.link);
     for(const deployment of [card.independentDeployment,card.latestDeployment]){
      if(!deployment)continue;

@@ -32,7 +32,8 @@ test('SourceCraft finishes between GitHub reports and the open tab updates autom
  const report={format:1,generated_at:'2026-12-23T21:07:21Z',collector_source:'sourcecraft',sourcecraft:failed,
   github:{check:{state:'success',finished_at:'2026-12-23T12:51:42Z'},versions:{count:0},publication:{state:'success'}}};
  const success={run_id:'48',state:'success',complete:true,started_at:start,finished_at:finish,
-  contours:{prod:contour('a'),test:contour('b')}};
+  contours:{prod:contour('a'),test:contour('b')},
+  tls:{certificates:{'lk.sfr.gov.ru':{expires_at:'2027-01-06T11:57:53+00:00'}}}};
  let archive=statusArchive({...success,contours:{prod:contour('a')}});
  let githubOffline=false;
  const headers={'access-control-allow-origin':'*'};
@@ -52,14 +53,23 @@ test('SourceCraft finishes between GitHub reports and the open tab updates autom
  await expect(cards.first()).toContainText('запуск № 48');
  await expect(cards.first()).toContainText('Тестовый: 24.12.2026, 07:02 МСК · XSD без изменений');
  await expect(page.locator('#automation-summary')).toContainText('успешно');
+ const warning=cards.first().locator('.automation-certificate');
+ await expect(warning).toContainText('Истекает сертификат lk.sfr.gov.ru');
+ await expect(warning).toContainText('Действует до 06.01.2027, 14:57 МСК');
+ await expect(warning).toContainText('Пока сбор успешен, ничего делать не нужно');
+ await expect(page.locator('#automation-summary')).toContainText('предупреждение о сертификатах');
+ await page.setViewportSize({width:390,height:844});
+ expect(await warning.evaluate(box=>box.scrollWidth<=box.clientWidth)).toBe(true);
  await expect(cards.nth(1)).toContainText('Новых редакций нет');
  archive=statusArchive(failed);
  await page.clock.runFor(60000);
  await expect(button).toBeEnabled();
  await expect(cards.first()).toContainText('запуск № 48');
- archive=statusArchive({...success,run_id:'49',contours:{...success.contours,test:{...contour('c'),changed:true}}});
+ archive=statusArchive({...success,run_id:'49',contours:{...success.contours,test:{...contour('c'),changed:true}},
+  tls:{certificates:{'lk.sfr.gov.ru':{expires_at:'2027-03-01T11:57:53+00:00'}}}});
  await page.clock.runFor(60000);
  await expect(cards.nth(1)).toContainText('Ожидается обработка новых снимков SourceCraft');
+ await expect(warning).toHaveCount(0);
  githubOffline=true;
  await page.clock.runFor(60000);
  await expect(page.locator('#automation-note')).toContainText('Отчёт GitHub временно недоступен');

@@ -38,6 +38,23 @@
 
 .catalog-toggle{display:flex;align-items:center;gap:8px;width:fit-content;margin:16px 0 4px;font-size:14px;cursor:pointer}.catalog-toggle input{width:16px;height:16px;margin:0;padding:0;accent-color:var(--green)}.catalog-filter-note{font-size:12px}
 
+.automation-certificate {
+  margin:12px 0;
+  padding:10px 12px;
+  background:#fff8e6;
+  color:#653f08;
+  border-left:3px solid #b58617;
+  border-radius:4px;
+  font-size:13px;
+  line-height:1.45;
+}
+.automation-certificate[data-urgent=true] {
+  background:#fff2ef;
+  border-color:#b64040;
+  color:#862d2d;
+}
+.automation-certificate p {margin:4px 0 0}
+.automation-certificate p:last-child {color:#273b35}
 .schema-review {margin-top:12px; overflow-wrap:anywhere}
 .schema-review button {font:inherit; border:0}
 .schema-review-item {margin-top:12px; padding:10px 0; border-top:1px solid var(--line)}

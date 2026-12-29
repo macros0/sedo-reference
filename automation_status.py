@@ -93,6 +93,28 @@ def successful_capture(record):
     return record.get('state') == 'success' or record.get('complete') is True
 
 
+def public_tls(tls):
+    """Keep only certificate deadlines and a pending root fingerprint in the public report."""
+    if not isinstance(tls, dict):
+        return {}
+    result = {}
+    pending = tls.get('pending_root_sha256')
+    if isinstance(pending, str) and re.fullmatch('[0-9a-f]{64}', pending):
+        result['pending_root_sha256'] = pending
+    certificates = tls.get('certificates')
+    if isinstance(certificates, dict):
+        deadlines = {}
+        for name, certificate in certificates.items():
+            if not isinstance(certificate, dict) or not re.fullmatch(r'[a-zA-Z0-9_.-]{1,80}', name):
+                continue
+            expires = observation_clock(certificate.get('expires_at'))['observed_at_utc']
+            if expires:
+                deadlines[name] = dict(expires_at_utc=expires)
+        if deadlines:
+            result['certificates'] = deadlines
+    return result
+
+
 def build_status(source, checks, pages, reports, legacy_catalogs, now=None, configured_source="sourcecraft"):
     heartbeat_error = None
     if source:
@@ -109,6 +131,9 @@ def build_status(source, checks, pages, reports, legacy_catalogs, now=None, conf
               last_success_at=((source or {}).get('last_success') or {}).get('finished_at'))
     if latest.get('error'):
         sc['error'] = str(latest['error'])[:500]
+    tls = public_tls(latest.get('tls'))
+    if tls:
+        sc['tls'] = tls
     if heartbeat_error:
         sc['error'] = heartbeat_error
     check = checks[0] if checks else None
