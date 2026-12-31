@@ -1,30 +1,16 @@
 {
   "format": 1,
-  "generated_at": "2026-12-30T14:13:23.057043+00:00",
+  "generated_at": "2026-12-31T12:00:06.376115+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
-    "state": "success",
-    "started_at": "2026-12-30T04:01:15.933976+00:00",
-    "finished_at": "2026-12-30T04:02:54.556642+00:00",
-    "contours": {
-      "prod": {
-        "content_id": "9b194ccd99775c37a0f925ce0436a44101040de33820daac069b945e54f38e68",
-        "source_count": 9,
-        "observed_at": "2026-12-30T04:02:03.449941+00:00",
-        "changed": false,
-        "observed_at_utc": "2026-12-30T04:02:03.449941Z"
-      },
-      "test": {
-        "content_id": "ac0456e88bfc66e4fb9cfe973a9b663de8c4dba2de67e6ade7f981f7385a7f6f",
-        "source_count": 9,
-        "observed_at": "2026-12-30T04:02:54.491090+00:00",
-        "changed": false,
-        "observed_at_utc": "2026-12-30T04:02:54.491090Z"
-      }
-    },
-    "run_id": "57",
+    "state": "failure",
+    "started_at": "2026-12-31T04:01:12.118553+00:00",
+    "finished_at": "2026-12-31T04:01:13.226426+00:00",
+    "contours": {},
+    "run_id": "58",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
     "last_success_at": "2026-12-30T04:02:54.556642+00:00",
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
     "tls": {
       "certificates": {
         "Russian_Trusted_Root_CA.cer": {
@@ -35,23 +21,11 @@
         },
         "Russian_Trusted_Sub_CA_2024.cer": {
           "expires_at_utc": "2029-07-19T12:50:41.000000Z"
-        },
-        "lk.sfr.gov.ru": {
-          "expires_at_utc": "2027-01-06T11:57:53.000000Z"
-        },
-        "ecp.sfr.gov.ru": {
-          "expires_at_utc": "2027-07-30T14:18:59.000000Z"
-        },
-        "lk-test.fss.ru": {
-          "expires_at_utc": "2027-07-30T14:18:52.000000Z"
-        },
-        "ecp-test.sfr.gov.ru": {
-          "expires_at_utc": "2027-07-30T14:18:59.000000Z"
         }
       }
     },
-    "started_at_utc": "2026-12-30T04:01:15.933976Z",
-    "finished_at_utc": "2026-12-30T04:02:54.556642Z",
+    "started_at_utc": "2026-12-31T04:01:12.118553Z",
+    "finished_at_utc": "2026-12-31T04:01:13.226426Z",
     "last_success_at_utc": "2026-12-30T04:02:54.556642Z"
   },
   "github": {
@@ -102,6 +76,6 @@
       "finished_at_utc": "2026-12-30T14:12:46.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-30T14:13:23.057043Z",
+  "generated_at_utc": "2026-12-31T12:00:06.376115Z",
   "errors": []
 }
