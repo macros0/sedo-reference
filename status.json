@@ -1,16 +1,30 @@
 {
   "format": 1,
-  "generated_at": "2027-01-01T12:57:56.432240+00:00",
+  "generated_at": "2027-01-01T13:38:45.166282+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
-    "state": "failure",
-    "started_at": "2027-01-01T04:01:12.535011+00:00",
-    "finished_at": "2027-01-01T04:01:13.667295+00:00",
-    "contours": {},
-    "run_id": "59",
+    "state": "success",
+    "started_at": "2027-01-01T13:35:43.998281+00:00",
+    "finished_at": "2027-01-01T13:37:22.477864+00:00",
+    "contours": {
+      "prod": {
+        "content_id": "9b194ccd99775c37a0f925ce0436a44101040de33820daac069b945e54f38e68",
+        "source_count": 9,
+        "observed_at": "2027-01-01T13:36:31.426303+00:00",
+        "changed": false,
+        "observed_at_utc": "2027-01-01T13:36:31.426303Z"
+      },
+      "test": {
+        "content_id": "ac0456e88bfc66e4fb9cfe973a9b663de8c4dba2de67e6ade7f981f7385a7f6f",
+        "source_count": 9,
+        "observed_at": "2027-01-01T13:37:22.413081+00:00",
+        "changed": false,
+        "observed_at_utc": "2027-01-01T13:37:22.413081Z"
+      }
+    },
+    "run_id": "60",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
-    "last_success_at": "2026-12-30T04:02:54.556642+00:00",
-    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
+    "last_success_at": "2027-01-01T13:37:22.477864+00:00",
     "tls": {
       "certificates": {
         "Russian_Trusted_Root_CA.cer": {
@@ -21,30 +35,41 @@
         },
         "Russian_Trusted_Sub_CA_2024.cer": {
           "expires_at_utc": "2029-07-19T12:50:41.000000Z"
+        },
+        "lk.sfr.gov.ru": {
+          "expires_at_utc": "2027-07-30T14:18:59.000000Z"
+        },
+        "ecp.sfr.gov.ru": {
+          "expires_at_utc": "2027-07-30T14:18:59.000000Z"
+        },
+        "lk-test.fss.ru": {
+          "expires_at_utc": "2027-07-30T14:18:52.000000Z"
+        },
+        "ecp-test.sfr.gov.ru": {
+          "expires_at_utc": "2027-07-30T14:18:59.000000Z"
         }
       }
     },
-    "started_at_utc": "2027-01-01T04:01:12.535011Z",
-    "finished_at_utc": "2027-01-01T04:01:13.667295Z",
-    "last_success_at_utc": "2026-12-30T04:02:54.556642Z"
+    "started_at_utc": "2027-01-01T13:35:43.998281Z",
+    "finished_at_utc": "2027-01-01T13:37:22.477864Z",
+    "last_success_at_utc": "2027-01-01T13:37:22.477864Z"
   },
   "github": {
     "check": {
-      "state": "failure",
-      "run_id": 53141514781,
-      "url": "https://github.com/macros0/sedo-reference/actions/runs/53141514781",
+      "state": "processing",
+      "run_id": 53146211276,
+      "url": "https://github.com/macros0/sedo-reference/actions/runs/53146211276",
       "run_attempt": 1,
-      "started_at": "2027-01-01T12:56:09Z",
-      "finished_at": "2027-01-01T12:56:59Z",
-      "started_at_utc": "2027-01-01T12:56:09.000000Z",
-      "finished_at_utc": "2027-01-01T12:56:59.000000Z"
+      "started_at": "2027-01-01T13:38:24Z",
+      "finished_at": null,
+      "started_at_utc": "2027-01-01T13:38:24.000000Z"
     },
     "versions": {
       "count": null,
       "checked_at": null
     },
     "publication": {
-      "state": "not_published"
+      "state": "waiting"
     },
     "independent_publication": {
       "state": "success",
@@ -67,6 +92,6 @@
       "finished_at_utc": "2026-12-30T14:12:46.000000Z"
     }
   },
-  "generated_at_utc": "2027-01-01T12:57:56.432240Z",
+  "generated_at_utc": "2027-01-01T13:38:45.166282Z",
   "errors": []
 }
