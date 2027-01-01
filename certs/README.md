@@ -1,13 +1,14 @@
 # Цепочки HTTPS для источников СФР
 
-Публичные промежуточные и корневые сертификаты получены 12.11.2026 из успешно проверенных TLS-соединений с lk.sfr.gov.ru и lk-test.fss.ru. Использовано стандартное доверенное хранилище Windows через Python ssl.create_default_context; сертификаты конечных сайтов в комплект не включены.
+В комплектах хранятся публичные промежуточные и корневые сертификаты. Сертификаты конечных сайтов в них не включены.
 
 Дополнительный PEM загружается только для обращения загрузчика к соответствующему указанному домену. Проверка подписи цепочки, срока действия и имени узла остаётся включённой. Системное хранилище доверия GitHub runner не меняется.
 
-lk.sfr.gov.ru — Let's Encrypt YE2 → Root YE → ISRG Root X2.
-SHA-256 файла 344f90d1e53f3dff90d44ce8aa85645e40d19a1e6f8304419c3c85ff6108b32a.
+lk.sfr.gov.ru — Russian Trusted Sub CA (2024) → Russian Trusted Root CA.
+01.01.2027 после смены сертификата узла цепочка проверена с включённой проверкой имени сайта. Промежуточный сертификат совпадает с [Russian_Trusted_Sub_CA_2024.cer](https://gu-st.ru/content/downloads/Russian_Trusted_Sub_CA_2024.cer). Сервер может передать другой промежуточный сертификат с тем же именем. Для проверки нужны именно ключи выпуска 2024 года.
+SHA-256 файла в репозитории (LF) bd525da28a2af7c8140cadf5ba588060cc5a546d0075e067c704ad1e92a7ade1.
 
-lk-test.fss.ru — Russian Trusted Sub CA → Russian Trusted Root CA.
+lk-test.fss.ru — Russian Trusted Sub CA (2024) → Russian Trusted Root CA. Комплект получен 12.11.2026 из проверенного TLS-соединения Windows.
 SHA-256 файла bd525da28a2af7c8140cadf5ba588060cc5a546d0075e067c704ad1e92a7ade1.
 
 ecp-test.sfr.gov.ru — такая же цепочка Russian Trusted Sub CA → Russian Trusted Root CA. Отдельный файл ecp-test.sfr.gov.ru.pem получен 13.11.2026 из проверенного TLS-соединения Windows; SHA-256 bd525da28a2af7c8140cadf5ba588060cc5a546d0075e067c704ad1e92a7ade1. Проверка сертификата конечного узла остаётся включённой; системное хранилище контейнера не меняется.

@@ -1004,6 +1004,29 @@ collector.main()
             snapshot = json.loads((base / "snapshots" / (current["snapshot"] + ".json")).read_bytes())
             self.assertIn(manifest["library"], snapshot["entries"])
 
+    def test_prod_catalog_trusts_russian_2024_issuer_without_system_cas(self):
+        import ssl
+        from unittest.mock import patch
+        from sync import get, SITES
+
+        # A workstation's trust store can mask a missing intermediate on CI.
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        with patch("sync.ssl.create_default_context", return_value=context), \
+                patch("sync.HTTPSHandler.do_open") as connect:
+            connect.return_value.code = 200
+            response = connect.return_value.__enter__.return_value
+            response.headers = {}
+            response.geturl.return_value = SITES["prod"]
+            response.read.return_value = b"fixture"
+            self.assertEqual(get(SITES["prod"]), b"fixture")
+        used = connect.call_args.kwargs["context"]
+        self.assertTrue(used.check_hostname)
+        self.assertEqual(used.verify_mode, ssl.CERT_REQUIRED)
+        self.assertEqual({sha(cert) for cert in used.get_ca_certs(binary_form=True)}, {
+            "2155785036c900dbb5f1bb2a1569c80c55595bd6bf94867a29bbddbc7d88a3f2",
+            "d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31",
+        })
+
     def test_test_gateway_uses_host_specific_ca_with_certificate_validation(self):
         from unittest.mock import patch, MagicMock
         from sync import get
