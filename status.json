@@ -1,13 +1,13 @@
 {
   "format": 1,
-  "generated_at": "2026-12-31T12:29:17.363891+00:00",
+  "generated_at": "2027-01-01T12:20:08.692188+00:00",
   "collector_source": "sourcecraft",
   "sourcecraft": {
     "state": "failure",
-    "started_at": "2026-12-31T04:01:12.118553+00:00",
-    "finished_at": "2026-12-31T04:01:13.226426+00:00",
+    "started_at": "2027-01-01T04:01:12.535011+00:00",
+    "finished_at": "2027-01-01T04:01:13.667295+00:00",
     "contours": {},
-    "run_id": "58",
+    "run_id": "59",
     "url": "https://sourcecraft.dev/alexey-sagitov/sedo-xsd-collector",
     "last_success_at": "2026-12-30T04:02:54.556642+00:00",
     "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>",
@@ -24,8 +24,8 @@
         }
       }
     },
-    "started_at_utc": "2026-12-31T04:01:12.118553Z",
-    "finished_at_utc": "2026-12-31T04:01:13.226426Z",
+    "started_at_utc": "2027-01-01T04:01:12.535011Z",
+    "finished_at_utc": "2027-01-01T04:01:13.667295Z",
     "last_success_at_utc": "2026-12-30T04:02:54.556642Z"
   },
   "github": {
@@ -67,6 +67,6 @@
       "finished_at_utc": "2026-12-30T14:12:46.000000Z"
     }
   },
-  "generated_at_utc": "2026-12-31T12:29:17.363891Z",
+  "generated_at_utc": "2027-01-01T12:20:08.692188Z",
   "errors": []
 }
