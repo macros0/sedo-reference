@@ -62,6 +62,81 @@ def sourcecraft_budget(requests=256, max_bytes=128 * 1024 * 1024):
     return patch.object(FeedDownloads, "download", bounded)
 
 
+class SourceCraftTimeoutTests(unittest.TestCase):
+    def setUp(self):
+        delay = patch("time.sleep")
+        self.sleep = delay.start()
+        self.addCleanup(delay.stop)
+
+    def test_ref_recovers_from_runner_and_git_timeouts(self):
+        from sourcecraft_pull import _head
+        ref = subprocess.CompletedProcess([], 0, stdout="a"*40 + " refs/heads/snapshots\n")
+        failures = [subprocess.TimeoutExpired("git", 60),
+                    subprocess.CalledProcessError(128, "git", stderr="Connection timed out")]
+        with patch("sourcecraft_pull.subprocess.run", side_effect=[*failures, ref]) as git:
+            self.assertEqual(_head(), "a"*40)
+            self.assertEqual(git.call_count, 3)
+            self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [5, 15])
+
+    def test_ref_timeouts_stop_and_preserve_last_error(self):
+        from sourcecraft_pull import _pull
+        error = subprocess.TimeoutExpired("git", 60)
+        with tempfile.TemporaryDirectory() as tmp, patch("sourcecraft_pull.subprocess.run", side_effect=error) as git:
+            with self.assertRaises(subprocess.TimeoutExpired) as raised:
+                _pull(Path(tmp))
+            self.assertIs(raised.exception, error)
+            self.assertEqual(git.call_count, 3)
+            self.assertEqual(self.sleep.call_count, 2)
+            self.assertFalse((Path(tmp) / "state/collector/feed.json").exists())
+
+    def test_permanent_git_error_and_bad_ref_do_not_retry(self):
+        from sourcecraft_pull import _head
+        with patch("sourcecraft_pull.subprocess.run") as git:
+            git.return_value.stdout = "bad refs/heads/snapshots"
+            with self.assertRaises(ValueError):
+                _head()
+            git.side_effect = subprocess.CalledProcessError(128, "git", stderr="certificate verify failed")
+            with self.assertRaises(subprocess.CalledProcessError):
+                _head()
+            self.assertEqual(git.call_count, 2)
+            self.sleep.assert_not_called()
+
+    def test_timeout_retries_pinned_files_within_request_budget(self):
+        from urllib.error import URLError
+        from collector_feed import FeedBudgetReached
+        from sourcecraft_pull import _pull
+        from tests.test_collector_feed import FeedTests
+        manifest, objects = FeedTests().capture()
+        files = sourcecraft_files([manifest], objects)
+        remote = SourceCraftRemote(files, {})
+        def interrupt(commit, path):
+            remote.head = remote.b
+            if len(remote.requests) == 1:
+                raise URLError(TimeoutError())
+            if len(remote.requests) == 3:
+                raise TimeoutError()
+        remote.before_fetch = interrupt
+        with tempfile.TemporaryDirectory() as tmp, patch("sourcecraft_pull.subprocess.run", side_effect=remote.ls_remote), \
+                patch("sourcecraft_pull.urlopen", side_effect=remote.fetch):
+            with sourcecraft_budget(1), self.assertRaises(FeedBudgetReached):
+                _pull(Path(tmp))
+            self.assertEqual(len(remote.requests), 3)
+            self.assertEqual(remote.requests[:2], [(remote.a, "index.json")]*2)
+            self.assertEqual(_pull(Path(tmp))["sourcecraft_commit"], remote.a)
+            self.assertEqual(remote.ref_calls, 1)
+            self.assertTrue(all(commit == remote.a for commit, path in remote.requests))
+
+    def test_status_retries_git_and_gateway_timeout(self):
+        from urllib.error import HTTPError
+        from automation_status import sourcecraft_status
+        ref = subprocess.CompletedProcess([], 0, stdout="a"*40 + " refs/heads/status\n")
+        payload = {"format": 1, "latest": {"state": "failure"}}
+        with patch("automation_status.subprocess.run", side_effect=[subprocess.TimeoutExpired("git", 45), ref]), \
+                patch("automation_status.read_public", side_effect=[HTTPError("url", 504, "", {}, None), json.dumps(payload)]):
+            self.assertEqual(sourcecraft_status(), payload)
+            self.assertEqual(self.sleep.call_count, 2)
+
+
 class SourceCraftResumeTests(unittest.TestCase):
     def test_malformed_xml_closure_falls_back_to_confirmable_commit(self):
         from copy import deepcopy

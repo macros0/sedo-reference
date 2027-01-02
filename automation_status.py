@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from observation_time import observation_clock
+from sourcecraft_retry import retry_timeout
 
 REPO = 'macros0/sedo-reference'
 STATUS_BRANCH = 'automation-status'
@@ -274,13 +275,16 @@ def read_public(url, limit=8*1024*1024):
 
 
 def sourcecraft_status():
-    result = subprocess.run(['git', '-c', 'credential.helper=', 'ls-remote',
-        'https://git@git.sourcecraft.dev/'+SOURCE+'.git', 'refs/heads/status'],
-        check=True, capture_output=True, text=True, timeout=45)
+    command = ['git', '-c', 'credential.helper=', 'ls-remote',
+               'https://git@git.sourcecraft.dev/'+SOURCE+'.git', 'refs/heads/status']
+    # Leave room for GitHub API calls within the five-minute status job.
+    result = retry_timeout('status', lambda: subprocess.run(
+        command, check=True, capture_output=True, text=True, timeout=30))
     rows = result.stdout.split()
     if len(rows) != 2 or not re.fullmatch('[0-9a-f]{40}', rows[0]) or rows[1] != 'refs/heads/status':
         raise ValueError('SourceCraft heartbeat is unavailable')
-    data = json.loads(read_public('https://raw.sourcecraft.tech/raw/'+SOURCE+'/'+rows[0]+'/status.json', 1024*1024))
+    url = 'https://raw.sourcecraft.tech/raw/'+SOURCE+'/'+rows[0]+'/status.json'
+    data = json.loads(retry_timeout('status.json', lambda: read_public(url, 1024*1024)))
     if not isinstance(data, dict) or data.get('format') != 1:
         raise ValueError('Invalid SourceCraft heartbeat format')
     validate_heartbeat(data)

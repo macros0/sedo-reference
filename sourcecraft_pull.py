@@ -9,6 +9,7 @@ from urllib.request import Request, urlopen
 
 from auto_update import update_lock
 from collector_feed import FeedBudgetReached, FeedDownloads, FeedValidationError, MAX_INDEX, bounded_file
+from sourcecraft_retry import retry_timeout
 from sync import encode, sha
 
 REPOSITORY = "https://git@git.sourcecraft.dev/alexey-sagitov/sedo-xsd-collector.git"
@@ -22,8 +23,9 @@ def pull(root):
 
 
 def _head():
-    result = subprocess.run(["git", "-c", "credential.helper=", "ls-remote", REPOSITORY,
-                             "refs/heads/snapshots"], check=True, capture_output=True, text=True, timeout=60)
+    command = ["git", "-c", "credential.helper=", "ls-remote", REPOSITORY, "refs/heads/snapshots"]
+    result = retry_timeout("snapshots", lambda: subprocess.run(
+        command, check=True, capture_output=True, text=True, timeout=60))
     rows = result.stdout.strip().splitlines()
     if len(rows) != 1:
         raise ValueError("SourceCraft snapshots branch is unavailable")
@@ -46,6 +48,13 @@ def _pinned_commit(marker, baseline):
     return None
 
 
+class SourceCraftDownloads(FeedDownloads):
+    def download(self, name, limit, expected=None):
+        # Each manifest/object attempt must consume the shared request budget.
+        download = super().download
+        return retry_timeout(name, lambda: download(name, limit, expected))
+
+
 def _pull(root):
     root = Path(root)
     base = root / "state"
@@ -55,7 +64,7 @@ def _pull(root):
         raise ValueError("Confirmed SourceCraft feed exceeds size limit")
     baseline = sha(raw) if raw is not None else None
     cache = root / ".sourcecraft-import"
-    downloads = FeedDownloads(cache)
+    downloads = SourceCraftDownloads(cache)
     marker = cache / "pending.json"
     pinned = _pinned_commit(marker, baseline)
     commit = pinned or _head()
@@ -64,10 +73,17 @@ def _pull(root):
         binding = encode(dict(format=1, commit=commit, baseline=baseline))
         if pin:
             downloads.store(marker, binding)
-        def fetch(path, limit):
+        def read(path, limit):
             url = RAW + commit + "/" + path
             with urlopen(Request(url, headers={"User-Agent": "SEDO-reference-feed/1.0"}), timeout=45) as response:
                 return response.read(limit + 1)
+
+        def fetch(path, limit):
+            # Only the index is fetched outside FeedDownloads.download.
+            if path == "index.json":
+                return retry_timeout(path, lambda: read(path, limit))
+            return read(path, limit)
+
         return downloads.import_snapshot(base, fetch, snapshot_key=sha(binding))
 
     try:
